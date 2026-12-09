@@ -65,7 +65,7 @@
       <section id="spg-material-selector-panel" class="spg-panel spg-material-selector-panel" role="tabpanel" hidden="">
         <div id="spg-material-selector-widget">
           <div class="sms-panel">
-            <div class="sms-header"><span>SmiCut Material Selector</span></div>
+            <div class="sms-header"><span data-i18n="materialSelector.title">SmiCut-materiaalivalitsin</span></div>
             <div class="sms-welcome" id="spg-material-selector-welcome" data-sms-role="welcome">
               <div class="sms-welcome-title" data-sms-i18n="welcomeTitle" role="heading" aria-level="2">Which material will you machine?</div>
               <div data-sms-i18n="welcomeDescription">Enter the material designation or name, and we’ll help you find the right material category.</div>
@@ -139,7 +139,7 @@
                     </div>
                   </div>
                   <div class="spg-result-row"><span class="spg-result-label" data-i18n="tool.length">Leikkuupituus</span><span id="spg-tool-cutting-length" class="spg-result-value">-</span></div>
-                  <div class="spg-result-row"><span class="spg-result-label" data-i18n="tool.flutes">Hampaiden määrä</span><span id="spg-tool-flutes" class="spg-result-value">-</span></div>
+                  <div class="spg-result-row"><span class="spg-result-label" data-i18n="tool.flutes">Lastu-urien määrä (z)</span><span id="spg-tool-flutes" class="spg-result-value">-</span></div>
                 </div>
                 <div id="spg-custom-tool-fields" class="spg-custom-tool-fields" hidden="">
                   <div class="spg-tool-custom-input">
@@ -151,7 +151,7 @@
                     <input id="spg-override-edge-length" class="spg-control" type="number" min="0" step="0.01" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                   </div>
                   <div class="spg-tool-custom-input">
-                    <label for="spg-override-flutes" class="spg-field-label"><span class="spg-step">10</span><span data-i18n="field.flutes">Hampaiden määrä</span></label>
+                    <label for="spg-override-flutes" class="spg-field-label"><span class="spg-step">10</span><span data-i18n="field.flutes">Lastu-urien määrä (z)</span></label>
                     <input id="spg-override-flutes" class="spg-control" type="number" min="0" step="1" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                   </div>
                 </div>
@@ -192,7 +192,7 @@
                     </span>
                   </div>
                   <div class="spg-final-summary-item spg-final-summary-adjustable">
-                    <span class="spg-result-label"><span data-i18n="result.radialPasses">Radiaalilastut</span> <span class="spg-label-note" data-i18n="result.max3">(≤ 3)</span></span>
+                    <span class="spg-result-label"><span data-i18n="result.radialPasses">Radiaaliset työstökerrat</span> <span class="spg-label-note" data-i18n="result.max3">(≤ 3)</span></span>
                     <span class="spg-adjustable-content">
                       <span id="spg-final-radial-passes" class="spg-result-value">-</span>
                       <input id="spg-override-radial-passes" class="spg-adjustable-input" type="number" min="1" max="3" step="1">
@@ -200,7 +200,7 @@
                     </span>
                   </div>
                   <div class="spg-final-summary-item">
-                    <span class="spg-result-label" data-i18n="result.axialPasses">Aksiaalilastut</span>
+                    <span class="spg-result-label" data-i18n="result.axialPasses">Aksiaaliset työstökerrat</span>
                     <span id="spg-final-axial-passes" class="spg-result-value">-</span>
                   </div>
                   <div class="spg-final-summary-item">
@@ -268,34 +268,34 @@
                   <label for="spg-program-template" data-i18n="field.programTemplate">Fanuc-ohjelmapohja</label>
                   <select id="spg-program-template" class="spg-control">
                     <option value="" data-i18n="option.auto">Autom.</option>
-                    <option value="milling-normal-1-pass" data-i18n="option.millingNormal1">Sisäkierteen jyrsintä työstökeskuksessa – Normaali (1)</option>
-                    <option value="milling-normal-2-pass" data-i18n="option.millingNormal2">Sisäkierteen jyrsintä työstökeskuksessa – Normaali (2)</option>
-                    <option value="milling-normal-3-pass" data-i18n="option.millingNormal3">Sisäkierteen jyrsintä työstökeskuksessa – Normaali (3)</option>
-                    <option value="milling-axial-1-pass" data-i18n="option.millingAxial1">Sisäkierteen jyrsintä työstökeskuksessa – Aksiaalinen (1)</option>
-                    <option value="milling-axial-2-pass" data-i18n="option.millingAxial2">Sisäkierteen jyrsintä työstökeskuksessa – Aksiaalinen (2)</option>
-                    <option value="milling-axial-3-pass" data-i18n="option.millingAxial3">Sisäkierteen jyrsintä työstökeskuksessa – Aksiaalinen (3)</option>
-                    <option value="milling-micro-1-pass" data-i18n="option.millingMicro1">Sisäkierteen jyrsintä työstökeskuksessa – Mikro (1)</option>
-                    <option value="milling-micro-2-pass" data-i18n="option.millingMicro2">Sisäkierteen jyrsintä työstökeskuksessa – Mikro (2)</option>
-                    <option value="milling-micro-3-pass" data-i18n="option.millingMicro3">Sisäkierteen jyrsintä työstökeskuksessa – Mikro (3)</option>
-                    <option value="milling-tapered-1-pass" data-i18n="option.millingTapered1">Sisäkierteen jyrsintä työstökeskuksessa – Kartio (1)</option>
-                    <option value="milling-tapered-2-pass" data-i18n="option.millingTapered2">Sisäkierteen jyrsintä työstökeskuksessa – Kartio (2)</option>
-                    <option value="milling-tapered-3-pass" data-i18n="option.millingTapered3">Sisäkierteen jyrsintä työstökeskuksessa – Kartio (3)</option>
-                    <option value="lathe-normal-1-pass" data-i18n="option.latheNormal1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Normaali (1)</option>
-                    <option value="lathe-normal-2-pass" data-i18n="option.latheNormal2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Normaali (2)</option>
-                    <option value="lathe-normal-3-pass" data-i18n="option.latheNormal3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Normaali (3)</option>
-                    <option value="lathe-axial-1-pass" data-i18n="option.latheAxial1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Aksiaalinen (1)</option>
-                    <option value="lathe-axial-2-pass" data-i18n="option.latheAxial2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Aksiaalinen (2)</option>
-                    <option value="lathe-axial-3-pass" data-i18n="option.latheAxial3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Aksiaalinen (3)</option>
-                    <option value="lathe-micro-1-pass" data-i18n="option.latheMicro1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Mikro (1)</option>
-                    <option value="lathe-micro-2-pass" data-i18n="option.latheMicro2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Mikro (2)</option>
-                    <option value="lathe-micro-3-pass" data-i18n="option.latheMicro3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Mikro (3)</option>
-                    <option value="lathe-tapered-1-pass" data-i18n="option.latheTapered1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Kartio (1)</option>
-                    <option value="lathe-tapered-2-pass" data-i18n="option.latheTapered2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Kartio (2)</option>
-                    <option value="lathe-tapered-3-pass" data-i18n="option.latheTapered3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – Kartio (3)</option>
+                    <option value="milling-normal-1-pass" data-i18n="option.millingNormal1">Sisäkierteen jyrsintä työstökeskuksessa – normaali, 1 työstökerta</option>
+                    <option value="milling-normal-2-pass" data-i18n="option.millingNormal2">Sisäkierteen jyrsintä työstökeskuksessa – normaali, 2 työstökertaa</option>
+                    <option value="milling-normal-3-pass" data-i18n="option.millingNormal3">Sisäkierteen jyrsintä työstökeskuksessa – normaali, 3 työstökertaa</option>
+                    <option value="milling-axial-1-pass" data-i18n="option.millingAxial1">Sisäkierteen jyrsintä työstökeskuksessa – aksiaalinen, 1 työstökerta</option>
+                    <option value="milling-axial-2-pass" data-i18n="option.millingAxial2">Sisäkierteen jyrsintä työstökeskuksessa – aksiaalinen, 2 työstökertaa</option>
+                    <option value="milling-axial-3-pass" data-i18n="option.millingAxial3">Sisäkierteen jyrsintä työstökeskuksessa – aksiaalinen, 3 työstökertaa</option>
+                    <option value="milling-micro-1-pass" data-i18n="option.millingMicro1">Sisäkierteen jyrsintä työstökeskuksessa – mikro, 1 työstökerta</option>
+                    <option value="milling-micro-2-pass" data-i18n="option.millingMicro2">Sisäkierteen jyrsintä työstökeskuksessa – mikro, 2 työstökertaa</option>
+                    <option value="milling-micro-3-pass" data-i18n="option.millingMicro3">Sisäkierteen jyrsintä työstökeskuksessa – mikro, 3 työstökertaa</option>
+                    <option value="milling-tapered-1-pass" data-i18n="option.millingTapered1">Sisäkierteen jyrsintä työstökeskuksessa – kartio, 1 työstökerta</option>
+                    <option value="milling-tapered-2-pass" data-i18n="option.millingTapered2">Sisäkierteen jyrsintä työstökeskuksessa – kartio, 2 työstökertaa</option>
+                    <option value="milling-tapered-3-pass" data-i18n="option.millingTapered3">Sisäkierteen jyrsintä työstökeskuksessa – kartio, 3 työstökertaa</option>
+                    <option value="lathe-normal-1-pass" data-i18n="option.latheNormal1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – normaali, 1 työstökerta</option>
+                    <option value="lathe-normal-2-pass" data-i18n="option.latheNormal2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – normaali, 2 työstökertaa</option>
+                    <option value="lathe-normal-3-pass" data-i18n="option.latheNormal3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – normaali, 3 työstökertaa</option>
+                    <option value="lathe-axial-1-pass" data-i18n="option.latheAxial1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – aksiaalinen, 1 työstökerta</option>
+                    <option value="lathe-axial-2-pass" data-i18n="option.latheAxial2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – aksiaalinen, 2 työstökertaa</option>
+                    <option value="lathe-axial-3-pass" data-i18n="option.latheAxial3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – aksiaalinen, 3 työstökertaa</option>
+                    <option value="lathe-micro-1-pass" data-i18n="option.latheMicro1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – mikro, 1 työstökerta</option>
+                    <option value="lathe-micro-2-pass" data-i18n="option.latheMicro2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – mikro, 2 työstökertaa</option>
+                    <option value="lathe-micro-3-pass" data-i18n="option.latheMicro3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – mikro, 3 työstökertaa</option>
+                    <option value="lathe-tapered-1-pass" data-i18n="option.latheTapered1">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – kartio, 1 työstökerta</option>
+                    <option value="lathe-tapered-2-pass" data-i18n="option.latheTapered2">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – kartio, 2 työstökertaa</option>
+                    <option value="lathe-tapered-3-pass" data-i18n="option.latheTapered3">Sisäkierteen jyrsintä sorvissa pyörivällä työkalulla – kartio, 3 työstökertaa</option>
                   </select>
                 </div>
               </div>
-              <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Korjaa syöttöarvot CNC-ohjelman luontia varten." data-i18n-placeholder="placeholder.cncProgram"></textarea>
+              <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Anna kierteen pituus, niin SmiProg luo CNC-ohjelman." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
         </div>
@@ -379,7 +379,7 @@
                   <input id="spg-compare-tool-a-length" class="spg-control" type="number" min="0" step="0.01" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 <div class="spg-field">
-                  <label for="spg-compare-tool-a-flutes" data-i18n="field.flutes">Hampaiden määrä</label>
+                  <label for="spg-compare-tool-a-flutes" data-i18n="field.flutes">Lastu-urien määrä (z)</label>
                   <input id="spg-compare-tool-a-flutes" class="spg-control" type="number" min="0" step="1" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 <div class="spg-field">
@@ -391,7 +391,7 @@
                   <input id="spg-compare-tool-a-feed" class="spg-control" type="number" min="0" step="0.001" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 <div class="spg-field">
-                  <label for="spg-compare-tool-a-passes" data-i18n="field.radialPassesMax">Radiaalilastut (≤ 3)</label>
+                  <label for="spg-compare-tool-a-passes" data-i18n="field.radialPassesMax">Radiaaliset työstökerrat (≤ 3)</label>
                   <input id="spg-compare-tool-a-passes" class="spg-control" type="number" min="1" max="3" step="1" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 </div>
@@ -422,7 +422,7 @@
                   <input id="spg-compare-tool-b-length" class="spg-control" type="number" min="0" step="0.01" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 <div class="spg-field">
-                  <label for="spg-compare-tool-b-flutes" data-i18n="field.flutes">Hampaiden määrä</label>
+                  <label for="spg-compare-tool-b-flutes" data-i18n="field.flutes">Lastu-urien määrä (z)</label>
                   <input id="spg-compare-tool-b-flutes" class="spg-control" type="number" min="0" step="1" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 <div class="spg-field">
@@ -434,7 +434,7 @@
                   <input id="spg-compare-tool-b-feed" class="spg-control" type="number" min="0" step="0.001" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 <div class="spg-field">
-                  <label for="spg-compare-tool-b-passes" data-i18n="field.radialPassesMax">Radiaalilastut (≤ 3)</label>
+                  <label for="spg-compare-tool-b-passes" data-i18n="field.radialPassesMax">Radiaaliset työstökerrat (≤ 3)</label>
                   <input id="spg-compare-tool-b-passes" class="spg-control" type="number" min="1" max="3" step="1" placeholder="Autom." data-i18n-placeholder="placeholder.auto">
                 </div>
                 </div>
@@ -506,7 +506,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.customTools.title">Erikoistyökalut</h2>
-                <p data-i18n="info.customTools.body">Jos jyrsin puuttuu luettelosta, valitse omat mitat ja anna halkaisija, leikkuupituus ja hampaiden määrä. Tarkista CNC-ohjelma huolellisesti.</p>
+                <p data-i18n="info.customTools.body">Jos jyrsin puuttuu luettelosta, valitse omat mitat ja anna halkaisija, leikkuupituus ja lastu-urien määrä. Tarkista CNC-ohjelma huolellisesti.</p>
               </article>
 
               <article class="spg-info-card">
@@ -516,24 +516,24 @@
               </article>
 
               <article class="spg-info-card">
-                <h2 data-i18n="info.oneTwoRows.title">Yksi- ja kaksihampaiset jyrsimet aksiaalisuunnassa</h2>
-                <p data-i18n="info.oneTwoRows.body">Kun valitset SmiCut NM -jyrsimen, jossa on aksiaalisuunnassa yksi tai kaksi hammasta, ohjelma luo kierukkaliikkeen koko kierteen pituudelle. Muulla sopivalla jyrsimellä anna nousu leikkuupituudeksi työkalun omissa mitoissa. Varmista jyrsimen soveltuvuus ja tarkista CNC-ohjelma.</p>
+                <h2 data-i18n="info.oneTwoRows.title">Kierrejyrsimet, joissa on yksi tai kaksi profiilihammasta lastu-uraa kohti</h2>
+                <p data-i18n="info.oneTwoRows.body">Kun valitset SmiCut NM -jyrsimen, jossa on yksi tai kaksi profiilihammasta lastu-uraa kohti, ohjelma luo kierukkaliikkeen koko kierteen pituudelle. Muulla sopivalla jyrsimellä anna nousu leikkuupituudeksi työkalun omissa mitoissa. Varmista jyrsimen soveltuvuus ja tarkista CNC-ohjelma.</p>
               </article>
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.flankInfeed.title">Kylkisyöttö</h2>
-                <p data-i18n="info.flankInfeed.body">Useilla radiaalilastuilla SmiProg käyttää kylkisyöttöä. Se vähentää värinää ja vakauttaa koneistusta.</p>
+                <p data-i18n="info.flankInfeed.body">Kun radiaalisia työstökertoja on useita, SmiProg käyttää kylkisyöttöä. Se vähentää värinää ja vakauttaa koneistusta.</p>
                 <p><a href="https://smicut.com/en/vibration-free-thread-milling-improving-productivity-and-economy/" target="_blank" rel="noopener" data-i18n="info.flankInfeed.link" data-i18n-href="info.flankInfeed.url">Värinätön kierrejyrsintä (englanniksi)</a></p>
               </article>
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.shortCuttingLength.title">Kaulasta ohennetut jyrsimet</h2>
-                <p data-i18n="info.shortCuttingLength.body">Jos leikkuupituus on kierrettä lyhyempi, SmiProg jakaa koneistuksen useaan aksiaalilastuun työkalutyypin salliessa.</p>
+                <p data-i18n="info.shortCuttingLength.body">Jos leikkuupituus on kierrettä lyhyempi ja työkalutyyppi sallii sen, SmiProg jakaa työstön useaan aksiaaliseen työstökertaan.</p>
               </article>
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.inserts.title">Vaihtopalakierrejyrsimet</h2>
-                <p data-i18n="info.inserts.body">Anna omissa mitoissa jyrsinrungon leikkuuhalkaisija, teräpalan leikkuupituus ja palojen määrä. Tarvittaessa kierre koneistetaan useana aksiaalilastuna. Tarkista CNC-ohjelma.</p>
+                <p data-i18n="info.inserts.body">Anna omissa mitoissa jyrsinrungon leikkuuhalkaisija, teräpalan leikkuupituus ja palojen määrä. Tarvittaessa kierre koneistetaan usealla aksiaalisella työstökerralla. Tarkista CNC-ohjelma.</p>
               </article>
 
               <article class="spg-info-card">

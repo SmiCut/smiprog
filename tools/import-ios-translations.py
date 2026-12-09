@@ -115,7 +115,7 @@ def apply_reviewed_overrides(rows):
     by_key = {row["key"]: row for row in rows}
     overrides = json.loads((ROOT / "apps/web/i18n/reviewed-overrides.json").read_text())
     for locale, translations in overrides.items():
-        if locale not in LOCALES:
+        if not rows or locale == "key" or locale not in rows[0]:
             raise ValueError(f"Unknown reviewed locale: {locale}")
         for key, text in translations.items():
             if key not in by_key or not text.strip():

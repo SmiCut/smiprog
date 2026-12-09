@@ -23,8 +23,10 @@ s=importlib.util.spec_from_file_location('ios_import','tools/import-ios-translat
 m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
 overrides=json.loads((m.ROOT/'apps/web/i18n/reviewed-overrides.json').read_text())
 keys={key for translations in overrides.values() for key in translations}
-rows=[dict(key=key,**{locale:'older text' for locale in m.LOCALES}) for key in keys]
-rows.append(dict(key='unchanged',**{locale:'keep this' for locale in m.LOCALES}))
+with (m.ROOT/'apps/web/i18n/translations.csv').open() as csvfile:
+    web_locales=m.csv.DictReader(csvfile).fieldnames[1:]
+rows=[dict(key=key,**{locale:'older text' for locale in web_locales}) for key in keys]
+rows.append(dict(key='unchanged',**{locale:'keep this' for locale in web_locales}))
 m.apply_reviewed_overrides(rows)
 by_key={row['key']:row for row in rows}
 assert 'V-profil' in by_key['tool.description.partial']['sv']

@@ -1,6 +1,6 @@
 {
   "name": "smiprog",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "SmiCut thread-milling calculator and CNC programming widget.",
   "scripts": {

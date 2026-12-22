@@ -30,10 +30,6 @@ for (const engine of [chromium, webkit]) {
       for (const mode of ['main','cnc','compare']) {
         if (mode === 'compare') {
           await page.locator('[data-spg-tab="compare"]').click();
-          if (locale !== 'sv') {
-            await page.locator('#spg-compare-password').fill('XL');
-            await page.locator('#spg-unlock-compare').click();
-          }
           await page.locator('input.spg-compare-price-input:visible').first().fill('125');
           await page.locator('.spg-compare-discount-input:visible').first().fill('15');
         }

@@ -79,7 +79,7 @@ The original workbook remains outside the public repository.
   format so a whole RPM value cannot be mistaken for a decimal value.
 - Swedish uses SEK, its own stored prices and Swedish shop product IDs. Other
   languages use EUR, separate stored values and the existing EAN product links.
-  `XL` controls visibility only; no confidential prices belong in the browser.
+  All languages display public list prices directly.
 - Interpolate named `{tool}`, `{amount}`, `{percent}` and `{currency}` values.
   Keep the percent sign in the localized sentence exactly once.
 - Resolve regional locales to their base dictionary. Map Chinese variants to

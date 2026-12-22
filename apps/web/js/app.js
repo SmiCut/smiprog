@@ -101,9 +101,6 @@
     cuttingDataCopyMessage: document.getElementById("spg-cutting-data-copy-message"),
     copyCnc: document.getElementById("spg-copy-cnc"),
     copyMessage: document.getElementById("spg-copy-message"),
-    comparePassword: document.getElementById("spg-compare-password"),
-    unlockCompare: document.getElementById("spg-unlock-compare"),
-    compareLock: document.getElementById("spg-compare-lock"),
     compareContent: document.getElementById("spg-compare-content"),
     compareMaterial: document.getElementById("spg-compare-material"),
     compareThreadProfile: document.getElementById("spg-compare-thread-profile"),
@@ -141,17 +138,16 @@
   };
 
   let currentResult = null;
-  let compareUnlocked = false;
   let compareInitialized = false;
   let compareDiscountValue = "";
 
   function compareDiscountActive() {
     const percent = compareDiscountPercent();
-    return comparePriceAllowed() && Number.isFinite(percent) && percent > 0 && percent <= 100;
+    return Number.isFinite(percent) && percent > 0 && percent <= 100;
   }
 
   function compareDiscountPercent() {
-    return comparePriceAllowed() ? Number(compareDiscountValue.replace(",", ".")) : 0;
+    return Number(compareDiscountValue.replace(",", "."));
   }
 
   function updateCompareDiscount(input) {
@@ -191,12 +187,8 @@
     return (i18n.getLocale ? i18n.getLocale() : "en").split("-")[0] === "sv" ? "SEK" : "EUR";
   }
 
-  function comparePriceAllowed() {
-    return compareCurrency() === "SEK" || compareUnlocked;
-  }
-
   function compareReferencePrice(tool) {
-    if (!comparePriceAllowed() || !tool || tool.isCustom || !Number.isFinite(tool.priceEur)) return null;
+    if (!tool || tool.isCustom || !Number.isFinite(tool.priceEur)) return null;
     const cents = Math.round(tool.priceEur * 100);
     return compareCurrency() === "SEK" ? Math.floor((cents * 108 + 500) / 1000) : cents / 100;
   }
@@ -212,10 +204,7 @@
     });
   }
 
-  function updateComparePriceAccess() {
-    elements.compareLock.hidden = comparePriceAllowed();
-    document.getElementById("spg-compare-price-help").hidden = comparePriceAllowed();
-    document.getElementById("spg-compare-access").hidden = comparePriceAllowed();
+  function updateMachineCostLabel() {
     document.querySelector('label[for="spg-machine-cost"] span').textContent = `${uiText("compare.hourlyRate")} (${compareCurrency() === "SEK" ? "kr" : "EUR"})`;
   }
 
@@ -1860,7 +1849,7 @@
 
     return [
       [uiText("compare.toolPrice"), invalidA ? "-" : valueOrDash(getCompareReferenceToolPrice(resultA), priceDecimals, currencySuffix), invalidB ? "-" : valueOrDash(getCompareReferenceToolPrice(resultB), priceDecimals, currencySuffix), controlsA.price, controlsB.price, null, null, "original"],
-      ...(comparePriceAllowed() ? [[uiText("compare.netPrice"), valueOrDash(getCompareDiscountedPrice(resultA, controlsA), 2, currencySuffix), valueOrDash(getCompareDiscountedPrice(resultB, controlsB), 2, currencySuffix), createCompareDiscountInput("a"), createCompareDiscountInput("b"), null, null, "discounted"]] : []),
+      [uiText("compare.netPrice"), valueOrDash(getCompareDiscountedPrice(resultA, controlsA), 2, currencySuffix), valueOrDash(getCompareDiscountedPrice(resultB, controlsB), 2, currencySuffix), createCompareDiscountInput("a"), createCompareDiscountInput("b"), null, null, "discounted"],
       [uiText("compare.toolLife"), invalidA ? "-" : `${formatDecimal(getCompareReferenceToolLife(), 0)} ${uiText("compare.minutes")}`, invalidB ? "-" : `${formatDecimal(getCompareReferenceToolLife(), 0)} ${uiText("compare.minutes")}`, controlsA.life, controlsB.life],
       [uiText("cutting.speed"), valueOrDash(cA.recommendedCuttingSpeed, 0, " m/min"), valueOrDash(cB.recommendedCuttingSpeed, 0, " m/min"), controlsA.speed, controlsB.speed],
       [uiText("compare.feedPerTooth"), valueOrDash(cA.calculatedFeedPerTooth, 3, ` ${uiText("unit.feed_per_tooth")}`), valueOrDash(cB.calculatedFeedPerTooth, 3, ` ${uiText("unit.feed_per_tooth")}`), controlsA.feed, controlsB.feed],
@@ -2380,20 +2369,6 @@
     if (tabName === "materialselector") initMaterialSelector();
   }
 
-  function unlockCompare() {
-    if (elements.comparePassword.value !== core.COMPARE_PASSWORD) {
-      document.getElementById("spg-compare-unlock-message").textContent = uiText("compare.wrongPassword");
-      return;
-    }
-    compareUnlocked = true;
-    document.getElementById("spg-compare-unlock-message").textContent = "";
-    elements.compareLock.hidden = true;
-    elements.comparePassword.value = "";
-    writeCompareStorage("smiprog.compare.cataloguePrices", true);
-    updateComparePriceAccess();
-    renderCostData();
-  }
-
   async function copyCncProgram() {
     elements.copyMessage.textContent = "";
     elements.cuttingDataCopyMessage.textContent = "";
@@ -2636,12 +2611,8 @@
     });
     elements.copyCuttingData.addEventListener("click", copyCuttingData);
     elements.copyCnc.addEventListener("click", copyCncProgram);
-    elements.unlockCompare.addEventListener("click", unlockCompare);
     document.getElementById("spg-use-current-setup").addEventListener("click", useCurrentCompareSetup);
     [elements.machineCost, elements.compareToolAPrice, elements.compareToolBPrice].forEach(input => input.addEventListener("input", persistComparePrices));
-    elements.comparePassword.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") unlockCompare();
-    });
     elements.tabs.forEach((tab) => {
       tab.addEventListener("click", () => setActiveTab(tab.dataset.spgTab));
     });
@@ -2909,13 +2880,11 @@
     bindEvents();
     initMaterialSelector();
     recalculate();
-    compareUnlocked = readCompareStorage("smiprog.compare.cataloguePrices", false) === true;
     const savedDiscount = readCompareStorage("smiprog.compare.discount", {});
     compareDiscountValue = savedDiscount.enabled === true ? String(savedDiscount.value ?? "") : "";
     const savedMoney = readCompareStorage(`smiprog.compare.money.${compareCurrency()}`, {});
     elements.machineCost.value = savedMoney.machine ?? (compareCurrency() === "SEK" ? "900" : "80");
-    elements.compareLock.hidden = true;
-    updateComparePriceAccess();
+    updateMachineCostLabel();
     renderCostData();
   }
 

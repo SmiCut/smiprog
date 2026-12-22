@@ -155,8 +155,6 @@
     [10, 0.5]
   ];
 
-  const COMPARE_PASSWORD = "XL";
-
   function toNumber(value, fallback) {
     const number = Number(value);
     return Number.isFinite(number) ? number : fallback;
@@ -1557,7 +1555,6 @@
   }
 
   global.SmiProgCore = {
-    COMPARE_PASSWORD,
     discountedToolPrice,
     calculate,
     filterTools,

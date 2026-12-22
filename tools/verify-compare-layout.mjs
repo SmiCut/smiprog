@@ -28,10 +28,6 @@ try {
     await page.locator('[data-spg-tab="compare"]').click();
     assert.deepEqual(await page.locator('.spg-compare-result-copy-group button').evaluateAll(buttons => buttons.map(b => b.id)), ['spg-copy-compare-results', 'print-compare']);
     assert.equal(await page.locator('#spg-copy-compare-results').isVisible(), true, `${file.locale}: Copy remains available`);
-    if (file.locale !== 'sv') {
-      await page.locator('#spg-compare-password').fill('XL');
-      await page.locator('#spg-unlock-compare').click();
-    }
     await page.locator('.spg-compare-discount-input:visible').first().fill('20');
     for (const [width, height, hostWidth] of cases) {
       await page.setViewportSize({ width, height });

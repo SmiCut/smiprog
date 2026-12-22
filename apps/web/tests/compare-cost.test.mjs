@@ -49,17 +49,17 @@ test("cost overrides distinguish zero from empty and reject invalid values", () 
   }
 });
 
-test("Compare with no allowed reference keeps time and machine cost without a catalogue-price fallback", () => {
+test("Compare with no reference price keeps time and machine cost without a catalogue-price fallback", () => {
   const input = timings.cases[0].input;
-  const locked = { comparePricing: { referencePrice: null } };
-  const result = core.calculate({ ...input, overrides: {} }, data, locked);
+  const missingPrice = { comparePricing: { referencePrice: null } };
+  const result = core.calculate({ ...input, overrides: {} }, data, missingPrice);
   assert.equal(result.errors.length, 0);
   assert.ok(result.cuttingData.machiningTime > 0);
   assert.ok(result.costData.machineCostPerThread > 0);
   assert.equal(result.costData.toolPrice, null);
   assert.equal(result.costData.toolingCostPerThread, null);
   assert.equal(result.costData.totalCostPerThread, null);
-  const zero = core.calculate({ ...input, overrides: { toolPrice: 0 } }, data, locked);
+  const zero = core.calculate({ ...input, overrides: { toolPrice: 0 } }, data, missingPrice);
   assert.equal(zero.costData.totalCostPerThread, zero.costData.machineCostPerThread);
   const priced = core.calculate({ ...input, overrides: {} }, data, { comparePricing: { referencePrice: 2460 } });
   assert.equal(priced.costData.toolPrice, 2460);

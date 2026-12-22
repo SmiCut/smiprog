@@ -1,15 +1,8 @@
 // Called in a fresh, local SmiProg HTML edition by SmiProgPrintKit.swift.
-async function prepareSmiProgPages(mode, fields, expectedCnc, cataloguePrices = false, discount = null) {
+async function prepareSmiProgPages(mode, fields, expectedCnc, _cataloguePrices = false, discount = null) {
   const compare = mode === 'compare';
   document.querySelector('[data-spg-tab="'+(compare ? 'compare' : 'main')+'"]').click();
   const app = document.getElementById('smiprog-app');
-  if (compare && cataloguePrices) {
-    const unlock = document.getElementById('spg-unlock-compare');
-    if (unlock.offsetWidth) {
-      document.getElementById('spg-compare-password').value = 'XL';
-      unlock.click();
-    }
-  }
   for (const {id, value} of fields) {
     const control = document.getElementById(id);
     if (!app.contains(control) || !(control instanceof HTMLSelectElement ||

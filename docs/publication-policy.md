@@ -49,9 +49,8 @@ or cost differences are not promises of savings on every machine. CNC software
 checks are not physical machining trials or controller certification.
 
 SmiProg's reference tool prices were explicitly approved for public distribution.
-They remain public and editable; they are not confidential purchase prices,
-distributor terms or current quotations. Compare's `XL` code is a UI convenience,
-not access control. Do not add confidential prices to its client-side data.
+Compare displays editable list prices in EUR and SEK to everyone. Keep confidential
+purchase costs and distributor terms out of the client-side data.
 
 ## License and branding
 

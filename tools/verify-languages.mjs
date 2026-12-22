@@ -80,18 +80,17 @@ try {
       await page.selectOption('#spg-thread-hand', 'right');
       await page.selectOption('#spg-control-system', 'fanuc');
       await page.locator('[data-spg-tab="compare"]').click();
-      assert.equal(await page.locator('#spg-compare-password').isVisible(), locale !== 'sv');
+      assert.equal(await page.locator('#spg-compare-panel input[type="password"]').count(), 0);
       assert.equal(await page.locator('#spg-machine-cost').inputValue(), locale === 'sv' ? '900' : '80');
       const input = page.locator('input.spg-compare-price-input:visible').first();
       assert.equal(await input.locator('..').locator('.spg-compare-input-unit').textContent(), locale === 'sv' ? 'kr' : '€');
       assert.equal(await input.getAttribute('placeholder'), '');
-      if (locale !== 'sv') {
-        await page.locator('#spg-compare-password').fill('xl');
-        await page.locator('#spg-unlock-compare').click();
-        assert.equal(await page.locator('#spg-compare-unlock-message').textContent(), dictionary['compare.wrongPassword']);
-        await page.locator('#spg-compare-password').fill('XL');
-        await page.locator('#spg-unlock-compare').click();
-        assert.equal(await page.locator('#spg-compare-access').isVisible(), false);
+      const listPrices = await page.locator('#spg-cost-data > .spg-compare-result-row')
+        .filter({ has: page.locator('.spg-compare-price-input') })
+        .locator('.spg-compare-cell-value').allTextContents();
+      assert.equal(listPrices.length, 2, locale);
+      for (const price of listPrices) {
+        assert.match(price, locale === 'sv' ? /[0-9] kr$/ : /[0-9] €$/, locale);
       }
       for (const [id,value] of [['spg-compare-tool-a-price','100'],['spg-compare-tool-b-price','200']]) {
         await page.locator(`#${id}`).fill(value); await page.locator(`#${id}`).blur();

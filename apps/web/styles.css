@@ -1184,38 +1184,6 @@
   margin-top: 0;
 }
 
-#smiprog-app .spg-compare-access {
-  margin-bottom: 10px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #dedede;
-}
-
-#smiprog-app #spg-compare-price-help {
-  margin: 0 0 8px !important;
-}
-
-#smiprog-app #spg-compare-unlock-message:empty {
-  display: none;
-}
-
-#smiprog-app .spg-compare-password-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-#smiprog-app #spg-compare-password {
-  width: 200px !important;
-  max-width: 100%;
-}
-
-#smiprog-app .spg-compare-password-row label {
-  margin: 0 !important;
-  font-size: 13px;
-  font-weight: 800;
-}
-
 #smiprog-app .spg-compare-workspace {
   display: grid;
   /* Keep filling the row when the first track reaches its minimum width. */

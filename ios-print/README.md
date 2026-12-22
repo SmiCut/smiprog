@@ -53,7 +53,7 @@ Varje export börjar i en ny lokal webbrapport. Skicka **alla aktuella val och e
 | Jämförelsens verktyg | spg-compare-tool-a, spg-compare-tool-b; respektive verktygs egna fält slutar på -diameter, -length, -flutes, -speed, -feed, -passes, -price eller -life |
 | Maskinkostnad | spg-machine-cost |
 
-Vid jämförelse kan appen skicka sitt aktuella val för katalogpriser som `cataloguePrices:` och aktuell rabatt som `discount:` (exempelvis `"15"` för 15 %).
+Jämförelsen visar listpriser direkt. Parametern `cataloguePrices:` finns kvar för äldre anrop. Skicka aktuell rabatt som `discount:` (exempelvis `"15"` för 15 %).
 
 När appen redan visar ett CNC-program, skicka dess text som `expectedCnc:` till `pdf`. Vid avvikande program får appen ett fel att presentera. Koppla samma verktygsdata, process och styrsystem i båda apparna. Om er iOS-version har egna beräkningsändringar behöver de stämmas av mot den version av rapportmotorn som följer med.
 

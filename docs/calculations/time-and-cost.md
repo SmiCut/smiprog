@@ -52,8 +52,8 @@ totalCostPerThread = toolingCostPerThread + machineCostPerThread
 Core defaults are 120 minutes tool life and EUR 80/hour machine cost when omitted.
 Life must be positive; price and rate must be nonnegative. Zero price is a valid
 explicit override. In Compare, an empty price falls back to an available catalogue
-reference only. Locked EUR prices, missing references and custom tools have no
-fallback price: tooling and total costs stay unavailable, but time and machine
+reference. For custom tools and tools without a list price, tooling and total
+costs stay unavailable until a price is entered. Time and machine
 cost can still be compared. Never treat an unavailable price as zero.
 These are scenario inputs, not measured tool life or a quotation. No extra setup,
 scrap or tool-change cost term is added; a user's hourly rate may include their
@@ -63,8 +63,7 @@ The Swedish UI uses SEK and defaults to 900 kr/hour; other languages use EUR and
 80 EUR/hour. Swedish reference prices follow the supplied catalogue conversion:
 round the EUR price to cents, then `floor((cents * 108 + 500) / 1000)` gives whole
 SEK. This is a fixed catalogue rule, not a live exchange rate. Own prices and
-machine rates are stored separately by currency. `XL` reveals EUR references;
-Swedish references are visible directly. All of these values remain public data.
+machine rates are stored separately by currency. Both editions display list prices directly.
 
 ### Preserved reference example
 
@@ -88,8 +87,7 @@ symmetric. A zero or nonfinite baseline suppresses the percentage.
 
 ## Public data and verification
 
-Reference prices and `XL` are public. The unlock code is not authentication;
-never put confidential customer terms or purchase costs into the HTML or CSV.
+Use only public list prices in the HTML and CSV files.
 The [publication policy](../publication-policy.md) preserves SmiCut's explicit
 approval of public editable reference prices while keeping confidential business
 data private.

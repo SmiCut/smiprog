@@ -18,8 +18,6 @@ try {
   page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   await page.goto(url);
   await page.locator('[data-spg-tab="compare"]').click();
-  await page.fill("#spg-compare-password", "XL");
-  await page.click("#spg-unlock-compare");
   for (const scenario of costs.cases) {
     const a = timings.cases.find(entry => entry.id === scenario.timingCaseA).input;
     const b = timings.cases.find(entry => entry.id === scenario.timingCaseB).input;

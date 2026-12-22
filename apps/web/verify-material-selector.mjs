@@ -100,7 +100,6 @@ try {
   await first.locator('[data-sms-calculator="main"]').click();
   assert.equal(await page.locator("#spg-main-panel").isVisible(), true);
   await page.locator('[data-spg-tab="materialselector"]').click();
-  page.once("dialog", dialog => dialog.accept("XL"));
   await first.locator('[data-sms-calculator="compare"]').click();
   assert.equal(await page.locator("#spg-compare-panel").isVisible(), true);
   await page.locator('[data-spg-tab="materialselector"]').click();

@@ -92,9 +92,8 @@ Use the online version for AI-assisted selection.
 - Generate CNC programs for supported Fanuc / ISO and Heidenhain configurations.
 - Compare two tools, machining times and costs using your own prices.
 
-Compare is open to everyone. `XL` reveals EUR catalogue
-prices; Swedish SEK reference prices are visible directly. The code is a display
-convenience, not a security feature. Prices are editable and are not a quotation.
+Compare shows public list prices in SEK for Swedish and EUR for all other languages.
+You can enter your own prices or apply a shared discount.
 
 **Verify the CNC program for your controller, machine and setup before machining.**
 Heidenhain supports right- and left-hand vertical milling; Heidenhain lathe thread

@@ -74,13 +74,7 @@ try {
       assert.deepEqual(colors, ['rgb(47, 104, 164)', 'rgb(47, 104, 164)']);
     }
   };
-  assert.equal(await inputs().count(), 0);
-  assert.equal(await row('Price after discount').count(), 0);
-  await page.locator('#spg-compare-password').fill('xl');
-  await page.locator('#spg-unlock-compare').click();
-  assert.equal(await inputs().count(), 0);
-  await page.locator('#spg-compare-password').fill('XL');
-  await page.locator('#spg-unlock-compare').click();
+  assert.equal(await page.locator('#spg-compare-panel input[type="password"]').count(), 0);
   assert.equal(await inputs().count(), 2);
   assert.equal(await page.locator('#spg-compare-discount-controls, #spg-compare-apply-discount').count(), 0);
   await synced('');
@@ -232,7 +226,7 @@ try {
   await synced('');
   assert.deepEqual(errors, []);
   console.log('PASS restore buttons: all six editable rows, tools A/B, shared discount reset, 18px buttons, 8px spacing, desktop/mobile.');
-  console.log('PASS English preview: scripts parse; unlock; A/B live sync; decimals; clearing; zero; 100%; invalid values; price state; cost calculations; copy; reload; 8 desktop/mobile sizes.');
+  console.log('PASS English preview: scripts parse; public prices; A/B live sync; decimals; clearing; zero; 100%; invalid values; price state; cost calculations; copy; reload; 8 desktop/mobile sizes.');
 } finally {
   await browser.close();
 }

@@ -38,7 +38,9 @@ try {
    await p.locator('#spg-copy-cnc').click();assert((await p.evaluate(()=>window.__copied)).endsWith(await p.locator('#spg-cnc-program').inputValue()));
    await p.screenshot({path:path.join(screenshotDir,`${mode}-calculator-${width}.png`),fullPage:true});
    await p.locator('#spg-thread-length').fill('0');assert.equal(await p.locator('#spg-cnc-program').inputValue(),'');
-   await p.locator('[data-spg-tab="compare"]').click();if(file.locale!=='sv'){await p.locator('#spg-compare-password').fill('XL');await p.locator('#spg-unlock-compare').click();}assert(await p.locator('#spg-compare-content').isVisible());
+   await p.locator('[data-spg-tab="compare"]').click();
+   assert.equal(await p.locator('#spg-compare-panel input[type="password"]').count(), 0);
+   assert(await p.locator('#spg-compare-content').isVisible());
    await p.locator('[data-spg-tab="information"]').click();
    await p.waitForFunction(()=>Array.from(document.images).filter(i=>i.offsetWidth).every(i=>i.complete&&i.naturalWidth>0));
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

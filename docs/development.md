@@ -20,11 +20,9 @@ phone sizes, including narrow WordPress columns inside wider browser windows.
 Compare's workspace responds to its available container width; its setup button
 stays beside the note except on portrait phones up to 560 px.
 
-Compare's shared discount is available with price access (unlocked EUR prices or
-the existing public SEK prices). Two mirrored percent fields in the net-price
-row edit one shared discount, including when users enter their own tool prices.
-There is no separate discount toolbar or switch. Keep the net-price row visible
-whenever prices are unlocked. Empty fields show blue dashes; a positive valid
+Compare shows list prices and the net-price row in both EUR and SEK.
+Two mirrored percent fields edit one shared discount, including when users
+enter their own tool prices. Empty fields show blue dashes. A positive valid
 discount applies immediately and greys out the original prices. Zero uses the
 original prices. Use matching fixed currency/percent suffixes inside the inputs,
 not placeholders that disappear while typing. Keep them visible after editing,
@@ -186,7 +184,7 @@ fixtures and release assets. Public branches are not a confidential review area.
 The original Excel workbooks and audit working files remain private; the selected
 public fixtures and image originals support reproducible tests and builds.
 
-The current release baseline is v1.4.1 (all 23 languages). It uses complete HTML
+The current release baseline is v1.4.4 (all 23 languages). It uses complete HTML
 for both downloads and direct embedding; the standalone and embedded checks run
 at desktop/mobile widths. Historical version labels in technical documents record
 when a change was introduced, not an unreleased controller status.

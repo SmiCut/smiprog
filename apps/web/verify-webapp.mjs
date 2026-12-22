@@ -199,8 +199,6 @@ await page.selectOption("#spg-thread-profile", "m");
 await page.fill("#spg-thread-length", "12");
 
 await page.click("[data-spg-tab=\"compare\"]");
-await page.fill("#spg-compare-password", "XL");
-await page.click("#spg-unlock-compare");
 
 const compareVisible = await page.locator("#spg-compare-content").isVisible();
 const costRows = await page.locator("#spg-cost-data .spg-result-row").count();

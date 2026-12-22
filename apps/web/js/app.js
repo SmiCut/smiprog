@@ -158,6 +158,7 @@
 
   function createCompareDiscountInput(side, mobile = false) {
     const input = document.createElement("input");
+    input.setAttribute("data-private", "");
     input.id = `spg-compare-discount-${side}${mobile ? "-mobile" : ""}`;
     input.className = "spg-control spg-compare-discount-input";
     if (mobile) input.classList.add("spg-compare-mobile-row-input");
@@ -180,10 +181,12 @@
   }
 
   function writeCompareStorage(key, value) {
+    if (jobIsolated) return;
     try { global.localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* Session values remain usable. */ }
   }
 
   function compareCurrency() {
+    if (jobCurrency) return jobCurrency;
     return (i18n.getLocale ? i18n.getLocale() : "en").split("-")[0] === "sv" ? "SEK" : "EUR";
   }
 
@@ -210,6 +213,9 @@
 
   function useCurrentCompareSetup() {
     const firstVisit = !compareInitialized;
+    jobHand = elements.threadHand.value;
+    jobArticles.a = jobArticles.main;
+    delete jobArticles.b;
     compareInitialized = true;
     const main = getMainThreadControls();
     const target = getCompareThreadControls();
@@ -238,7 +244,7 @@
       a.length.value = elements.overrideEdgeLength.value;
       a.flutes.value = elements.overrideFlutes.value;
     }
-    if (firstVisit) {
+    if (firstVisit && !jobIsolated) {
       const saved = readCompareStorage(`smiprog.compare.money.${compareCurrency()}`, {});
       elements.compareToolAPrice.value = saved.a ?? "";
       elements.compareToolBPrice.value = saved.b ?? "";
@@ -1244,7 +1250,7 @@
         feedPerTooth: elements.overrideFeed.value,
         radialPasses: elements.overrideRadialPasses.value
       },
-      machineCost: elements.machineCost.value,
+      machineCost: jobIsolated ? undefined : elements.machineCost.value,
       toolLife: "120"
     };
   }
@@ -1254,7 +1260,7 @@
     const requestedId = String(selectedToolId || "");
     const customSelected = requestedId === CUSTOM_TOOL_ID || elements.tool.value === CUSTOM_TOOL_ID;
     elements.tool.innerHTML = "";
-    if (needsThreadLength) {
+    if (needsThreadLength && !(jobIsolated && customSelected)) {
       elements.tool.appendChild(option("", uiText("tool.enterThreadLength", "Enter thread length"), true));
       elements.tool.value = "";
       updateCustomToolVisibility();
@@ -1388,7 +1394,8 @@
       diameter: elements.compareDiameter.value,
       pitch: elements.comparePitch.value,
       threadLength: elements.compareThreadLength.value,
-      safetyDistance: "2",
+      safetyDistance: jobIsolated ? "0" : "2",
+      threadHand: jobHand,
       machineCost: compareFieldValue(elements.machineCost)
     };
   }
@@ -1435,7 +1442,7 @@
     const previousCustomBaseId = getCompareCustomBaseToolId(side);
 
     controls.tool.innerHTML = "";
-    if (needsThreadLength) {
+    if (needsThreadLength && !(jobIsolated && customSelected)) {
       controls.tool.appendChild(option("", uiText("tool.enterThreadLength", "Enter thread length"), true));
       return "";
     }
@@ -2090,6 +2097,8 @@
     const needsThreadLength = !hasCompareThreadLengthInput();
     const candidates = needsThreadLength ? [] : core.filterTools(data, operationInput);
     updateCompareToolOptions(candidates, { needsThreadLength });
+    const missingA = resolveJobArticle("a", candidates, elements.compareToolA);
+    const missingB = resolveJobArticle("b", candidates, elements.compareToolB);
 
     if (needsThreadLength) {
       elements.compareSummary.textContent = uiText("compare.enterThreadLength", "Enter thread length to compare tools.");
@@ -2111,6 +2120,10 @@
     const resultB = core.calculate(inputB, data, pricing("b"));
     addCompareCustomToolError("a", resultA);
     addCompareCustomToolError("b", resultB);
+    if (missingA || (jobIsolated && (!elements.compareThreadSize.value || invalidDraft(inputA, elements.compareToolA.value === CUSTOM_TOOL_ID))))
+      blockJobResult(resultA, uiText(missingA ? "jobs.missing" : "error.cutting"));
+    if (missingB || (jobIsolated && (!elements.compareThreadSize.value || invalidDraft(inputB, elements.compareToolB.value === CUSTOM_TOOL_ID))))
+      blockJobResult(resultB, uiText(missingB ? "jobs.missing" : "error.cutting"));
 
     updateCompareToolMeta("a", candidates, resultA);
     updateCompareToolMeta("b", candidates, resultB);
@@ -2261,6 +2274,7 @@
     if (!options || !options.keepTool) {
       updateToolOptions(preCandidates, input.selectedToolId, { needsThreadLength });
     }
+    const missing = resolveJobArticle("main", preCandidates, elements.tool);
     if (!isCustomToolSelected()) {
       const selected = preCandidates.find(tool => String(tool.id) === elements.tool.value);
       const nextId = selected ? String(selected.id) : "";
@@ -2275,13 +2289,20 @@
     } else {
       diameterToolId = "";
     }
-    const result = core.calculate(getInput(), data);
+    if (options?.jobMarked !== undefined) elements.markedDiameter.value = options.jobMarked;
+    const actual = getInput();
+    const result = core.calculate(actual, data);
+    const incomplete = jobIsolated && (!elements.threadSize.value || invalidDraft(actual,isCustomToolSelected()) ||
+      (!isCustomToolSelected() && !/^\d+(?:[.,]\d+)?$/.test(elements.markedDiameter.value)));
+    if (missing || incomplete) blockJobResult(result, uiText(missing ? "jobs.missing" : "error.cutting"));
+    elements.copyCnc.disabled = !result.canGenerateCncProgram;
     currentResult = result;
     renderTool(result);
     renderCuttingData(result);
     renderProgram(result);
     renderCostData(result);
     updateNote(result);
+    if (missing || incomplete) setNote(result.errors[0]);
   }
 
   function buildCuttingDataCopyText() {
@@ -2347,6 +2368,7 @@
   }
 
   function setActiveTab(tabName) {
+    if (tabName === "main" || tabName === "compare") jobView = tabName === "main" ? "milling" : "compare";
     if (tabName === "compare" && !compareInitialized) useCurrentCompareSetup();
     elements.tabs.forEach((tab) => {
       const active = tab.dataset.spgTab === tabName;
@@ -2370,6 +2392,7 @@
   }
 
   async function copyCncProgram() {
+    if (!currentResult?.canGenerateCncProgram) return;
     elements.copyMessage.textContent = "";
     elements.cuttingDataCopyMessage.textContent = "";
     const compareCopyMessage = document.getElementById("spg-compare-copy-message");
@@ -2478,6 +2501,7 @@
     bindInfoHelp();
     bindRecalculateEvents(elements.markedDiameter);
     elements.resetDiameter.addEventListener("click", () => {
+      jobs.edited();
       elements.markedDiameter.value = catalogueDiameter.replace(".", ",");
       recalculate({ keepTool: true });
     });
@@ -2562,6 +2586,7 @@
     elements.compareThreadProfile.addEventListener("input", handleCompareThreadProfileChange);
     elements.compareThreadProfile.addEventListener("change", handleCompareThreadProfileChange);
     elements.tool.addEventListener("change", () => {
+      delete jobArticles.main;
       requestedToolId = elements.tool.value;
       if (isCustomToolSelected()) {
         const baseTool = currentResult && currentResult.tool && !currentResult.tool.isCustom ? currentResult.tool : null;
@@ -2588,6 +2613,7 @@
       });
     });
     elements.compareToolA.addEventListener("change", () => {
+      delete jobArticles.a;
       const previousToolId = compareToolAId;
       compareToolAId = elements.compareToolA.value;
       if (compareToolAId === CUSTOM_TOOL_ID && previousToolId && previousToolId !== CUSTOM_TOOL_ID) {
@@ -2599,6 +2625,7 @@
       recalculate({ keepTool: true });
     });
     elements.compareToolB.addEventListener("change", () => {
+      delete jobArticles.b;
       const previousToolId = compareToolBId;
       compareToolBId = elements.compareToolB.value;
       if (compareToolBId === CUSTOM_TOOL_ID && previousToolId && previousToolId !== CUSTOM_TOOL_ID) {
@@ -2611,7 +2638,7 @@
     });
     elements.copyCuttingData.addEventListener("click", copyCuttingData);
     elements.copyCnc.addEventListener("click", copyCncProgram);
-    document.getElementById("spg-use-current-setup").addEventListener("click", useCurrentCompareSetup);
+    document.getElementById("spg-use-current-setup").addEventListener("click", () => { jobs.edited(); useCurrentCompareSetup(); });
     [elements.machineCost, elements.compareToolAPrice, elements.compareToolBPrice].forEach(input => input.addEventListener("input", persistComparePrices));
     elements.tabs.forEach((tab) => {
       tab.addEventListener("click", () => setActiveTab(tab.dataset.spgTab));
@@ -2880,6 +2907,7 @@
     bindEvents();
     initMaterialSelector();
     recalculate();
+    for (const input of [elements.machineCost, elements.compareToolAPrice, elements.compareToolBPrice]) input.setAttribute("data-private", "");
     const savedDiscount = readCompareStorage("smiprog.compare.discount", {});
     compareDiscountValue = savedDiscount.enabled === true ? String(savedDiscount.value ?? "") : "";
     const savedMoney = readCompareStorage(`smiprog.compare.money.${compareCurrency()}`, {});
@@ -2892,6 +2920,588 @@
     throw new Error("SmiProg data or core module is missing.");
   }
 
+  function jobCodec(materials) {
+    const str = { type: 'string' }, bool = { type: 'boolean' }, num = { type: 'number' }
+    const choices = (...values) => ({ enum: values })
+    const fields = names => Object.fromEntries(names.split(' ').map(k => [k, str]))
+    const record = (required, optional = {}) => ({
+      type: 'object', additionalProperties: false, required: Object.keys(required),
+      properties: { ...required, ...Object.fromEntries(Object.entries(optional)
+        .map(([k,v]) => [k, { anyOf: [v, {type: 'null'}] }])) }
+    })
+    function prog(materialID) {
+      const draft = record({
+        materialID, ...fields('size diameter pitch length safety markedDiameter customDiameter customLength customFlutes speed feed'),
+        hand: choices('right','left'), customTool: bool, radialPasses: {type:'integer', minimum:-Number.MAX_SAFE_INTEGER, maximum:Number.MAX_SAFE_INTEGER}
+      }, {
+        controlSystem: choices('fanuc','heidenhain'), manufacturingProcess: choices('machining-center','lathe-live-tool'),
+        threadProfile: choices('m','m-manual','unc','unf','unef','un','g','g-manual','bspt','pg','npt','nptf','npsf'),
+        customToolType: choices(1,2,3,4), article:str, radialPassesText:str
+      })
+      const side = record({milling:draft,life:str})
+      const prices = record({currency:choices('EUR','SEK'), ...fields('a b hourlyRate discount')})
+      return record({version:{const:1}, name:str, mode:choices('milling','compare'), milling:draft, operation:draft,
+        initialized:bool, a:side, b:side}, {prices})
+    }
+    const own = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key)
+    const plain = obj => obj !== null && typeof obj === 'object' && !Array.isArray(obj) &&
+      (Object.getPrototypeOf(obj) === Object.prototype || Object.getPrototypeOf(obj) === null)
+
+    // Only the subset generated above. Never accept schema definitions from a job file.
+    function matches(rule,x) {
+      if (own(rule,'const')) return rule.const === x
+      if (rule.enum) return rule.enum.includes(x)
+      if (rule.anyOf) return rule.anyOf.some(r => matches(r,x))
+      if (rule.oneOf) return rule.oneOf.filter(r => matches(r,x)).length === 1
+      switch (rule.type) {
+        case 'null': return x === null
+        case 'string': return typeof x === 'string'
+        case 'boolean': return typeof x === 'boolean'
+        case 'integer': return Number.isSafeInteger(x) && x >= rule.minimum && x <= rule.maximum
+        case 'number': return Number.isFinite(x)
+        case 'array': return Array.isArray(x) && x.every(v => matches(rule.items,v))
+        case 'object': return plain(x) && rule.required.every(k => own(x,k)) &&
+          Object.keys(x).every(k => own(rule.properties,k) && matches(rule.properties[k],x[k]))
+        default: return false
+      }
+    }
+    function fail(code) { throw new Error(code) }
+
+
+    const schema = prog(choices(...materials))
+    function unknown(rule,x) {
+      if (x==null) return false
+      if (rule.anyOf) return unknown(rule.anyOf[0],x)
+      if (rule.oneOf && plain(x)) return !rule.oneOf.some(r=>own(x,r.required[0]) && !unknown(r,x))
+      if (rule.type==='array' && Array.isArray(x)) return x.some(v=>unknown(rule.items,v))
+      return rule.type==='object' && plain(x) && Object.keys(x).some(k=>!own(rule.properties,k)||unknown(rule.properties[k],x[k]))
+    }
+    function check(o) {
+      if(!plain(o)) fail('invalid')
+      if (own(o,'format')) fail('wrongKind')
+      if(!Number.isSafeInteger(o.version)) fail('invalid')
+      if(o.version!==1) fail('version')
+      if(!matches(schema,o)) fail(unknown(schema,o)?'unsupported':'invalid')
+      const len=typeof Intl.Segmenter==='function'?new Intl.Segmenter().segment(o.name):o.name
+      let count=0
+      for(const part of len) if(++count>160) fail('name')
+      return o
+    }
+    function decode(filename,bytes) {
+      if(bytes.length>262144) fail('tooLarge')
+      return check(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))
+    }
+    function encode(value,{includePrices}) {
+      check(value)
+      if (!includePrices) delete value.prices
+      else if (!value.prices) fail('pricesMissing')
+      if(!value.name.trim()) fail('name')
+      const bytes=new TextEncoder().encode(JSON.stringify(value))
+      if(bytes.length>262144) fail('tooLarge')
+      return bytes
+    }
+    return {decode,encode}
+  }
+  // Local single-job exchange. No file data is placed in storage or sent to a service.
+  function installJobs(root, tabs, kind, text, createAdapter, materials) {
+    const ext = '.' + kind;
+    const node = (tag, label, cls) => {
+      const e = document.createElement(tag);
+      if (label != null) e.textContent = label;
+      if (cls) e.className = cls;
+      return e;
+    };
+    const button = (label, onClick, cls) => {
+      const b = node('button', label, cls);
+      b.type = 'button';
+      b.onclick = onClick;
+      return b;
+    };
+    // Keep the action outside the scrolling tablist and its keyboard navigation.
+    const nav = node('div', null, 'sj-nav');
+    tabs.classList.add('sj-tabs');
+    const bar = node('div', null, 'sj-bar');
+    const status = node('span', '', 'sj-status');
+    status.setAttribute('aria-live', 'polite');
+    const title = node('span', '', 'sj-title');
+    const step = node('span', '', 'sj-step');
+    title.dir = 'auto';
+    title.setAttribute('data-private', '');
+    const current = node('div', null, 'sj-current');
+    current.append(node('small',text.current),step,title);
+    const trigger = button(null, menu, 'sj-trigger');
+    trigger.title = text.jobs;
+    trigger.setAttribute('aria-label', text.jobs);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    const icon = node('span', '', 'sj-folder');
+    icon.setAttribute('aria-hidden','true');
+    trigger.append(icon, node('span',text.jobs,'sj-label'));
+    bar.append(status, current, trigger);
+    tabs.before(nav);
+    nav.append(tabs, bar);
+
+    let adapter, codec, dialog, picker, lastSection, generation = 0, dirty = false, name = '';
+    function edited() {
+      generation++;
+      dirty = true;
+      if (status.textContent) status.textContent = '';
+    }
+    function observe(e) {
+      if (bar.contains(e.target) || !e.target.matches('select,input') || e.target.closest('#scd-materialselector-section,#spg-material-selector-panel')) return;
+      edited();
+    }
+    root.addEventListener('input', observe, true);
+    root.addEventListener('change', observe, true);
+    function showName(value) {
+      title.textContent = title.title = name = value;
+    }
+    function start() {
+      if (adapter) return;
+      adapter = createAdapter(edited, (index,count)=>{
+        step.textContent = index>=0 && count>1 ? (index+1)+' / '+count : '';
+      });
+      if (lastSection) adapter.navigate(lastSection);
+      codec = jobCodec(materials());
+      dialog = node('dialog', null, 'sj-dialog');
+      dialog.setAttribute('data-private','');
+      dialog.id = kind + '-job-dialog';
+      trigger.setAttribute('aria-controls', dialog.id);
+      picker = node('input');
+      picker.type = 'file';
+      picker.accept = ext;
+      picker.hidden = true;
+      picker.onchange = () => {
+        const files = Array.from(picker.files);
+        picker.value = '';
+        if (files.length) read(files);
+      };
+      bar.append(picker, dialog);
+      dialog.onclose = () => {
+        if (!dialog.open) {
+          if (listening) endMenu();
+          dialog.replaceChildren();
+        }
+      };
+      dialog.onkeydown = e => {
+        if (listening && e.key==='Escape') {
+          e.preventDefault();
+          close();
+        }
+      };
+    }
+    let listening;
+    function endMenu() {
+      listening.abort();
+      listening = null;
+      trigger.setAttribute('aria-expanded','false');
+      dialog.classList.remove('sj-menu','sj-above');
+      bar.append(current);
+    }
+    function close(restoreFocus=true) {
+      if (listening) endMenu();
+      dialog.close();
+      if (restoreFocus) trigger.focus({preventScroll:true});
+    }
+    function display(heading, content, actions, focus) {
+      if (listening) close();
+      dialog.removeAttribute('aria-label');
+      dialog.setAttribute('aria-labelledby', kind + '-job-action');
+      const h = node('h2', heading);
+      h.id = kind + '-job-action';
+      const group = node('div', null, 'sj-actions');
+      const cancel = button(text.cancel, close);
+      group.append(cancel, ...actions);
+      dialog.replaceChildren(h, ...content, group);
+      if (!dialog.open) dialog.showModal();
+      if (focus?.type==='text' && window.matchMedia('(pointer:coarse)').matches) {
+        // Leave the touch keyboard closed until the user chooses to rename the job.
+        h.tabIndex=-1;
+        h.focus();
+      } else (focus || cancel).focus();
+    }
+    function error(message) {
+      status.textContent = message;
+      display(text.jobs, [node('div', message, 'sj-warning')], []);
+    }
+    function menu() {
+      start();
+      if (listening) return close();
+      generation++;
+      const open = button(text.open, () => { close(); picker.click(); });
+      const choices = [open];
+      if (adapter.active()) choices.push(button(text.saveAs, () => save()));
+      choices.push(button(text.new, () => replace(null, '')));
+      adapter.menu?.(choices, node, close);
+      if (name || step.textContent) choices.unshift(current);
+      dialog.removeAttribute('aria-labelledby');
+      dialog.setAttribute('aria-label',text.jobs);
+      dialog.replaceChildren(...choices);
+      dialog.classList.add('sj-menu');
+      trigger.setAttribute('aria-expanded','true');
+      dialog.show();
+      const rect=bar.getBoundingClientRect();
+      dialog.classList.toggle('sj-above',rect.bottom+dialog.offsetHeight+10>innerHeight && rect.top>innerHeight-rect.bottom);
+      open.focus({preventScroll:true});
+      // Dismiss on outside interaction without stealing focus from a calculator field.
+      listening = new AbortController();
+      const dismiss = e => { if (!bar.contains(e.target)) close(false); };
+      for (const event of ['pointerdown','focusin'])
+        document.addEventListener(event, dismiss, {capture:true,signal:listening.signal});
+    }
+    function replace(obj, message) {
+      const apply = () => {
+        const restore = adapter.backup();
+        try {
+          adapter.apply(obj);
+          showName(obj?.name || '');
+          dirty = false;
+          generation++;
+          status.textContent = obj ? text.current : text.new;
+          if (dialog.open) close();
+          else trigger.focus();
+        } catch {
+          restore();
+          error(text.invalid);
+        }
+      };
+      if (!dirty && !message) return apply();
+      const actions = [];
+      if (dirty && adapter.canSave()) actions.push(button(text.saveAs, () => save(() => replace(obj, message))));
+      actions.push(button(obj ? text.open : text.new, apply, 'sj-primary'));
+      display(dirty ? text.replace : text.open, message ? [node('div', message)] : [], actions);
+    }
+    async function read(files) {
+      start();
+      const task = ++generation;
+      const file = files[0];
+      if (files.length !== 1 || !file) return error(text.one);
+      const other = kind === 'smicalc' ? 'smiprog' : 'smicalc';
+      const wrong = text.wrong;
+      if (!file.name.toLowerCase().endsWith(ext)) return error(file.name.toLowerCase().endsWith('.'+other) ? wrong : text.one);
+      if (file.size > 262144) return error(text.large);
+      let bytes;
+      try { bytes = new Uint8Array(await file.arrayBuffer()); }
+      catch { if (generation === task) error(text.read); return; }
+      if (task !== generation) return;
+      try {
+        const job = codec.decode(file.name, bytes);
+        const notice = adapter.validate(job);
+        replace(job, notice);
+      } catch (e) {
+        error(({version:text.version,wrongKind:wrong,tooLarge:text.large,unsupported:text.unsupported})[e.message] || text.invalid);
+      }
+    }
+    function save(after) {
+      const input = node('input');
+      input.type = 'text';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.value = name.trim() ? name : adapter.suggest();
+      const suggested = input.value;
+      const field = node('label', text.name);
+      const line = node('span', null, 'sj-name');
+      line.append(input, node('span', ext));
+      field.append(line);
+      const content = [field];
+      const prices = node('input');
+      prices.type = 'checkbox';
+      if (adapter.currency?.()) {
+        const check = node('label', null, 'sj-prices');
+        check.append(prices, node('span', text.prices+' ('+adapter.currency()+')'));
+        content.push(check, node('small', text.details));
+      }
+      const feedback = node('div', '', 'sj-warning');
+      feedback.setAttribute('role','alert');
+      content.push(feedback);
+      const download = () => {
+        try {
+          const job = adapter.exportJob(prices.checked);
+          if (!job) return;
+          job.name = input.value === suggested && name.trim() ? name : input.value;
+          adapter.validate(job);
+          const data = codec.encode(job,{includePrices:prices.checked});
+          const link = node('a');
+          const base = job.name.split(/[\\/]/).pop().replace(/[\x00-\x1f\x7f:*?"<>|\u202a-\u202e\u2066-\u2069]/g,'').trim()
+            .replace(/(?:\.(?:smicalc|smiprog))+$/i,'').replace(/^[. ]+|[. ]+$/g,'');
+          link.download = (Array.from(base).slice(0,54).join('') || kind) + ext;
+          link.href = URL.createObjectURL(new Blob([data],{type:'application/json'}));
+          link.hidden = true;
+          dialog.append(link);
+          try { link.click(); } finally { setTimeout(()=>URL.revokeObjectURL(link.href),30000); link.remove(); }
+          dirty = false;
+          showName(job.name);
+          status.textContent = text.download;
+          close();
+          if (after) after();
+        } catch(e) {
+          feedback.textContent = e.message === 'name' ? text.name+' (1–160)' : e.message === 'tooLarge' ? text.large : text.invalid;
+          input.focus();
+        }
+      };
+      input.onkeydown = e => { if (e.key==='Enter' && !e.isComposing) {e.preventDefault();download();} };
+      display(text.saveAs, content, [button(text.save, download, 'sj-primary')], input);
+      if (document.activeElement===input) input.select();
+    }
+    root.addEventListener('click', e => {
+      if (e.target.closest('[data-scd-section],[data-spg-tab],[data-spg-start-tab]')) generation++;
+    },true);
+    let depth = 0;
+    function dragging(e) { return Array.from(e.dataTransfer?.types || []).includes('Files'); }
+    function clearDrop() { depth=0;root.classList.remove('sj-over');status.textContent=''; }
+    root.addEventListener('dragenter', e => {
+      if (!dragging(e)) return;
+      e.preventDefault();
+      if (++depth === 1) { root.classList.add('sj-over'); status.textContent=text.drop; }
+    });
+    root.addEventListener('dragleave', () => { if (depth && !--depth) clearDrop(); });
+    root.addEventListener('dragover', e => { if (dragging(e)) {e.preventDefault(); e.dataTransfer.dropEffect='copy';} });
+    root.addEventListener('drop', e => {
+      if (!dragging(e)) return;
+      e.preventDefault();
+      clearDrop();
+      if (listening) close();
+      if (!dialog?.open) read(Array.from(e.dataTransfer.files));
+    });
+    return {edited, navigate(section) {
+      if (section!=='start' && section!=='materialselector') lastSection=section;
+      adapter?.navigate(section);
+    }};
+  }
+  // File articles are catalogue descriptions. Never substitute the first candidate for a missing one.
+  let jobCurrency = '', jobArticles = {}, jobIsolated = false, jobHand = 'right', jobView = 'milling';
+  const jobRoot = document.getElementById('smiprog-app');
+  function resolveJobArticle(side, candidates, select) {
+    const article = jobArticles[side];
+    if (!article) return false;
+    const found = candidates.find(t=>t.description===article);
+    if (select.value===CUSTOM_TOOL_ID) {
+      if(side==='main') customBaseToolId=found ? String(found.id) : '';
+      else setCompareCustomBaseToolId(side,found ? String(found.id) : '');
+      return !found;
+    }
+    if (found) {
+      select.value=String(found.id);
+      if(side==='main') requestedToolId=customBaseToolId=select.value;
+      else {
+        setCompareCustomBaseToolId(side,select.value);
+        if(side==='a') compareToolAId=select.value;
+        else compareToolBId=select.value;
+      }
+      return false;
+    }
+    select.prepend(option('',article+' — '+uiText('jobs.missing'),true));
+    select.selectedIndex=0;
+    return true;
+  }
+  function blockJobResult(result,message) {
+    result.errors=[message];
+    result.tool=result.cuttingData=result.costData=null;
+    result.canGenerateCncProgram=false;
+    result.cncProgram=[];
+  }
+  function invalidDraft(input,custom) {
+    const o=input.overrides;
+    const bad=v=>v!=='' && !/^\d+(?:[.,]\d+)?$/.test(v);
+    return !input.diameter || !input.pitch || !input.threadLength || [input.diameter,input.pitch,input.threadLength,input.safetyDistance,o.cuttingSpeed,o.feedPerTooth].some(bad)
+      || input.safetyDistance===''
+      || (o.radialPasses!=='' && !/^[123]$/.test(o.radialPasses))
+      || (custom && (!o.cutterDiameter || !o.cuttingEdgeLength || !o.flutes ||
+          bad(o.cutterDiameter)||bad(o.cuttingEdgeLength)||!/^\d+$/.test(o.flutes)));
+  }
+  function programJobs() {
+    const E=elements;
+    const sides=['a','b'];
+    let source, initial;
+    const control = side => side==='main' ? {
+      tool:E.tool,diameter:E.overrideCutterDiameter,length:E.overrideEdgeLength,flutes:E.overrideFlutes,
+      speed:E.overrideCuttingSpeed,feed:E.overrideFeed,passes:E.overrideRadialPasses
+    } : getCompareControls(side);
+    const blank=()=>({materialID:'material-14',size:'M10',diameter:'10',pitch:'1.5',length:'15',safety:'2',hand:'right',
+      customTool:false,markedDiameter:'',customDiameter:'',customLength:'',customFlutes:'',speed:'',feed:'',radialPasses:0});
+    const fresh=()=>({version:1,mode:'milling',milling:blank(),operation:blank(),initialized:false,
+      a:{milling:blank(),life:''},b:{milling:blank(),life:''}});
+    const numeric=(input,value)=>{
+      const s=String(value??'');
+      if(input.type==='number' || input.dataset.jobNumeric) {
+        input.dataset.jobNumeric='1';
+        input.type=s && !/^-?\d+(?:[.,]\d+)?$/.test(s)?'text':'number';
+        input.inputMode='decimal';
+      }
+      input.value=input.type==='number'?s.replace(',','.'):s;
+    };
+    // Older iOS drafts may mark the size as manual while retaining the parent profile.
+    function profileFor(d) {
+      const id=d.threadProfile||'m';
+      if(d.size!=='manual') return id;
+      return ({m:'m-manual',unc:'un',unf:'un',unef:'un',g:'g-manual'})[id]||id;
+    }
+    function validate(obj) {
+      const notes=[];
+      if(obj.prices && obj.prices.currency!==compareCurrency())
+        notes.push(jobText.details+' · '+compareCurrency()+' → '+obj.prices.currency+'?');
+      for (const d of [obj.milling,obj.operation,obj.a.milling,obj.b.milling]) {
+        const profile=profileFor(d);
+        if(d.controlSystem==='heidenhain' && d.manufacturingProcess==='lathe-live-tool') throw Error('invalid');
+        if(!isManualThreadProfile(profile) && !getThreadSizes(profile).some(s=>s.label===d.size)) throw Error('invalid');
+        if(d.article===CUSTOM_TOOL_ID || d.article==='__native_manual__') throw Error('invalid');
+        if(d.customToolType!=null) notes.push(jobText.keep);
+      }
+      return [...new Set(notes)].join(' ');
+    }
+    function setOperation(d,compare) {
+      const c=compare?getCompareThreadControls():getMainThreadControls();
+      (compare?E.compareMaterial:E.material).value=d.materialID;
+      c.threadProfile.value=profileFor(d);
+      const pitch=updatePitchField(c);
+      if(compare) currentComparePitchMode=pitch;
+      else currentPitchMode=pitch;
+      numeric(c.diameter,d.diameter);
+      numeric(c.pitch,d.pitch);
+      const size=getThreadSizes(c.threadProfile.value).find(x=>x.label===d.size);
+      updateThreadSizeOptions(size?.value,c);
+      if(size) {
+        const matches=(text,n)=>/^\d+(?:[.,]\d+)?$/.test(text) && roundDimension(text.replace(',','.'))===roundDimension(n);
+        if(matches(d.diameter,size.diameter) && matches(d.pitch,getThreadSizePitchValue(size,pitch))) {
+          applyThreadSizeSelection(c);
+        } else {
+          // Do not substitute catalogue dimensions for an incomplete or inconsistent draft.
+          const pending=option('',size.label+' — '+uiText('error.dimensions'),true);
+          pending.disabled=true;
+          c.threadSize.prepend(pending);
+          c.threadSize.selectedIndex=0;
+        }
+      }
+      numeric(compare?E.compareThreadLength:E.threadLength,d.length);
+    }
+    function putTool(side,d,candidates) {
+      const c=control(side);
+      const base=candidates.find(t=>t.description===d.article);
+      const id=base?String(base.id):'';
+      const selected=d.customTool?CUSTOM_TOOL_ID:id;
+      if(d.article) jobArticles[side]=d.article;
+      c.tool.replaceChildren(option(selected,'',true));
+      if(side==='main') {
+        customBaseToolId=id;
+        requestedToolId=selected;
+      } else {
+        setCompareCustomBaseToolId(side,id);
+        if(side==='a') compareToolAId=selected;
+        else compareToolBId=selected;
+      }
+      numeric(c.diameter,d.customDiameter);
+      numeric(c.length,d.customLength);
+      numeric(c.flutes,d.customFlutes);
+      numeric(c.speed,d.speed);
+      numeric(c.feed,d.feed);
+      numeric(c.passes,d.radialPassesText??(d.radialPasses||''));
+    }
+    function apply(obj) {
+      const j=obj||fresh();
+      jobIsolated=true;
+      source=obj;
+      jobCurrency=j.prices?.currency||'';
+      jobArticles={};
+      jobHand=j.operation.hand;
+      jobView=j.mode;
+      compareInitialized=j.initialized;
+      diameterToolId=catalogueDiameter='';
+      E.controlSystem.value=j.milling.controlSystem||'fanuc';
+      E.process.value=j.milling.manufacturingProcess||'machining-center';
+      E.threadHand.value=j.milling.hand;
+      E.programTemplate.value='';
+      setOperation(j.milling,false);
+      numeric(E.safetyDistance,j.milling.safety);
+      setOperation(j.operation,true);
+      const prices=j.prices;
+      numeric(E.machineCost,prices?.hourlyRate??(compareCurrency()==='SEK'?'900':'80'));
+      compareDiscountValue=prices?.discount??'';
+      updateMachineCostLabel();
+      putTool('main',j.milling,core.filterTools(data,getInput()));
+      const candidates=core.filterTools(data,getCompareOperationInput());
+      for(const side of sides) {
+        putTool(side,j[side].milling,candidates);
+        numeric(control(side).life,j[side].life);
+        numeric(control(side).price,prices?.[side]??'');
+      }
+      E.markedDiameter.value='';
+      // Swift requires the marked diameter even when it equals the catalogue diameter.
+      recalculate({jobMarked:j.milling.article && !j.milling.customTool ? j.milling.markedDiameter : undefined});
+      setActiveTab(!obj?'start':j.mode==='compare'?'compare':'main');
+      initial=snapshot();
+    }
+    function geometry(compare) {
+      const c=compare?getCompareThreadControls():getMainThreadControls();
+      return {materialID:(compare?E.compareMaterial:E.material).value,threadProfile:c.threadProfile.value,
+        size:getSelectedThreadSize(c)?.label||(isManualThreadProfile(c.threadProfile.value)?'manual':(compare?source.operation:source.milling).size),diameter:c.diameter.value,pitch:c.pitch.value,
+        length:(compare?E.compareThreadLength:E.threadLength).value,hand:compare?jobHand:E.threadHand.value};
+    }
+    function toolValues(side) {
+      const c=control(side), customTool=c.tool.value===CUSTOM_TOOL_ID;
+      const id=customTool ? (side==='main'?customBaseToolId:getCompareCustomBaseToolId(side)) : c.tool.value;
+      const article=jobArticles[side]||data.tools.find(t=>String(t.id)===id)?.description;
+      return {customTool,article,customDiameter:c.diameter.value,customLength:c.length.value,customFlutes:c.flutes.value,
+        speed:c.speed.value,feed:c.feed.value,radialPassesText:c.passes.value};
+    }
+    function snapshot() {
+      const main=toolValues('main');
+      const result={milling:{...geometry(false),...main,controlSystem:E.controlSystem.value,manufacturingProcess:E.process.value,
+        safety:E.safetyDistance.value,markedDiameter:main.customTool?'':E.markedDiameter.value},
+        operation:geometry(true),initialized:compareInitialized,
+        prices:{currency:compareCurrency(),hourlyRate:E.machineCost.value,discount:compareDiscountValue}};
+      for(const s of sides) {
+        result[s]={life:control(s).life.value,milling:toolValues(s)};
+        result.prices[s]=control(s).price.value;
+      }
+      return result;
+    }
+    // Compare raw controls with the post-import baseline, never with formatted results.
+    function patch(target,now,old) {
+      for(const k of Object.keys(now)) {
+        if(old && old[k]===now[k]) continue;
+        if(k==='radialPassesText') target.radialPasses=0;
+        if(k==='article' && !now[k]) delete target.article;
+        else target[k]=now[k];
+      }
+    }
+    function exportJob(withPrices) {
+      const j=source?JSON.parse(JSON.stringify(source)):fresh(),now=snapshot();
+      const before=source?initial:null;
+      j.mode=jobView;
+      j.initialized=compareInitialized;
+      patch(j.milling,now.milling,before?.milling);
+      if(before && !now.milling.customTool && (before.milling.article!==now.milling.article || before.milling.customTool))
+        j.milling.markedDiameter=now.milling.markedDiameter;
+      if(compareInitialized) {
+        const previous=before?.initialized?before:null;
+        patch(j.operation,now.operation,previous?.operation);
+        for(const s of sides) {
+          if(!previous) j[s]={milling:{...blank(),...now.operation,safety:'0'},life:''};
+          patch(j[s].milling,now[s].milling,previous?.[s].milling);
+          if(now[s].life!==previous?.[s].life) j[s].life=now[s].life;
+        }
+      }
+      if(withPrices) {
+        if(j.prices) patch(j.prices,now.prices,before.prices);
+        else j.prices=now.prices;
+      } else delete j.prices;
+      return j;
+    }
+    return {
+      active:()=>!E.mainPanel.hidden||!E.comparePanel.hidden,
+      canSave:()=>true,
+      currency:()=>compareInitialized||source?.prices?compareCurrency():'',
+      suggest:()=>{const d=geometry(jobView==='compare');return uiText(jobView==='compare'?'tabs.compare':'tabs.threadMilling')+' '+(d.size==='manual'?d.diameter+' × '+d.pitch:d.size);},
+      validate,apply,exportJob,
+      backup(){
+        const previous=exportJob(true),saved={source,initial,jobIsolated,jobCurrency,tab:elements.tabs.find(t=>t.classList.contains('spg-tab-active')).dataset.spgTab};
+        return ()=>{apply(previous);source=saved.source;initial=saved.initial;jobIsolated=saved.jobIsolated;jobCurrency=saved.jobCurrency;setActiveTab(saved.tab);};
+      }
+    };
+  }
+
   init();
+  const jobText = Object.fromEntries("jobs open saveAs save cancel replace drop one large wrong read keep details missing download unsupported invalid version name current new prices".split(" ").map(k=>[k,uiText("jobs."+k)]));
+  const jobs = installJobs(jobRoot,jobRoot.querySelector(".spg-tabs"),"smiprog",jobText,programJobs,()=>data.materials.map(m=>m.id));
   installPrintReports();
 })(window);

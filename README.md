@@ -70,6 +70,13 @@ process menu remain included.
 Currency and percent symbols remain visible inside Compare inputs while editing.
 Each download includes its selected language, tool data, images and license notices.
 
+## Share a job with the iOS app
+
+Open **Jobs** at the right of the tabs. On small screens, tap the folder icon.
+Choose **Open job…** or drop a `.smiprog` file onto SmiProg. Choose **Save job as…**
+to download a new copy for another device. File handling stays on your device.
+Keep the milling program and comparison together. Prices, machine rates and discounts are excluded unless you explicitly include them on each export.
+
 ## Open your download in three steps
 
 1. Choose your language's **Download** link above.

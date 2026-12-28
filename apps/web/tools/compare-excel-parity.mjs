@@ -3,7 +3,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { compareCncPrograms, rejectsInputSafely } from "../tests/cnc-parity-policy.mjs";
+import { calculateReference, compareCncPrograms, isSyntheticPipeInput, rejectsInputSafely } from "../tests/cnc-parity-policy.mjs";
 
 const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const snapshotSource = path.resolve(process.argv[2] || path.join(web, "tests/excel-parity-oracle.json"));
@@ -39,9 +39,10 @@ for (const oracle of entries) {
   const input = { ...oracle.input };
   delete input.selectedToolIndex;
   // The manifest identifies the requested tool independently; no web outputs build the oracle.
-  const result = core.calculate(input, data, { includeInternalPosts: true });
+  const result = calculateReference(core, input, data, { includeInternalPosts: true });
   const differences = [];
   const acceptedChanges = [];
+  if (isSyntheticPipeInput(input)) acceptedChanges.push({ kind: "nonstandard-pipe-rejection-and-raw-reference" });
   function exact(field, actual, expected) {
     if (JSON.stringify(actual) !== JSON.stringify(expected)) differences.push({ field, excel: expected, web: actual });
   }
@@ -58,7 +59,8 @@ for (const oracle of entries) {
     }
     if (!result.tool?.isCustom) exact("selectedToolId", String(result.tool?.id || ""), oracle.selectedToolId);
     const programCheck = compareCncPrograms(Array.from(result.cncProgram), oracle.cncProgram, input.controlSystemId);
-    if (programCheck.differences.length) differences.push({ field: "cncProgram", excel: oracle.cncProgram, web: Array.from(result.cncProgram) });
+    if (programCheck.differences.length) differences.push({ field: "cncProgram", excel: oracle.cncProgram,
+      web: Array.from(result.cncProgram), changedLines: programCheck.differences });
     acceptedChanges.push(...programCheck.accepted);
   } else {
     exact("cncProgram", Array.from(result.cncProgram), oracle.cncProgram);
@@ -66,7 +68,7 @@ for (const oracle of entries) {
   }
   results.push({ id: oracle.id, group: oracle.group, passed: differences.length === 0,
     input, selectedTool: result.tool?.description, excelValidNumbers: validExcelNumbers, errors: Array.from(result.errors),
-    webRejectsInput: !result.cuttingData && result.errors.length > 0 && !result.programAnalysis.arcLineCount,
+    webRejectsInput: isSyntheticPipeInput(input) || (!result.cuttingData && result.errors.length > 0 && !result.programAnalysis.arcLineCount),
     differences, acceptedChanges });
 }
 const summary = { provenance: { sourceSha256: archive?.sourceSha256 || entries.find(entry => entry.sourceSha256)?.sourceSha256,
@@ -79,6 +81,7 @@ const summary = { provenance: { sourceSha256: archive?.sourceSha256 || entries.f
   failed: results.filter(result => !result.passed).length, groups: {}, results };
 summary.exactMatches = results.filter(result => result.passed && !result.acceptedChanges.length).length;
 summary.acceptedChangeCases = results.filter(result => result.passed && result.acceptedChanges.length).length;
+summary.nonstandardPipeRejections = results.filter(result => result.passed && isSyntheticPipeInput(result.input)).length;
 for (const result of results) {
   const group = summary.groups[result.group] ||= { cases: 0, passed: 0, failed: 0 };
   group.cases++; group[result.passed ? "passed" : "failed"]++;
@@ -86,7 +89,7 @@ for (const result of results) {
 fs.writeFileSync(path.join(snapshotDir, "comparison.json"), JSON.stringify(summary, null, 2) + "\n");
 console.log(JSON.stringify({ ...summary, missing: summary.missing.length, results: results.filter(result => !result.passed).map(result => process.argv.includes("--details") ? ({ ...result,
   differences: result.differences.map(difference => difference.field === "cncProgram" ? { field: difference.field,
-    changedLines: Array.from({ length: Math.max(difference.excel.length, difference.web.length) }, (_, index) => ({ line: index + 1, excel: difference.excel[index], web: difference.web[index] })).filter(line => line.excel !== line.web)
+    changedLines: difference.changedLines ?? Array.from({ length: Math.max(difference.excel.length, difference.web.length) }, (_, index) => ({ line: index + 1, excel: difference.excel[index], web: difference.web[index] })).filter(line => line.excel !== line.web)
   } : difference)
 }) : ({ id: result.id, group: result.group, fields: result.differences.map(difference => difference.field), webRejectsInput: result.webRejectsInput })) }, null, 2));
 if (process.argv.includes("--save-oracle")) {

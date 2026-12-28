@@ -3,7 +3,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
-import { compareCncPrograms, rejectsInputSafely } from "./tests/cnc-parity-policy.mjs";
+import { compareCncPrograms, isSyntheticPipeInput, rejectsInputSafely } from "./tests/cnc-parity-policy.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -42,9 +42,9 @@ try {
     const snapshot = archive ? archive.cases.find(entry => entry.id === test.id) : null;
     const snapshotPath = path.join(oraclePath, test.id + ".json");
     if (!snapshot && (archive || !fs.existsSync(snapshotPath))) { missing.push(test.id); continue; }
-    if (test.input.threadProfileId === "npsf") { results.push({ id: test.id, status: "not-exposed-in-ui" }); continue; }
     const oracle = snapshot || JSON.parse(fs.readFileSync(snapshotPath, "utf8"));
     const input = test.input;
+    const syntheticPipe = isSyntheticPipeInput(input);
     await page.selectOption("#spg-process", input.processId);
     await page.selectOption("#spg-control-system", input.controlSystemId);
     await page.selectOption("#spg-thread-profile", input.threadProfileId === "m" ? "m-manual" : input.threadProfileId === "g" ? "g-manual" : input.threadProfileId);
@@ -72,48 +72,68 @@ try {
         cuttingSpeed: "#spg-override-cutting-speed", feedPerTooth: "#spg-override-feed", radialPasses: "#spg-override-radial-passes"
       })) value(selector, overrides[field]);
     }, input);
-    const observed = await page.evaluate(() => ({ result: window.parityObservedResult, renderedProgram: document.querySelector("#spg-cnc-program").value }));
+    const observed = await page.evaluate(() => ({
+      result: window.parityObservedResult,
+      renderedProgram: document.querySelector("#spg-cnc-program").value,
+      copyDisabled: document.querySelector("#spg-copy-cnc").disabled,
+      emptyCutter: document.querySelector("#spg-marked-diameter").disabled && !document.querySelector("#spg-marked-diameter").value,
+      hiddenProfile: document.querySelector("#spg-thread-profile").selectedOptions[0]?.hidden
+    }));
     const differences = [];
     if (JSON.stringify(oracle.input) !== JSON.stringify(input)) differences.push({ field: "oracleInput", excel: oracle.input, web: input });
     if (test.group !== "invalid-inputs") {
       for (const field of ["processId", "controlSystemId", "threadProfileId", "materialId", "selectedToolId"]) {
-        if (observed.result?.input[field] !== input[field]) differences.push({ field: "input." + field, excel: input[field], web: observed.result?.input[field] });
+        const expected = syntheticPipe && field === "selectedToolId" ? "" : input[field];
+        if (observed.result?.input[field] !== expected) differences.push({ field: "input." + field, excel: expected, web: observed.result?.input[field] });
       }
       for (const field of ["diameter", "pitch", "threadLength", "safetyDistance"]) {
         if (observed.result?.input[field] !== input[field]) differences.push({ field: "input." + field, excel: input[field], web: observed.result?.input[field] });
       }
       for (const field of ["cutterDiameter", "cuttingEdgeLength", "flutes", "cuttingSpeed", "feedPerTooth", "radialPasses"]) {
-        const requested = input.overrides?.[field] ?? null;
+        // With no matching tool the empty, disabled cutter field reads as zero.
+        const requested = input.overrides?.[field] ?? (syntheticPipe && field === "cutterDiameter" ? 0 : null);
         if (observed.result?.input.overrides[field] !== requested) differences.push({ field: "input.overrides." + field, excel: requested, web: observed.result?.input.overrides[field] });
       }
     }
     const validNumbers = Object.values(oracle.cuttingData).every(value => typeof value === "number" && Number.isFinite(value));
     const acceptedChanges = [];
-    if (test.group === "invalid-inputs") {
+    if (syntheticPipe || test.group === "invalid-inputs") {
       const translated = observed.result.cncProgram.map(line => ({
         "The program doesn't accept your choice.": "Correct the inputs to generate a CNC program.",
         "Please, test with other values.": "Check your inputs."
       })[line] || line).join("\n");
       const errorDisplay = observed.renderedProgram === translated
         || (observed.result.input.threadLength === 0 && observed.renderedProgram === "");
-      if (!rejectsInputSafely(observed.result) || !errorDisplay) differences.push({ field: "safeInputRejection", web: observed });
-      else acceptedChanges.push({ kind: "invalid-input-rejection" });
+      // Injecting old raw Excel dimensions must not silently run the menu's
+      // default size, reuse a previous CNC program or expose a copyable result.
+      if (!rejectsInputSafely(observed.result) || !errorDisplay || !observed.copyDisabled) {
+        differences.push({ field: "safeInputRejection", web: observed });
+      } else if (syntheticPipe && (observed.hiddenProfile !== false || !observed.emptyCutter || !observed.result.input.pipeSize
+        || !observed.result.errors.includes("pipe.legacy") || observed.result.candidates.length)) {
+        differences.push({ field: "nonstandardPipeRejection", web: observed });
+      } else acceptedChanges.push({ kind: syntheticPipe ? "nonstandard-pipe-rejection" : "invalid-input-rejection" });
     } else if (validNumbers && observed.result?.cuttingData) {
       for (const [field, excel] of Object.entries(oracle.cuttingData)) {
         const actual = observed.result.cuttingData[field];
         if (typeof actual !== "number" || !Number.isFinite(actual) || Math.abs(actual - excel) > 1e-6) differences.push({ field, excel, web: actual });
       }
     } else if (Boolean(observed.result?.cuttingData) !== validNumbers) differences.push({ field: "calculationAvailability", excel: validNumbers, web: Boolean(observed.result?.cuttingData) });
-    if (test.group !== "invalid-inputs") {
+    if (test.group !== "invalid-inputs" && !syntheticPipe) {
       const programCheck = compareCncPrograms(observed.renderedProgram.split("\n"), oracle.cncProgram, input.controlSystemId);
-      if (programCheck.differences.length) differences.push({ field: "renderedProgram", excel: oracle.cncProgram, web: observed.renderedProgram.split("\n") });
+      if (programCheck.differences.length) differences.push({ field: "renderedProgram", excel: oracle.cncProgram,
+        web: observed.renderedProgram.split("\n"), changedLines: programCheck.differences });
       acceptedChanges.push(...programCheck.accepted);
     }
     results.push({ id: test.id, status: differences.length ? "different" : "matched", differences, acceptedChanges, inputReadBack: observed.result?.input });
     if (test.id === "custom-diameter-7p5") await page.screenshot({ path: path.join(snapshots, "axial-parity-difference.png"), fullPage: true });
   }
   const report = { provenance, checked: results.length, matched: results.filter(result => result.status === "matched").length,
-    different: results.filter(result => result.status === "different").length, notExposed: results.filter(result => result.status === "not-exposed-in-ui").length, missing, errors, results };
+    exactMatches: results.filter(result => result.status === "matched" && !result.acceptedChanges.length).length,
+    acceptedChangeCases: results.filter(result => result.status === "matched" && result.acceptedChanges.length).length,
+    different: results.filter(result => result.status === "different").length,
+    nonstandardPipeRejections: results.filter(result => result.status === "matched"
+      && result.acceptedChanges.some(c => c.kind === "nonstandard-pipe-rejection")).length,
+    missing, errors, results };
   fs.writeFileSync(path.join(snapshots, "browser-comparison.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify({ ...report, missing: missing.length, results: results.filter(result => result.status !== "matched").map(result => ({
     id: result.id, status: result.status, fields: result.differences?.map(difference => difference.field)

@@ -1,7 +1,6 @@
 # Cutting data and tool inputs
 
-Reviewed against SmiProg v1.0.0, source commit `283519f`, on 2026-11-05.
-English is the only released locale. See the [reference map](README.md).
+Updated for SmiProg v1.6.0. See the [reference map](README.md).
 
 ## Inputs and effective tool
 
@@ -45,6 +44,50 @@ effective cutter diameter, available cutting length and the applicable edge-leng
 factor; the designated pipe profiles apply a 0.67 factor. Micro tools use their
 separate geometry matrix. See `getGeometryFactor`, `getMicroGeometryFactor` and
 `getFeedPerTooth` for exact lookup boundaries and constants.
+
+## Internal pipe threads
+
+The authoritative rows are in `SmiProgCore.pipeTables`. Field 4 displays the
+workpiece pitch diameter at the gauge plane rounded to 0.001 mm. Calculation
+retains source precision. Profile, size and TPI identify the row. The nominal
+stock OD remains a catalogue filter and v1 job key. Existing G and PG dimensions
+retain their prior meaning.
+
+- **NPSF** is straight. Use the midpoint of the two inch pitch limits multiplied
+  by 25.4, for seven sizes through 1 inch. For 1/8–27 the target is 9.42213 mm.
+  The minimum major diameter 9.929 mm and the nominal stock OD 10.287 mm
+  describe different dimensions. Neither supplies the tool path.
+- **NPT and NPTF** use E1 in inches multiplied by 25.4 at the reference plane.
+  Depth defaults to zero at the part face. Check the reference plane on chamfers.
+- **Rc (BSPT)** uses ten ISO 7-1 rows with a default gauge depth of half a pitch
+  inside the face. The user can enter a different verified gauge reference.
+
+Let L be thread length, t the axial distance from tool tip to the last full
+tooth near the shank and q the rounded lead-in rise. For the finishing orbit
+at its deeper end, x = L − t − q. Depth is positive into the part. At depth x
+the tapered workpiece pitch diameter is `E = target − (x − gaugeDepth) / 16`.
+For NPSF use E = target throughout. Let d2 be the cutter pitch diameter
+measured at the same tooth as the laser-marked diameter dL. The final nominal
+path radius is `(E − d2) / 2`. The equivalent input to the existing post is
+`Dprog = E + dL − d2`. Both hands reference the same lower end. See the
+[post validation](cnc-motion-and-validation.md) for pass offsets and rounding.
+
+Use a matching full-profile catalogue tool and verify the marked value.
+The cutter pitch diameter must be positive, below target and below dL by less
+than one pitch. A tapered reference tooth must lie within the cutting length
+and the gauge depth must be in [0,L). These plausibility checks cannot verify a
+measurement. The catalogue conflict for XB1616E22_14NPT_AC restricts it to
+NPT 3/4 and L ≤ 22.68 mm pending confirmation. Retired sizes and inconsistent
+jobs require reselection. Tool measurements are session-only and must be
+entered again after opening a job, changing size, article or marking.
+
+References include [ASME B1.20.3, tables 3 and 6](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.3.1976.pdf#page=20),
+[ASME B1.20.1, table 2](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.1.2013.pdf#page=12),
+[ISO 7-1 §3.3](https://cdn.standards.iteh.ai/samples/20819/7860e4c71b9647f68baf76cd62d6e320/ISO-7-1-1994.pdf#page=3)
+and [SmiCut's measurement guidance](https://smicut.com/en/thread-milling-faq/).
+Confirm applicable drawing and standard revisions, tool geometry, machine
+simulation and gauging before production. The pitch midpoint is a planning
+target and does not establish conformance of the crests, roots or seal.
 
 ## Passes
 

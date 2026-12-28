@@ -257,13 +257,96 @@
     return (data.controlSystems || []).filter(isVisibleControlSystem);
   }
 
+  // Standard internal pipe threads. The legacy OD is a v1 job/catalogue key only.
+  // ASME B1.20.1 table 2 and B1.20.3 tables 3 and 6. Retain source inches.
+  const pipeSeries = [
+    // size, TPI, stock OD (mm), E1 (in), NPSF lower and upper pitch limits (in)
+    ["1/16", 27, 7.938, .28118, .2768, .2803],
+    ["1/8", 27, 10.287, .37360, .3692, .3727],
+    ["1/4", 18, 13.716, .49163, .4852, .4904],
+    ["3/8", 18, 17.145, .62701, .6205, .6257],
+    ["1/2", 14, 21.336, .77843, .7700, .7767],
+    ["3/4", 14, 26.67, .98887, .9805, .9872],
+    ["1", 11.5, 33.401, 1.23863, 1.2284, 1.2365],
+    ["1 1/4", 11.5, 42.164, 1.58338],
+    ["1 1/2", 11.5, 48.26, 1.82234],
+    ["2", 11.5, 60.325, 2.29627],
+    ["2 1/2", 8, 73.025, 2.76216],
+    ["3", 8, 88.9, 3.38850],
+    ["4", 8, 114.3, 4.38713]
+  ];
+  // ISO 7-1, table 1. The internal Rc gauge plane is half a pitch inside.
+  const rcSeries = [
+    ["1/16",28,7.723,7.142], ["1/8",28,9.728,9.147],
+    ["1/4",19,13.157,12.301], ["3/8",19,16.662,15.806],
+    ["1/2",14,20.955,19.793], ["3/4",14,26.441,25.279],
+    ["1",11,33.249,31.770], ["1 1/4",11,41.91,40.431],
+    ["1 1/2",11,47.803,46.324], ["2",11,59.614,58.135]
+  ];
+  const pipeTables = Object.create(null);
+  for (const id of ["npsf", "npt", "nptf", "bspt"]) {
+    const rows = id === "bspt" ? rcSeries : pipeSeries;
+    pipeTables[id] = Object.freeze(rows.filter(([size,,,,low]) =>
+      id === "npsf" ? low != null : id !== "nptf" || size !== "4"
+    ).map(([size,tpi,stock,base,low,high]) => {
+      const target = id === "bspt" ? base : id === "npsf" ? (low+high)*12.7 : base*25.4;
+      return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target,
+        diameter:round(target,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
+    }));
+  }
+
+  function pipeSizeFor(input) {
+    const rows = pipeTables[input.threadProfileId];
+    if (!rows) return null;
+    const diameter = Number(input.diameter);
+    return rows.find(row => (input.pipeSize === undefined || row.label === input.pipeSize) &&
+      (row.diameter === diameter || row.stock === diameter) && row.tpi === Number(input.pitch));
+  }
+
+  function pipeSetup(raw, input, tool, size) {
+    const pitch = 25.4 / size.tpi;
+    const pd = optionalNumber(raw.cutterPitchDiameter);
+    const tooth = optionalNumber(raw.referenceTooth);
+    const gauge = raw.gaugeDepth === undefined ? size.gauge : optionalNumber(raw.gaugeDepth);
+    // An estimate at the gauge plane may be shown for planning. It cannot generate motion.
+    const rootFlats = {27:.0087,18:.0104,14:.0104,11.5:.013,8:.0164};
+    const model = input.threadProfileId === "bspt" ? size.stock - size.target
+      : input.threadProfileId === "npt" ? .8 * pitch : Math.sqrt(3)*pitch/2 - 25.4*rootFlats[size.tpi];
+    const pipe = {size, estimate:true, error:"pipe.measure", programDiameter:size.target+model};
+    if (!tool) return pipe;
+    const expectedType = size.tapered ? 4 : 1;
+    const variant = (input.processId === "lathe-live-tool" ? "lathe" : "milling") +
+      (size.tapered ? "-tapered-" : "-normal-");
+    if (tool.isCustom || raw.customTool || tool.typeCode !== expectedType ||
+        (input.programVariant && input.programVariant !== "auto" && !input.programVariant.startsWith(variant)) ||
+        (input.selectedToolId && String(tool.id) !== String(input.selectedToolId))) {
+      return {...pipe, error:"pipe.catalogue"};
+    }
+    // Values must refer to the same full tooth. Reject a laser OD entered as pitch Ø.
+    const k = tool.cutterDiameter - pd;
+    if (!(pd > 0 && k > 0 && k < pitch && pd < size.target)) return pipe;
+    if (size.tapered && !(tooth > 0 && tooth <= tool.cuttingEdgeLength &&
+        gauge !== null && gauge >= 0 && gauge < input.threadLength)) return pipe;
+    // Depth is positive into the part. This is the final pass at the first
+    // right-hand cardinal point. The post handles pass offsets and reversal.
+    const depth = size.tapered ? input.threadLength - tooth - round(input.programPitch / 8, 3) : 0;
+    const workPitch = size.target - (size.tapered ? (depth - gauge) / 16 : 0);
+    return {size, estimate:false, error:null, cutterPitchDiameter:pd,
+      referenceTooth:size.tapered ? tooth : null, gaugeDepth:size.tapered ? gauge : null,
+      programDiameter:workPitch+k, workPitch};
+  }
+
   function filterTools(data, input) {
+    const size = pipeSizeFor(input);
+    if (pipeTables[input.threadProfileId] && !size) return [];
     const profile = findThreadProfile(data, input.threadProfileId);
     const candidates = data.tools.filter((tool) => {
       if (!tool.description || !tool.minThreadDiameter || !tool.cuttingEdgeLength) {
         return false;
       }
-      return tool.minThreadDiameter <= input.diameter &&
+      if (size && tool.description === "XB1616E22_14NPT_AC" &&
+          (size.label !== "NPT 3/4" || input.threadLength > 22.68)) return false;
+      return tool.minThreadDiameter <= (size ? size.stock : input.diameter) &&
         isSameNumber(tool.pitch, input.pitch) &&
         tool.cuttingEdgeLength >= input.threadLength &&
         Number(tool.threadProfileCode) === Number(profile.excelId);
@@ -450,8 +533,8 @@
     return 0.54 * getProgramPitch(input);
   }
 
-  function getFanucTaperStep(input) {
-    return round(Math.tan(1.783 * Math.PI / 180) * getProgramPitch(input) / 4, 3);
+  function getRemainingFlankShift(shifts, index) {
+    return round(shifts.slice(index).reduce((sum, shift) => sum + shift, 0), 3);
   }
 
   function getFanucRadialPassDiameters(input, passCount) {
@@ -596,30 +679,59 @@
     lines.push(`G01 G40 X-${formatGCodeNumber(k, 3)} Y-${formatGCodeNumber(k, 3)}`);
   }
 
-  function appendFanucMillingTaperedPass(lines, input, tool, data, diameter) {
-    const pitch = getProgramPitch(input);
-    const leadZ = round(pitch / 8, 3);
-    const quarterZ = round(pitch / 4, 3);
-    const taperStep = getFanucTaperStep(input);
-    const k = round((diameter - tool.cutterDiameter) / 4, 3);
-    const radius = round(2 * k, 3);
+  // Both posts use exactly the same six CCW quarter arcs. The programmed
+  // diameter refers to the lower end of the finishing orbit, after lead-in.
+  function getTaperedPass(input, tool, data, diameter, flankShift) {
+    const left = isLeftHandThread(input);
+    const pitch = input.threadProfileId === "m" ? input.pitch : 25.4 / input.pitch;
+    const leadZ = round(getProgramPitch(input) / 8, 3) * (left ? -1 : 1);
+    const baseRadius = (diameter - tool.cutterDiameter) / 2 + flankShift / 32;
     const passFeed = Math.round(data.feedAtThreadDiameter * (diameter - tool.cutterDiameter) / diameter);
-    const leadFeed = Math.round(passFeed * 0.5);
-    const exitFeed = passFeed * 5;
-    const r1 = radius;
-    const r2 = round(radius + (2 * taperStep), 3);
-    const r3 = round(radius + (3 * taperStep), 3);
-    const r4 = round(radius + (4 * taperStep), 3);
-    const rPlusStep = round(radius + taperStep, 3);
+    // A 1:16 diameter taper changes the radius by 1:32. Round the midpoint
+    // and half the change separately so both ends and the total change stay
+    // within 0.001 mm. Keep all cardinal radii on that same 0.002 mm grid
+    // so every half-chord I/J is an integral micrometre on both posts.
+    const midpoint = round(baseRadius + pitch / 64, 3);
+    const halfChange = round(pitch / 64, 3);
+    const lower = round(midpoint - halfChange, 3);
+    const points = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 0]].map(([x, y], index) => {
+      // Reverse the same axial stations on the downward left-hand orbit.
+      const station = left ? 4 - index : index;
+      const z = pitch * station / 4;
+      const radius = station === 0 ? lower : station === 4 ? midpoint + halfChange
+        : lower + 2 * round((baseRadius + z / 32 - lower) / 2, 3);
+      return { x: x * radius, y: y * radius, z: round(z, 3) };
+    });
+    // Split any odd micrometre between the straight and circular lead.
+    const entry = round(points[0].x / 2, 3);
+    const exit = round(points[4].x / 2, 3);
+    const entryX = round(points[0].x - entry, 3);
+    const exitX = round(points[4].x - exit, 3);
+    const arcs = [];
+    function quarter(x, y, z, feed) {
+      // From the chord (x,y) and a 90 degree CCW sweep, solve for the
+      // incremental arc center instead of approximating it by a radial step.
+      arcs.push({ x, y, z, i: (x - y) / 2, j: (x + y) / 2, feed });
+    }
+    quarter(entry, entry, leadZ);
+    for (let k = 1; k < points.length; k++) {
+      const a = points[k - 1];
+      const b = points[k];
+      quarter(b.x - a.x, b.y - a.y, b.z - a.z, k === 1 ? passFeed : undefined);
+    }
+    quarter(-exit, exit, leadZ, passFeed * 5);
+    return { entry, entryX, exit, exitX, arcs, leadFeed: Math.round(passFeed * 0.5) };
+  }
 
-    lines.push(`G01 G41 X${formatGCodeNumber(k, 3)} Y-${formatGCodeNumber(k, 3)} F${leadFeed}`);
-    lines.push(`G03 X${formatGCodeNumber(k, 3)} Y${formatGCodeNumber(k, 3)} Z${formatFanucHelixZ(input, leadZ)} I0. J${formatGCodeNumber(k, 3)}`);
-    lines.push(`G03 X-${formatGCodeNumber(r1, 3)} Y${formatGCodeNumber(rPlusStep, 3)} Z${formatFanucHelixZ(input, quarterZ)} I-${formatGCodeNumber(r1, 3)} J${formatGCodeNumber(taperStep, 3)} F${passFeed}`);
-    lines.push(`G03 X-${formatGCodeNumber(r2, 3)} Y-${formatGCodeNumber(rPlusStep, 3)} Z${formatFanucHelixZ(input, quarterZ)} I-${formatGCodeNumber(taperStep, 3)} J-${formatGCodeNumber(rPlusStep, 3)}`);
-    lines.push(`G03 X${formatGCodeNumber(r2, 3)} Y-${formatGCodeNumber(r3, 3)} Z${formatFanucHelixZ(input, quarterZ)} I${formatGCodeNumber(r2, 3)} J-${formatGCodeNumber(taperStep, 3)}`);
-    lines.push(`G03 X${formatGCodeNumber(r4, 3)} Y${formatGCodeNumber(r3, 3)} Z${formatFanucHelixZ(input, quarterZ)} I${formatGCodeNumber(taperStep, 3)} J${formatGCodeNumber(r3, 3)}`);
-    lines.push(`G03 X-${formatGCodeNumber(k, 3)} Y${formatGCodeNumber(k, 3)} Z${formatFanucHelixZ(input, leadZ)} I-${formatGCodeNumber(k, 3)} J0. F${exitFeed}`);
-    lines.push(`G01 G40 X-${formatGCodeNumber(round(k + (4 * taperStep), 3), 3)} Y-${formatGCodeNumber(k, 3)}`);
+  function appendFanucTaperedPass(lines, input, tool, data, diameter, flankShift, axis) {
+    const { entry, entryX, exit, exitX, arcs, leadFeed } = getTaperedPass(input, tool, data, diameter, flankShift);
+    const fmt = value => formatGCodeNumber(value, 3);
+    lines.push(`G01 G41 X${fmt(entryX)} ${axis}${fmt(-entry)} F${leadFeed}`);
+    for (const { x, y, z, i, j, feed } of arcs) {
+      const suffix = feed === undefined ? "" : ` F${feed}`;
+      lines.push(`G03 X${fmt(x)} ${axis}${fmt(y)} Z${fmt(z)} I${fmt(i)} J${fmt(j)}${suffix}`);
+    }
+    lines.push(`G01 G40 X${fmt(-exitX)} ${axis}${fmt(-exit)}`);
   }
 
   function appendFanucLatheNormalPass(lines, input, tool, data, diameter) {
@@ -638,30 +750,8 @@
     lines.push(`G01 G40 X-${formatGCodeNumber(k, 3)} C-${formatGCodeNumber(k, 3)}`);
   }
 
-  function appendFanucLatheTaperedPass(lines, input, tool, data, diameter) {
-    const pitch = getProgramPitch(input);
-    const leadZ = round(pitch / 8, 3);
-    const quarterZ = round(pitch / 4, 3);
-    const taperStep = getFanucTaperStep(input);
-    const k = round((diameter - tool.cutterDiameter) / 4, 3);
-    const radius = round(2 * k, 3);
-    const passFeed = Math.round(data.feedAtThreadDiameter * (diameter - tool.cutterDiameter) / diameter);
-    const leadFeed = Math.round(passFeed * 0.5);
-    const exitFeed = passFeed * 5;
-    const r1 = radius;
-    const r2 = round(radius + (2 * taperStep), 3);
-    const r3 = round(radius + (3 * taperStep), 3);
-    const r4 = round(radius + (4 * taperStep), 3);
-    const rPlusStep = round(radius + taperStep, 3);
-
-    lines.push(`G01 G41 X${formatGCodeNumber(k, 3)} C-${formatGCodeNumber(k, 3)} F${leadFeed}`);
-    lines.push(`G03 X${formatGCodeNumber(k, 3)} C${formatGCodeNumber(k, 3)} Z${formatFanucHelixZ(input, leadZ)} I0. J${formatGCodeNumber(k, 3)}`);
-    lines.push(`G03 X-${formatGCodeNumber(r1, 3)} C${formatGCodeNumber(rPlusStep, 3)} Z${formatFanucHelixZ(input, quarterZ)} I-${formatGCodeNumber(r1, 3)} J${formatGCodeNumber(taperStep, 3)} F${passFeed}`);
-    lines.push(`G03 X-${formatGCodeNumber(r2, 3)} C-${formatGCodeNumber(rPlusStep, 3)} Z${formatFanucHelixZ(input, quarterZ)} I-${formatGCodeNumber(taperStep, 3)} J-${formatGCodeNumber(rPlusStep, 3)}`);
-    lines.push(`G03 X${formatGCodeNumber(r2, 3)} C-${formatGCodeNumber(r3, 3)} Z${formatFanucHelixZ(input, quarterZ)} I${formatGCodeNumber(r2, 3)} J-${formatGCodeNumber(taperStep, 3)}`);
-    lines.push(`G03 X${formatGCodeNumber(r4, 3)} C${formatGCodeNumber(r3, 3)} Z${formatFanucHelixZ(input, quarterZ)} I${formatGCodeNumber(taperStep, 3)} J${formatGCodeNumber(r3, 3)}`);
-    lines.push(`G03 X-${formatGCodeNumber(k, 3)} C${formatGCodeNumber(k, 3)} Z${formatFanucHelixZ(input, leadZ)} I-${formatGCodeNumber(k, 3)} J0. F${exitFeed}`);
-    lines.push(`G01 G40 X-${formatGCodeNumber(round(k + (4 * taperStep), 3), 3)} C-${formatGCodeNumber(k, 3)}`);
+  function appendFanucLatheTaperedPass(lines, input, tool, data, diameter, flankShift) {
+    appendFanucTaperedPass(lines, input, tool, data, diameter, flankShift, "C");
   }
 
   function buildFanucMillingNormalProgram(result, passCount) {
@@ -734,7 +824,7 @@
     const input = result.input;
     const pitch = getProgramPitch(input);
     const leadZ = round(pitch / 8, 3);
-    const travelPerPass = (2 * leadZ) + (4 * round(pitch / 4, 3));
+    const travelPerPass = (2 * leadZ) + round(pitch, 3);
     const startZ = getFanucThreadStartDepth(input, passCount, travelPerPass);
     const finalRetract = getFanucFinalRetract(input, travelPerPass);
     const passDiameters = getFanucRadialPassDiameters(input, passCount);
@@ -742,7 +832,8 @@
     const lines = [`S${data.spindleSpeed} M3`, `G00 G91 Z${formatFanucInitialRapidZ(startZ)}`];
 
     passDiameters.forEach((diameter, index) => {
-      appendFanucMillingTaperedPass(lines, input, result.tool, data, diameter);
+      appendFanucTaperedPass(lines, input, result.tool, data, diameter,
+        getRemainingFlankShift(interPassCompensations, index), "Y");
 
       if (index < passDiameters.length - 1) {
         const interPassRetract = getFanucInterPassRetract(input, travelPerPass, interPassCompensations[index]);
@@ -754,17 +845,25 @@
     return lines;
   }
 
+  function getFanucLathePassPlan(input, passCount) {
+    const pitch = getProgramPitch(input);
+    const leadZ = round(pitch / 8, 3);
+    // The four tapered quarter rises also sum to one rounded pitch.
+    const travelPerPass = (2 * leadZ) + round(pitch, 3);
+    const passDiameters = getFanucRadialPassDiameters(input, passCount);
+    const shifts = getFanucInterPassCompensations(passDiameters, input);
+    const betweenPasses = shifts.map(shift => getFanucInterPassRetract(input, travelPerPass, shift));
+    const totalShift = getRemainingFlankShift(shifts, 0);
+    const depth = round(input.threadLength + input.safetyDistance, 3);
+    const startZ = round(depth - totalShift - (isLeftHandThread(input) ? travelPerPass : 0), 3);
+    const finalRetract = round(depth - (isLeftHandThread(input) ? 0 : travelPerPass), 3);
+    return { passDiameters, shifts, betweenPasses, startZ, finalRetract };
+  }
+
   function buildFanucLatheNormalProgram(result, passCount) {
     const data = result.cuttingData;
     const input = result.input;
-    const pitch = getProgramPitch(input);
-    const leadZ = round(pitch / 8, 3);
-    const travelPerPass = (2 * leadZ) + pitch;
-    const startZ = getFanucThreadStartDepth(input, data.radialPasses, travelPerPass);
-    const finalRetract = getFanucFinalRetract(input, travelPerPass);
-    const passDiameters = getFanucRadialPassDiameters(input, passCount);
-    // CNC!CE uses the two-pass compensation for both lathe between-pass rapids.
-    const interPassRetract = getFanucInterPassRetract(input, travelPerPass, getFanucStartCompensation(input, 2));
+    const { passDiameters, betweenPasses, startZ, finalRetract } = getFanucLathePassPlan(input, passCount);
     const lines = [
       `S${data.spindleSpeed} M13`,
       `G00 G91 G94 Z${formatFanucInitialRapidZ(startZ)}`,
@@ -775,7 +874,7 @@
       appendFanucLatheNormalPass(lines, input, result.tool, data, diameter);
 
       if (index < passDiameters.length - 1) {
-        lines.push(`G00 Z${formatGCodeNumber(interPassRetract, 3)}`);
+        lines.push(`G00 Z${formatGCodeNumber(betweenPasses[index], 3)}`);
       }
     });
 
@@ -787,19 +886,11 @@
   function buildFanucLatheAxialProgram(result, passCount) {
     const data = result.cuttingData;
     const input = result.input;
-    const pitch = getProgramPitch(input);
-    const leadZ = round(pitch / 8, 3);
-    const travelPerPass = (2 * leadZ) + pitch;
-    const axialMove = getAxialMove(result.tool, input);
-    const lastAxialRetract = isLeftHandThread(input)
-      ? round(axialMove + travelPerPass, 3)
-      : round(axialMove - (pitch * 1.25), 3);
-    const finalAxialRetract = isLeftHandThread(input)
-      ? round(input.threadLength + input.safetyDistance - (data.axialPasses * axialMove) - travelPerPass, 3)
-      : round(input.threadLength + input.safetyDistance - (data.axialPasses * axialMove), 3);
-    const startZ = getFanucThreadStartDepth(input, data.radialPasses, travelPerPass);
-    const interPassRetract = getFanucInterPassRetract(input, travelPerPass, getFanucStartCompensation(input, 2));
-    const passDiameters = getFanucRadialPassDiameters(input, passCount);
+    const { passDiameters, betweenPasses, startZ, finalRetract } = getFanucLathePassPlan(input, passCount);
+    const axialMove = round(getAxialMove(result.tool, input), 3);
+    // Each loop ends exactly one axial step above its start, including flank shifts.
+    const lastAxialRetract = round(axialMove + finalRetract - startZ, 3);
+    const finalAxialRetract = round(startZ - data.axialPasses * axialMove, 3);
     const lines = [
       `S${data.spindleSpeed} M13`,
       `G00 G91 G94 Z${formatFanucInitialRapidZ(startZ)}`,
@@ -813,7 +904,7 @@
       appendFanucLatheNormalPass(lines, input, result.tool, data, diameter);
 
       if (index < passDiameters.length - 1) {
-        lines.push(`G00 Z${formatGCodeNumber(interPassRetract, 3)}`);
+        lines.push(`G00 Z${formatGCodeNumber(betweenPasses[index], 3)}`);
       } else {
         lines.push(`G00 Z${formatGCodeNumber(lastAxialRetract, 3)}`);
       }
@@ -832,9 +923,9 @@
     const tool = result.tool;
     const pitch = getProgramPitch(input);
     const leadZ = round(pitch / 8, 3);
-    const axialTravel = round((2 * leadZ) + (data.axialPasses * pitch), 3);
+    const axialTravel = round((2 * leadZ) + (data.axialPasses * round(pitch, 3)), 3);
     const passDiameters = getFanucRadialPassDiameters(input, passCount);
-    const startCompensation = getFanucStartCompensation(input, data.radialPasses);
+    const startCompensation = getFanucStartCompensation(input, passCount);
     const startAbs = round(input.threadLength + input.safetyDistance - startCompensation, 3);
     const firstRetract = isLeftHandThread(input) ? axialTravel : -axialTravel;
     const finalRetract = isLeftHandThread(input) ? startAbs : round(startAbs - axialTravel, 3);
@@ -879,13 +970,7 @@
   function buildFanucLatheTaperedProgram(result, passCount) {
     const data = result.cuttingData;
     const input = result.input;
-    const pitch = getProgramPitch(input);
-    const leadZ = round(pitch / 8, 3);
-    const travelPerPass = (2 * leadZ) + pitch;
-    const startZ = getFanucThreadStartDepth(input, data.radialPasses, travelPerPass);
-    const finalRetract = getFanucFinalRetract(input, travelPerPass);
-    const interPassRetract = getFanucInterPassRetract(input, travelPerPass, getFanucStartCompensation(input, 2));
-    const passDiameters = getFanucRadialPassDiameters(input, passCount);
+    const { passDiameters, shifts, betweenPasses, startZ, finalRetract } = getFanucLathePassPlan(input, passCount);
     const lines = [
       `S${data.spindleSpeed} M13`,
       `G00 G91 G94 Z${formatFanucInitialRapidZ(startZ)}`,
@@ -893,10 +978,10 @@
     ];
 
     passDiameters.forEach((diameter, index) => {
-      appendFanucLatheTaperedPass(lines, input, result.tool, data, diameter);
+      appendFanucLatheTaperedPass(lines, input, result.tool, data, diameter, getRemainingFlankShift(shifts, index));
 
       if (index < passDiameters.length - 1) {
-        lines.push(`G00 Z${formatGCodeNumber(interPassRetract, 3)}`);
+        lines.push(`G00 Z${formatGCodeNumber(betweenPasses[index], 3)}`);
       }
     });
 
@@ -1014,35 +1099,15 @@
     builder.add(`L ${formatHeidenhainAxis("IX", -k)} ${formatHeidenhainAxis("IY", -k)} R0`);
   }
 
-  function appendHeidenhainMillingTaperedPass(builder, input, tool, data, diameter) {
-    const pitch = getProgramPitch(input);
-    const leadZ = round(pitch / 8, 3);
-    const quarterZ = round(pitch / 4, 3);
-    const taperStep = getFanucTaperStep(input);
-    const k = round((diameter - tool.cutterDiameter) / 4, 3);
-    const radius = round(2 * k, 3);
-    const passFeed = Math.round(data.feedAtThreadDiameter * (diameter - tool.cutterDiameter) / diameter);
-    const leadFeed = Math.round(passFeed * 0.5);
-    const exitFeed = passFeed * 5;
-    const r1 = radius;
-    const r2 = round(radius + (2 * taperStep), 3);
-    const r3 = round(radius + (3 * taperStep), 3);
-    const rPlusStep = round(radius + taperStep, 3);
-
-    builder.add(`L ${formatHeidenhainAxis("IX", k)} ${formatHeidenhainAxis("IY", -k)} RL F${leadFeed}`);
-    builder.add(`CC ${formatHeidenhainAxis("IX", 0)} ${formatHeidenhainAxis("IY", k)}`);
-    builder.add(`CP IPA+90 ${formatHeidenhainHelixZ(input, leadZ)} DR+`);
-    builder.add(`CC ${formatHeidenhainAxis("IX", -r1)} ${formatHeidenhainAxis("IY", taperStep)}`);
-    builder.add(`CP IPA+90 ${formatHeidenhainHelixZ(input, quarterZ)} DR+ F${passFeed}`);
-    builder.add(`CC ${formatHeidenhainAxis("IX", -taperStep)} ${formatHeidenhainAxis("IY", -rPlusStep)}`);
-    builder.add(`CP IPA+90 ${formatHeidenhainHelixZ(input, quarterZ)} DR+`);
-    builder.add(`CC ${formatHeidenhainAxis("IX", r2)} ${formatHeidenhainAxis("IY", -taperStep)}`);
-    builder.add(`CP IPA+90 ${formatHeidenhainHelixZ(input, quarterZ)} DR+`);
-    builder.add(`CC ${formatHeidenhainAxis("IX", taperStep)} ${formatHeidenhainAxis("IY", r3)}`);
-    builder.add(`CP IPA+90 ${formatHeidenhainHelixZ(input, quarterZ)} DR+`);
-    builder.add(`CC ${formatHeidenhainAxis("IX", -k)} ${formatHeidenhainAxis("IY", 0)}`);
-    builder.add(`CP IPA+90 ${formatHeidenhainHelixZ(input, leadZ)} DR+ F${exitFeed}`);
-    builder.add(`L ${formatHeidenhainAxis("IX", -round(k + (4 * taperStep), 3))} ${formatHeidenhainAxis("IY", -k)} R0`);
+  function appendHeidenhainMillingTaperedPass(builder, input, tool, data, diameter, flankShift) {
+    const { entry, entryX, exit, exitX, arcs, leadFeed } = getTaperedPass(input, tool, data, diameter, flankShift);
+    builder.add(`L ${formatHeidenhainAxis("IX", entryX)} ${formatHeidenhainAxis("IY", -entry)} RL F${leadFeed}`);
+    for (const { z, i, j, feed } of arcs) {
+      const suffix = feed === undefined ? "" : ` F${feed}`;
+      builder.add(`CC ${formatHeidenhainAxis("IX", i)} ${formatHeidenhainAxis("IY", j)}`);
+      builder.add(`CP IPA+90 ${formatHeidenhainAxis("IZ", z)} DR+${suffix}`);
+    }
+    builder.add(`L ${formatHeidenhainAxis("IX", -exitX)} ${formatHeidenhainAxis("IY", -exit)} R0`);
   }
 
   function beginHeidenhainMillingProgram(result, startZ) {
@@ -1162,7 +1227,7 @@
     const input = result.input;
     const pitch = getProgramPitch(input);
     const leadZ = round(pitch / 8, 3);
-    const travelPerPass = (2 * leadZ) + (4 * round(pitch / 4, 3));
+    const travelPerPass = (2 * leadZ) + round(pitch, 3);
     const startZ = getFanucThreadStartDepth(input, passCount, travelPerPass);
     const finalRetract = getFanucFinalRetract(input, travelPerPass);
     const passDiameters = getFanucRadialPassDiameters(input, passCount);
@@ -1170,7 +1235,8 @@
     const builder = beginHeidenhainMillingProgram(result, startZ);
 
     passDiameters.forEach((diameter, index) => {
-      appendHeidenhainMillingTaperedPass(builder, input, result.tool, data, diameter);
+      appendHeidenhainMillingTaperedPass(builder, input, result.tool, data, diameter,
+        getRemainingFlankShift(interPassCompensations, index));
       if (index < passDiameters.length - 1) {
         const interPassRetract = getFanucInterPassRetract(input, travelPerPass, interPassCompensations[index]);
         builder.add(`L ${formatHeidenhainAxis("IZ", interPassRetract)} FMAX`);
@@ -1367,9 +1433,18 @@
     normalizedInput.programPitch = Number(threadProfile.excelId) === 1
       ? normalizedInput.pitch
       : round(25.4 / normalizedInput.pitch, 3);
+    if (input.pipeSize !== undefined) normalizedInput.pipeSize = input.pipeSize;
+    const size = pipeSizeFor(normalizedInput);
     const candidates = filterTools(data, normalizedInput);
     const tool = getEffectiveTool(candidates, normalizedInput.selectedToolId, normalizedInput.overrides);
     const errors = [];
+    const pipe = size ? pipeSetup(input, normalizedInput, tool, size) : null;
+    if (pipe) {
+      normalizedInput.pipeSize = size.label;
+      normalizedInput.diameter = pipe.programDiameter;
+    } else if (pipeTables[input.threadProfileId]) {
+      errors.push("pipe.legacy");
+    }
     const discountPercent = options && options.comparePricing
       ? Number(options.comparePricing.discountPercent ?? 0) : 0;
     if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
@@ -1523,7 +1598,10 @@
           costData,
           errors
         };
-        const generatedProgram = buildCncProgram(resultForProgram, data, options);
+        const generatedProgram = pipe?.error
+          ? {controlSystem, postProcessor, canGenerateCncProgram:false,
+            cncProgram:[pipe.error], programAnalysis:analyzeCncProgram([])}
+          : buildCncProgram(resultForProgram, data, options);
         selectedControlSystem = generatedProgram.controlSystem;
         postProcessor = generatedProgram.postProcessor;
         canGenerateCncProgram = generatedProgram.canGenerateCncProgram;
@@ -1538,6 +1616,7 @@
     }
 
     return {
+      pipe,
       input: normalizedInput,
       tool,
       material,
@@ -1555,6 +1634,7 @@
   }
 
   global.SmiProgCore = {
+    pipeTables:Object.freeze(pipeTables),
     discountedToolPrice,
     calculate,
     filterTools,

@@ -12,9 +12,10 @@
 - `tools/build-single-html.mjs`: complete HTML distribution
 
 Use `npm test` for the preserved golden fixtures, native Excel parity cases,
-comparison-policy tests, native Excel cost scenarios and language packaging.
-Use `npm run test:browser` for the UI, material selector mocks, Excel parity in the
-browser and comparison cost UI. No live AI calls are needed for these checks.
+comparison-policy tests, native Excel cost scenarios, language packaging and
+CNC motion checks. Use `npm run test:browser` for the UI, pipe measurements,
+job compatibility, material selector mocks, Excel parity in the browser and
+comparison cost UI. No live AI calls are needed for these checks.
 `npm run verify:compare-layout` checks all 23 languages at desktop, tablet and
 phone sizes, including narrow WordPress columns inside wider browser windows.
 Compare's workspace responds to its available container width; its setup button
@@ -47,6 +48,10 @@ block, verify both Internal Thread Milling and Compare.
   verification; help must work with pointer, keyboard and touch.
 - Safety distance belongs inside CNC Program. Tool selection is step 7, marked
   diameter is step 8, and custom dimensions are steps 8-10.
+- For NPSF, NPT, NPTF and BSPT, keep the cutter pitch measurement separate
+  from the marked outside diameter. Retain the additional tooth and gauge
+  fields for tapered threads. Check that opening a job clears measurements,
+  unsupported sizes block CNC, and Compare identifies estimates.
 - Preserve compact tool metrics, full-width thread length where appropriate,
   localized help, Metric fine naming, and the latest inline Compare discounts.
 - Run `npm test`, `npm run verify:compare-discount`,
@@ -59,15 +64,14 @@ block, verify both Internal Thread Milling and Compare.
   separate working copy.
 
 The fixture set contains 57 golden cases, a 153-case native Excel matrix and 18
-native Excel A/B cost scenarios. Those reference results are preserved, not
-regenerated from the browser implementation. Historical workbooks and internal
-audit working files are not part of this public source release.
+native Excel A/B cost scenarios. Preserve the original reference results.
+Keep historical workbooks and internal audit working files private.
 
 ## Browser setup
 
-Install dependencies and browser engines with the developer setup commands below. Browser verifiers
-use local Playwright and its bundled Chromium. Set `CHROME_PATH` to an installed
-Chrome executable if needed; no developer-specific absolute paths are required.
+Install dependencies and browser engines with the developer setup commands
+below. Browser verifiers use local Playwright with Chromium and WebKit.
+Verifiers supporting `CHROME_PATH` can use an installed Chrome executable.
 Screenshots and temporary reports stay in ignored `tmp/` directories.
 
 ## Website embedding and Material Selector
@@ -111,10 +115,29 @@ regional codes, material-category rules and Compare currency behavior.
 
 ## CNC motion regression checks
 
-See [CNC motion calculations and verification](calculations/cnc-motion-and-validation.md) for
-the axial/tapered milling corrections, pass rejection rules, independent command
-checks and exact reviewed deviations from the immutable Excel references.
-`npm run test:cnc-motion` is included in `npm test`.
+See [CNC motion calculations and verification](calculations/cnc-motion-and-validation.md)
+for the v1.6 Fanuc live-tool lathe Z corrections, the shared taper geometry
+and the role of measured pipe cutter dimensions.
+
+- `npm run test:cnc-motion` checks normal, axial, micro and tapered motion.
+  Tests trace actual pass depths and axial loop spacing as well as the final
+  position. Taper checks compare Fanuc XY, Fanuc XC and Heidenhain Klartext
+  with both thread hands. The historical boundary matrix exercises 43,852
+  postprocessor inputs. Separate tests cover supported pipe sizes and missing,
+  mismatched or obsolete inputs in the production core.
+- `npm run test:golden`, `npm run test:excel-parity` and
+  `npm run test:parity-policy` preserve the Excel programs. Record reviewed
+  motion changes by exact reference hash and before/after block in
+  `apps/web/tests/cnc-reviewed-corrections.json`. The policy rejects a
+  partial or full reversion to an incorrect block.
+- `node apps/web/verify-excel-parity.mjs` exercises every native case in
+  the browser, including NPSF. In v1.6, 103 cases match exactly and 50
+  include documented changes. The latter include 17 synthetic pipe inputs
+  that must be rejected. The [fixture policy](../apps/web/tests/golden/README.md)
+  explains the additional isolated replay in the direct tests.
+- `node apps/web/verify-pipe-threads.mjs` checks CNC and Copy availability,
+  measurement resets, print preview, v1 job handling and Compare in Chromium
+  and WebKit. Both browser commands run as part of `npm run test:browser`.
 
 ## Tool images
 
@@ -184,7 +207,7 @@ fixtures and release assets. Public branches are not a confidential review area.
 The original Excel workbooks and audit working files remain private; the selected
 public fixtures and image originals support reproducible tests and builds.
 
-The current release baseline is v1.5.0 (all 23 languages). It uses complete HTML
-for both downloads and direct embedding; the standalone and embedded checks run
-at desktop/mobile widths. Historical version labels in technical documents record
-when a change was introduced, not an unreleased controller status.
+The current release baseline is v1.6.0 across all 23 languages. Complete HTML
+files support downloads and direct embedding. Standalone and embedded checks
+run at desktop and mobile widths. Historical version labels in technical
+documents record when a change was introduced.

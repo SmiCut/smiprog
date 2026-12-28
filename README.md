@@ -102,6 +102,20 @@ Use the online version for AI-assisted selection.
 Compare shows public list prices in SEK for Swedish and EUR for all other languages.
 You can enter your own prices or apply a shared discount.
 
+### Internal pipe threads
+
+For NPSF, NPT, NPTF and Rc (BSPT), field 4 shows the workpiece pitch diameter.
+Check field 8 against the laser marking. Enter the **measured cutter pitch diameter**
+in the CNC panel. Tapered threads also require the position of the last full tooth
+near the shank and the gauge plane depth. Verify these against the tool inspection
+record and part drawing. Without those inputs, cutting data and Compare are for
+planning only. Custom pipe tools cannot produce CNC.
+
+Recheck any older pipe programs before use. Reopening a v1 job requires fresh
+tool measurements. Older applications may use the saved nominal pipe size as a
+programming diameter. Use the updated calculation and verify the part with the
+specified gauges. See [pipe calculations](docs/calculations/cutting-data.md#internal-pipe-threads).
+
 **Verify the CNC program for your controller, machine and setup before machining.**
 Heidenhain supports right- and left-hand vertical milling; Heidenhain lathe thread
 milling is not supported. See [supported configurations and verification limits](docs/calculations/cnc-motion-and-validation.md).

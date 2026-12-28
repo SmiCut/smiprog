@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { compareCncPrograms } from "./tests/cnc-parity-policy.mjs";
+import { compareCncPrograms, isSyntheticPipeInput } from "./tests/cnc-parity-policy.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -340,9 +340,19 @@ const leftHandUi = await page.evaluate(() => {
 await page.selectOption("#spg-thread-hand", "right");
 
 const templateUiMismatches = [];
+let rejectedPipes = 0;
 for (const fixture of templateFixtures) {
   await fillFixtureInput(fixture);
   const cncText = await page.locator("#spg-cnc-program").inputValue();
+  // These raw Excel diameters were forced into read-only size controls.
+  // Motion remains checked in the isolated golden reference harness.
+  if (isSyntheticPipeInput(fixture.input)) {
+    if (!await page.locator("#spg-copy-cnc").isDisabled() ||
+        !/Correct the inputs/.test(cncText) || /G0[013]|CP IPA/.test(cncText)) {
+      templateUiMismatches.push({name:fixture.name, unsafePipe:true});
+    } else rejectedPipes++;
+    continue;
+  }
   const mismatches = collectCncMismatches(fixture, cncText);
   if (mismatches.length) {
     templateUiMismatches.push({
@@ -352,6 +362,8 @@ for (const fixture of templateFixtures) {
     });
   }
 }
+if (rejectedPipes !== 5) templateUiMismatches.push({rejectedPipes});
+
 
 const threadSelectorMismatches = [];
 if (standardThreadUi.hasCustomSize) {

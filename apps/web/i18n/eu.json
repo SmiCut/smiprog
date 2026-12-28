@@ -393,12 +393,12 @@
   "jobs.new": "Lan berria",
   "jobs.prices": "Sartu prezioei buruzko informazioa",
   "pipe.target": "Hariaren batez besteko diametroa",
-  "pipe.cutter": "Fresaren batez besteko diametro neurtua (mm)",
+  "pipe.verify": "Alderatu 8. eremuko balioa laser bidezko markarekin. Ekoizpena hasi aurretik, egiaztatu lehen haria hari-kalibre batekin.",
   "pipe.tooth": "Puntatik kirtenetik hurbilen dagoen azken hortz osoraino (mm)",
   "pipe.gauge": "Neurketa-planoaren sakonera muturreko aurpegitik (mm)",
-  "pipe.measure": "CNC programa sortu aurretik, egiaztatu fresaren batez besteko diametroa eta behar diren erreferentzia-distantziak. Lana irekitzean, sartu berriro neurketen emaitzak.",
+  "pipe.measure": "Egiaztatu erreferentzia-hortzaren kokapena eta neurketa-planoaren sakonera. Lana irekitzean, sartu berriro balio horiek.",
   "pipe.estimate": "Ebaketa-datuak gutxi gorabeherakoak dira. Egiaztatu erremintaren neurriak mekanizatu aurretik.",
   "pipe.catalogue": "CNC programa sortzeko, hautatu katalogoan profil osoko fresa egokia.",
   "pipe.legacy": "Neurri hau ez da jada onartzen. Hautatu hari-neurri estandar bat.",
-  "pipe.program": "Programazio-diametroa"
+  "pipe.program": "Programazio-diametro teorikoa"
 }

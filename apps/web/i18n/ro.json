@@ -393,12 +393,12 @@
   "jobs.new": "Lucrare nouă",
   "jobs.prices": "Include informațiile despre prețuri",
   "pipe.target": "Diametrul mediu al filetului",
-  "pipe.cutter": "Diametrul mediu măsurat al frezei (mm)",
+  "pipe.verify": "Comparați valoarea din câmpul 8 cu marcajul laser. Înainte de începerea producției, verificați primul filet cu un calibru filetat.",
   "pipe.tooth": "De la vârf la ultimul dinte complet dinspre coadă (mm)",
   "pipe.gauge": "Adâncimea planului de măsurare față de suprafața frontală (mm)",
-  "pipe.measure": "Verificați diametrul mediu al frezei și distanțele de referință aplicabile înainte de a genera programul CNC. La deschiderea unei lucrări, introduceți din nou valorile măsurate.",
+  "pipe.measure": "Verificați poziția dintelui de referință și adâncimea planului de măsurare. Introduceți din nou aceste valori la deschiderea unei lucrări.",
   "pipe.estimate": "Date de așchiere estimate. Verificați dimensiunile sculei înainte de prelucrare.",
   "pipe.catalogue": "Pentru a genera programul CNC, selectați din catalog o freză cu profil complet adecvată.",
   "pipe.legacy": "Această dimensiune nu mai este acceptată. Selectați o dimensiune standard de filet.",
-  "pipe.program": "Diametru de programare"
+  "pipe.program": "Diametru teoretic de programare"
 }

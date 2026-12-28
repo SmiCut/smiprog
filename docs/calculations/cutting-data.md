@@ -1,6 +1,6 @@
 # Cutting data and tool inputs
 
-Updated for SmiProg v1.6.0. See the [reference map](README.md).
+Updated for SmiProg v1.6.1. See the [reference map](README.md).
 
 ## Inputs and effective tool
 
@@ -62,24 +62,33 @@ retain their prior meaning.
 - **Rc (BSPT)** uses ten ISO 7-1 rows with a default gauge depth of half a pitch
   inside the face. The user can enter a different verified gauge reference.
 
-Let L be thread length, t the axial distance from tool tip to the last full
-tooth near the shank and q the rounded lead-in rise. For the finishing orbit
-at its deeper end, x = L − t − q. Depth is positive into the part. At depth x
-the tapered workpiece pitch diameter is `E = target − (x − gaugeDepth) / 16`.
-For NPSF use E = target throughout. Let d2 be the cutter pitch diameter
-measured at the same tooth as the laser-marked diameter dL. The final nominal
-path radius is `(E − d2) / 2`. The equivalent input to the existing post is
-`Dprog = E + dL − d2`. Both hands reference the same lower end. See the
-[post validation](cnc-motion-and-validation.md) for pass offsets and rounding.
+SmiProg uses the theoretical major diameter of the workpiece paired with
+the laser-marked theoretical outside diameter dL of the cutter in field 8.
+No inverse laser calibration or cutter pitch diameter input is used.
+Let P = 25.4 / TPI before rounding. At the gauge plane the major diameter D is
 
-Use a matching full-profile catalogue tool and verify the marked value.
-The cutter pitch diameter must be positive, below target and below dL by less
-than one pitch. A tapered reference tooth must lie within the cutting length
-and the gauge depth must be in [0,L). These plausibility checks cannot verify a
-measurement. The catalogue conflict for XB1616E22_14NPT_AC restricts it to
-NPT 3/4 and L ≤ 22.68 mm pending confirmation. Retired sizes and inconsistent
-jobs require reselection. Tool measurements are session-only and must be
-entered again after opening a job, changing size, article or marking.
+- NPSF and NPTF use `D = target + √3 × P / 2 − 25.4 × (fmin + fmax)`.
+  Here fmin and fmax are the radial root truncation limits in inches from
+  [ASME B1.20.3 Figure 2](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.3.1976.pdf#page=16).
+  For 27 TPI they are 0.0035 and 0.0052. At NPSF 1/8 the result is
+  10.01585538 mm. Selecting the midpoint is an engineering choice within
+  the standard's limits. The standard does not prescribe a single program.
+- NPT uses the basic major diameter `D = target + 0.8 × P`.
+- Rc uses the tabulated basic major diameter at the gauge plane.
+
+For straight NPSF use Dprog = D. For tapered threads, let L be thread length,
+t the distance from tip to last full tooth near the shank and q the rounded
+lead-in rise. At the deeper end of the finishing orbit the depth x = L − t − q
+is positive into the part. Use `Dprog = D − (x − gaugeDepth) / 16`.
+The nominal finishing radius is `(Dprog − dL) / 2`. Both hands reference
+the same lower end. See [post validation](cnc-motion-and-validation.md).
+
+Use a matching full-profile catalogue tool and check the marked value.
+The tapered reference tooth must lie within the cutting length and the gauge
+depth must be in [0,L). The catalogue conflict for XB1616E22_14NPT_AC
+restricts it to NPT 3/4 and L ≤ 22.68 mm pending confirmation. Retired sizes
+and inconsistent jobs require reselection. Taper references are session-only.
+Recheck them after opening a job, changing size, article or marking.
 
 References include [ASME B1.20.3, tables 3 and 6](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.3.1976.pdf#page=20),
 [ASME B1.20.1, table 2](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.1.2013.pdf#page=12),

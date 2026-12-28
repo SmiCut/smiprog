@@ -393,12 +393,12 @@
   "jobs.new": "新增作業",
   "jobs.prices": "包含價格資訊",
   "pipe.target": "螺紋中徑",
-  "pipe.cutter": "銑牙刀實測中徑（mm）",
+  "pipe.verify": "請核對第 8 欄的數值與雷射標記是否一致。量產前請用螺紋規檢驗首件螺紋。",
   "pipe.tooth": "刀尖至最靠近刀柄的最後一個完整刀齒的距離（mm）",
   "pipe.gauge": "端面至基準平面的深度（mm）",
-  "pipe.measure": "產生 CNC 程式前，請確認銑牙刀的中徑與所需的基準距離。開啟工作時請重新輸入量測值。",
+  "pipe.measure": "請檢查基準齒的位置和基準平面的深度。開啟作業時請重新輸入這些數值。",
   "pipe.estimate": "切削參數為估算值。加工前請確認刀具尺寸。",
   "pipe.catalogue": "請從型錄中選擇相符的全牙型銑牙刀，以產生 CNC 程式。",
   "pipe.legacy": "已不再支援此尺寸。請選擇標準螺紋尺寸。",
-  "pipe.program": "程式設計用直徑"
+  "pipe.program": "理論程式設計用直徑"
 }

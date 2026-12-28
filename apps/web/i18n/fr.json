@@ -393,12 +393,12 @@
   "jobs.new": "Nouveau travail",
   "jobs.prices": "Inclure les informations tarifaires",
   "pipe.target": "Diamètre sur flancs du filetage",
-  "pipe.cutter": "Diamètre sur flancs mesuré de la fraise (mm)",
+  "pipe.verify": "Comparez la valeur du champ 8 au marquage laser. Contrôlez le premier filetage avec un tampon fileté avant de lancer la production.",
   "pipe.tooth": "De la pointe à la dernière dent complète côté queue (mm)",
   "pipe.gauge": "Profondeur du plan de jauge depuis la face (mm)",
-  "pipe.measure": "Vérifiez le diamètre sur flancs de la fraise et les éventuelles distances de référence avant de générer le programme CNC. Saisissez à nouveau les mesures à l’ouverture d’un travail.",
+  "pipe.measure": "Vérifiez la position de la dent de référence et la profondeur du plan de jauge. Saisissez à nouveau ces valeurs à l’ouverture d’un travail.",
   "pipe.estimate": "Données de coupe estimées. Vérifiez les dimensions de l’outil avant l’usinage.",
   "pipe.catalogue": "Sélectionnez une fraise à profil complet adaptée dans le catalogue pour générer le programme CNC.",
   "pipe.legacy": "Cette dimension n’est plus prise en charge. Sélectionnez une dimension de filetage normalisée.",
-  "pipe.program": "Diamètre de programmation"
+  "pipe.program": "Diamètre théorique de programmation"
 }

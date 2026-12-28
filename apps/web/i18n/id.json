@@ -393,12 +393,12 @@
   "jobs.new": "Pekerjaan baru",
   "jobs.prices": "Sertakan informasi harga",
   "pipe.target": "Diameter pitch ulir",
-  "pipe.cutter": "Diameter pitch cutter hasil pengukuran (mm)",
+  "pipe.verify": "Cocokkan nilai di kolom 8 dengan penandaan laser. Periksa ulir pertama dengan kaliber ulir sebelum produksi.",
   "pipe.tooth": "Dari ujung ke gigi penuh terakhir di dekat tangkai (mm)",
   "pipe.gauge": "Kedalaman bidang ukur dari permukaan ujung (mm)",
-  "pipe.measure": "Periksa diameter pitch cutter dan jarak referensi yang berlaku sebelum membuat program CNC. Masukkan kembali hasil pengukuran saat membuka pekerjaan.",
+  "pipe.measure": "Periksa posisi gigi acuan dan kedalaman bidang ukur. Masukkan kembali nilai ini saat membuka pekerjaan.",
   "pipe.estimate": "Perkiraan data pemotongan. Periksa ukuran tool sebelum pemesinan.",
   "pipe.catalogue": "Pilih cutter profil penuh yang sesuai dari katalog untuk membuat program CNC.",
   "pipe.legacy": "Ukuran ini tidak lagi didukung. Pilih ukuran ulir standar.",
-  "pipe.program": "Diameter pemrograman"
+  "pipe.program": "Diameter pemrograman teoretis"
 }

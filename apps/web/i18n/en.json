@@ -393,12 +393,12 @@
   "jobs.new": "New job",
   "jobs.prices": "Include pricing information",
   "pipe.target": "Thread pitch diameter",
-  "pipe.cutter": "Measured cutter pitch diameter (mm)",
+  "pipe.verify": "Check the laser marking in field 8. Gauge the first thread before production.",
   "pipe.tooth": "Tip to last full tooth near shank (mm)",
   "pipe.gauge": "Gauge plane depth from face (mm)",
-  "pipe.measure": "Check the cutter pitch diameter and any reference distances before CNC. Re-enter measurements when opening a job.",
+  "pipe.measure": "Check the reference tooth position and gauge plane depth. Re-enter these values when opening a job.",
   "pipe.estimate": "Estimated cutting data. Verify the tool measurements before machining.",
   "pipe.catalogue": "Select a matching full-profile catalogue tool to generate CNC.",
   "pipe.legacy": "This size is no longer supported. Select a standard thread size.",
-  "pipe.program": "Programming diameter"
+  "pipe.program": "Theoretical programming diameter"
 }

@@ -393,12 +393,12 @@
   "jobs.new": "Nuevo trabajo",
   "jobs.prices": "Incluir información de precios",
   "pipe.target": "Diámetro medio de la rosca",
-  "pipe.cutter": "Diámetro medio medido de la fresa (mm)",
+  "pipe.verify": "Compare el valor del campo 8 con el marcado láser. Compruebe la primera rosca con un calibre de roscas antes de iniciar la producción.",
   "pipe.tooth": "De la punta al último diente completo junto al mango (mm)",
   "pipe.gauge": "Profundidad del plano de medición desde la cara frontal (mm)",
-  "pipe.measure": "Compruebe el diámetro medio de la fresa y las distancias de referencia aplicables antes de generar el programa CNC. Vuelva a introducir las medidas al abrir un trabajo.",
+  "pipe.measure": "Compruebe la posición del diente de referencia y la profundidad del plano de medición. Vuelva a introducir estos valores al abrir un trabajo.",
   "pipe.estimate": "Datos de corte estimados. Verifique las medidas de la herramienta antes de mecanizar.",
   "pipe.catalogue": "Seleccione una fresa de perfil completo compatible del catálogo para generar el programa CNC.",
   "pipe.legacy": "Este tamaño ya no es compatible. Seleccione un tamaño de rosca normalizado.",
-  "pipe.program": "Diámetro de programación"
+  "pipe.program": "Diámetro teórico de programación"
 }

@@ -1202,7 +1202,7 @@
     return Number.isFinite(value) ? value : 0;
   }
 
-  const pipeFields = Object.fromEntries(["setup","cutter","tooth","gauge","status"].map(key =>
+  const pipeFields = Object.fromEntries(["setup","tooth","gauge","status"].map(key =>
     [key, document.getElementById("spg-pipe-" + key)]));
   let pipeContext = null;
   function updatePipeMeasurements() {
@@ -1210,7 +1210,7 @@
     const context = size?.stock && !isCustomToolSelected()
       ? [size.label, elements.tool.value, elements.markedDiameter.value].join("|") : "";
     if (pipeContext !== context) {
-      pipeFields.cutter.value = pipeFields.tooth.value = "";
+      pipeFields.tooth.value = "";
       pipeFields.gauge.value = size?.tapered ? String(Number(size.gauge.toFixed(6))) : "";
       pipeContext = context;
     }
@@ -1223,10 +1223,11 @@
     const pipe = currentResult?.pipe;
     if (!pipe) return [];
     if (pipe.estimate) return [[uiText("pipe.estimate"),""]];
-    const rows = [["pipe.cutter",pipe.cutterPitchDiameter]];
+    const rows = [];
     if (pipe.size.tapered) rows.push(["pipe.tooth",pipe.referenceTooth],["pipe.gauge",pipe.gaugeDepth]);
     return [...rows.map(([key,n]) => [uiText(key),formatCopyInputNumber(n,6)]),
-      [uiText("pipe.program"),formatCopyInputNumber(pipe.programDiameter,5)+" mm"]];
+      [uiText("pipe.program"),formatCopyInputNumber(pipe.programDiameter,3)+" mm"],
+      [uiText("pipe.verify"),""]];
   }
 
   function pipeCopy(compare) {
@@ -1249,7 +1250,6 @@
       ...(core.pipeTables[elements.threadProfile.value] ? {
         pipeSize: getSelectedThreadSize()?.label || "",
         customTool: customToolSelected,
-        cutterPitchDiameter: pipeFields.cutter.value,
         referenceTooth: pipeFields.tooth.value,
         gaugeDepth: pipeFields.gauge.value
       } : {}),
@@ -2318,9 +2318,8 @@
     elements.copyCnc.disabled = !result.canGenerateCncProgram;
     currentResult = result;
     pipeFields.status.textContent = result.pipe && result.cuttingData
-      ? pipeCopy(false).at(-1) : "";
-    pipeFields.cutter.parentElement.hidden = result.pipe?.error === "pipe.catalogue";
-    if (pipeFields.cutter.parentElement.hidden) {
+      ? pipeCopy(false).slice(-2).join(" · ") : "";
+    if (result.pipe?.error === "pipe.catalogue") {
       pipeFields.tooth.parentElement.hidden = pipeFields.gauge.parentElement.hidden = true;
     }
     renderTool(result);
@@ -2664,7 +2663,7 @@
       recalculate({ keepTool: true });
     });
     elements.copyCuttingData.addEventListener("click", copyCuttingData);
-    for (const field of [pipeFields.cutter,pipeFields.tooth,pipeFields.gauge]) {
+    for (const field of [pipeFields.tooth,pipeFields.gauge]) {
       field.addEventListener("input", () => recalculate({keepTool:true}));
     }
     elements.copyCnc.addEventListener("click", copyCncProgram);
@@ -3380,7 +3379,10 @@
         if(d.controlSystem==='heidenhain' && d.manufacturingProcess==='lathe-live-tool') throw Error('invalid');
         if(retiredSize(d)) notes.push(uiText('pipe.legacy'));
         else if(!isManualThreadProfile(profile) && !getThreadSizes(profile).some(s=>s.label===d.size)) throw Error('invalid');
-        else if(core.pipeTables[profile]) notes.push(uiText('pipe.measure'));
+        else if(core.pipeTables[profile]) {
+          notes.push(uiText('pipe.verify'));
+          if(profile!=='npsf') notes.push(uiText('pipe.measure'));
+        }
         if(d.article===CUSTOM_TOOL_ID || d.article==='__native_manual__') throw Error('invalid');
         if(d.customToolType!=null) notes.push(jobText.keep);
       }

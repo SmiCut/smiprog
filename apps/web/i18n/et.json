@@ -393,12 +393,12 @@
   "jobs.new": "Uus töö",
   "jobs.prices": "Lisa hinnaandmed",
   "pipe.target": "Keerme keskläbimõõt",
-  "pipe.cutter": "Freesi mõõdetud keskläbimõõt (mm)",
+  "pipe.verify": "Võrdle välja 8 väärtust lasermärgistusega. Enne tootmist kontrolli esimest keeret keermekaliibriga.",
   "pipe.tooth": "Otsast varrele lähima viimase täishambani (mm)",
   "pipe.gauge": "Mõõtetasandi sügavus otsapinnast (mm)",
-  "pipe.measure": "Enne CNC-programmi loomist kontrolli freesi keskläbimõõtu ja vajalikke võrdluskaugusi. Töö avamisel sisesta mõõtetulemused uuesti.",
+  "pipe.measure": "Kontrolli võrdlushamba asukohta ja mõõtetasandi sügavust. Töö avamisel sisesta need väärtused uuesti.",
   "pipe.estimate": "Hinnangulised lõikeandmed. Enne töötlemist kontrolli tööriista mõõtmeid.",
   "pipe.catalogue": "CNC-programmi loomiseks vali kataloogist sobiv täisprofiilfrees.",
   "pipe.legacy": "Seda mõõtu enam ei toetata. Vali standardne keermemõõt.",
-  "pipe.program": "Programmeerimisläbimõõt"
+  "pipe.program": "Teoreetiline programmeerimisläbimõõt"
 }

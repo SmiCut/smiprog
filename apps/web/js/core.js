@@ -283,6 +283,22 @@
     ["1",11,33.249,31.770], ["1 1/4",11,41.91,40.431],
     ["1 1/2",11,47.803,46.324], ["2",11,59.614,58.135]
   ];
+  // The workpiece and the cutter are both expressed as major diameters.
+  // ASME B1.20.3 Fig. 2 gives radial root truncation limits in inches.
+  // Select their midpoint as the theoretical target for an internal Dryseal
+  // thread. This is a workpiece reference, not a cutter calibration.
+  const drysealRoot = {
+    27: [.0035, .0052], 18: [.0043, .0061], 14: [.0043, .0061],
+    11.5: [.0052, .0078], 8: [.0069, .0095]
+  };
+  function pipeMajor(id, tpi, target, basicMajor) {
+    const pitch = 25.4 / tpi;
+    if (id === "bspt") return basicMajor;
+    if (id === "npt") return target + .8 * pitch;
+    const [min, max] = drysealRoot[tpi];
+    return target + Math.sqrt(3) * pitch / 2 - 25.4 * (min + max);
+  }
+
   const pipeTables = Object.create(null);
   for (const id of ["npsf", "npt", "nptf", "bspt"]) {
     const rows = id === "bspt" ? rcSeries : pipeSeries;
@@ -291,6 +307,7 @@
     ).map(([size,tpi,stock,base,low,high]) => {
       const target = id === "bspt" ? base : id === "npsf" ? (low+high)*12.7 : base*25.4;
       return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target,
+        major:pipeMajor(id, tpi, target, stock),
         diameter:round(target,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
     }));
   }
@@ -304,15 +321,10 @@
   }
 
   function pipeSetup(raw, input, tool, size) {
-    const pitch = 25.4 / size.tpi;
-    const pd = optionalNumber(raw.cutterPitchDiameter);
     const tooth = optionalNumber(raw.referenceTooth);
     const gauge = raw.gaugeDepth === undefined ? size.gauge : optionalNumber(raw.gaugeDepth);
-    // An estimate at the gauge plane may be shown for planning. It cannot generate motion.
-    const rootFlats = {27:.0087,18:.0104,14:.0104,11.5:.013,8:.0164};
-    const model = input.threadProfileId === "bspt" ? size.stock - size.target
-      : input.threadProfileId === "npt" ? .8 * pitch : Math.sqrt(3)*pitch/2 - 25.4*rootFlats[size.tpi];
-    const pipe = {size, estimate:true, error:"pipe.measure", programDiameter:size.target+model};
+    // On a taper, estimates use the gauge plane until the tooth is located.
+    const pipe = {size, estimate:true, error:"pipe.measure", programDiameter:size.major};
     if (!tool) return pipe;
     const expectedType = size.tapered ? 4 : 1;
     const variant = (input.processId === "lathe-live-tool" ? "lathe" : "milling") +
@@ -322,18 +334,17 @@
         (input.selectedToolId && String(tool.id) !== String(input.selectedToolId))) {
       return {...pipe, error:"pipe.catalogue"};
     }
-    // Values must refer to the same full tooth. Reject a laser OD entered as pitch Ø.
-    const k = tool.cutterDiameter - pd;
-    if (!(pd > 0 && k > 0 && k < pitch && pd < size.target)) return pipe;
     if (size.tapered && !(tooth > 0 && tooth <= tool.cuttingEdgeLength &&
         gauge !== null && gauge >= 0 && gauge < input.threadLength)) return pipe;
     // Depth is positive into the part. This is the final pass at the first
     // right-hand cardinal point. The post handles pass offsets and reversal.
     const depth = size.tapered ? input.threadLength - tooth - round(input.programPitch / 8, 3) : 0;
-    const workPitch = size.target - (size.tapered ? (depth - gauge) / 16 : 0);
-    return {size, estimate:false, error:null, cutterPitchDiameter:pd,
+    const reduction = size.tapered ? (depth - gauge) / 16 : 0;
+    // Field 8 already represents the effective cutter OD. The post subtracts
+    // it exactly once. Changing that marking must change the orbit radius.
+    return {size, estimate:false, error:null,
       referenceTooth:size.tapered ? tooth : null, gaugeDepth:size.tapered ? gauge : null,
-      programDiameter:workPitch+k, workPitch};
+      programDiameter:size.major - reduction, workPitch:size.target - reduction};
   }
 
   function filterTools(data, input) {

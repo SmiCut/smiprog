@@ -111,7 +111,6 @@ test('Fanuc lathe pipe matrix: both hands and all three pass counts close at the
         || threadProfileId === 'npsf' && diameter > 33.401;
       // Synthetic measurements only. The historic nominal OD is a selection key.
       if (tool && !['g', 'pg'].includes(threadProfileId)) {
-        input.cutterPitchDiameter = tool.cutterDiameter - 0.64 * 25.4 / pitch;
         if (threadProfileId !== 'npsf') input.referenceTooth = tool.cuttingEdgeLength - 0.5 * 25.4 / pitch;
       }
       for (const threadHand of ['right', 'left']) for (const radialPasses of [1, 2, 3]) {

@@ -393,12 +393,12 @@
   "jobs.new": "Nová úloha",
   "jobs.prices": "Zahrnout cenové údaje",
   "pipe.target": "Střední průměr závitu",
-  "pipe.cutter": "Naměřený střední průměr frézy (mm)",
+  "pipe.verify": "Porovnejte hodnotu v poli 8 s laserovým značením. Před zahájením výroby zkontrolujte první závit závitovým kalibrem.",
   "pipe.tooth": "Od špičky k poslednímu úplnému zubu u stopky (mm)",
   "pipe.gauge": "Hloubka měřicí roviny od čela (mm)",
-  "pipe.measure": "Před vytvořením CNC programu zkontrolujte střední průměr frézy a příslušné referenční vzdálenosti. Při otevření úlohy znovu zadejte naměřené hodnoty.",
+  "pipe.measure": "Zkontrolujte polohu referenčního zubu a hloubku měřicí roviny. Při otevření úlohy zadejte tyto hodnoty znovu.",
   "pipe.estimate": "Orientační řezné podmínky. Před obráběním ověřte rozměry nástroje.",
   "pipe.catalogue": "Pro vytvoření CNC programu vyberte z katalogu vhodnou plnoprofilovou frézu.",
   "pipe.legacy": "Tento rozměr již není podporován. Vyberte normalizovaný rozměr závitu.",
-  "pipe.program": "Programovací průměr"
+  "pipe.program": "Teoretický programovací průměr"
 }

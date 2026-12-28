@@ -105,16 +105,20 @@ You can enter your own prices or apply a shared discount.
 ### Internal pipe threads
 
 For NPSF, NPT, NPTF and Rc (BSPT), field 4 shows the workpiece pitch diameter.
-Check field 8 against the laser marking. Enter the **measured cutter pitch diameter**
-in the CNC panel. Tapered threads also require the position of the last full tooth
-near the shank and the gauge plane depth. Verify these against the tool inspection
-record and part drawing. Without those inputs, cutting data and Compare are for
-planning only. Custom pipe tools cannot produce CNC.
+Use the laser-marked theoretical cutter diameter in **field 8**. SmiProg
+calculates a theoretical workpiece major diameter from the thread profile and
+uses the difference between these two diameters to position the cutter.
+For NPSF the pitch and root truncation midpoints provide a starting target.
+Check the first article with the specified gauges before production.
 
-Recheck any older pipe programs before use. Reopening a v1 job requires fresh
-tool measurements. Older applications may use the saved nominal pipe size as a
-programming diameter. Use the updated calculation and verify the part with the
-specified gauges. See [pipe calculations](docs/calculations/cutting-data.md#internal-pipe-threads).
+Tapered threads also require the position of the last full tooth near the shank
+and the gauge plane depth. Verify these against the tool inspection record and
+part drawing. Re-enter them on opening a job. Compare shows planning estimates.
+Custom pipe tools cannot produce CNC.
+
+Review older pipe programs before use. Older applications may use the saved
+nominal pipe size as a programming diameter. See
+[pipe calculations](docs/calculations/cutting-data.md#internal-pipe-threads).
 
 **Verify the CNC program for your controller, machine and setup before machining.**
 Heidenhain supports right- and left-hand vertical milling; Heidenhain lathe thread

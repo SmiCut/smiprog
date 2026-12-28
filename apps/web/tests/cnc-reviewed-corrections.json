@@ -29,12 +29,37 @@
       "fanuc-recalc-milling-nptf-tapered.json",
       "fanuc-recalc-milling-tapered-npt.json"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 11,
-        "excel": "G00 Z18.031",
-        "corrected": "G00 Z18.03"
+        "line": 5,
+        "excel": "G03 X-5. Y5.025 Z0.794 I-5. J0.025 F110",
+        "corrected": "G03 X-5. Y5.024 Z0.794 I-5.012 J0.012 F110"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-5.05 Y-5.025 Z0.794 I-0.025 J-5.025",
+        "corrected": "G03 X-5.05 Y-5.024 Z0.794 I-0.013 J-5.037"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X5.05 Y-5.075 Z0.794 I5.05 J-0.025",
+        "corrected": "G03 X5.05 Y-5.074 Z0.793 I5.062 J-0.012"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X5.1 Y5.075 Z0.794 I0.025 J5.075",
+        "corrected": "G03 X5.1 Y5.074 Z0.794 I0.013 J5.087"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-2.5 Y2.5 Z0.397 I-2.5 J0. F550",
+        "corrected": "G03 X-2.55 Y2.55 Z0.397 I-2.55 J0. F550"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-2.6 Y-2.5",
+        "corrected": "G01 G40 X-2.55 Y-2.55"
       }
     ]
   },
@@ -45,12 +70,37 @@
       "baseline-fanuc-recalc-milling-bspt-tapered",
       "fanuc-recalc-milling-bspt-tapered.json"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 11,
-        "excel": "G00 Z19.113",
-        "corrected": "G00 Z19.114"
+        "line": 5,
+        "excel": "G03 X-4.5 Y4.518 Z0.577 I-4.5 J0.018 F201",
+        "corrected": "G03 X-4.5 Y4.518 Z0.577 I-4.509 J0.009 F201"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-4.536 Y-4.518 Z0.577 I-0.018 J-4.518",
+        "corrected": "G03 X-4.536 Y-4.518 Z0.578 I-0.009 J-4.527"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X4.536 Y-4.554 Z0.577 I4.536 J-0.018",
+        "corrected": "G03 X4.536 Y-4.554 Z0.577 I4.545 J-0.009"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X4.572 Y4.554 Z0.577 I0.018 J4.554",
+        "corrected": "G03 X4.572 Y4.554 Z0.577 I0.009 J4.563"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-2.25 Y2.25 Z0.289 I-2.25 J0. F1005",
+        "corrected": "G03 X-2.286 Y2.286 Z0.289 I-2.286 J0. F1005"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-2.322 Y-2.25",
+        "corrected": "G01 G40 X-2.286 Y-2.286"
       }
     ]
   },
@@ -60,12 +110,37 @@
     "cases": [
       "profile-bspt"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 11,
-        "excel": "G00 Z10.867",
-        "corrected": "G00 Z10.866"
+        "line": 5,
+        "excel": "G03 X-1.4 Y1.407 Z0.227 I-1.4 J0.007 F109",
+        "corrected": "G03 X-1.4 Y1.408 Z0.227 I-1.404 J0.004 F109"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.414 Y-1.407 Z0.227 I-0.007 J-1.407",
+        "corrected": "G03 X-1.414 Y-1.408 Z0.227 I-0.003 J-1.411"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X1.414 Y-1.421 Z0.227 I1.414 J-0.007",
+        "corrected": "G03 X1.414 Y-1.422 Z0.226 I1.418 J-0.004"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.428 Y1.421 Z0.227 I0.007 J1.421",
+        "corrected": "G03 X1.428 Y1.422 Z0.227 I0.003 J1.425"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-0.7 Y0.7 Z0.113 I-0.7 J0. F545",
+        "corrected": "G03 X-0.714 Y0.714 Z0.113 I-0.714 J0. F545"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-0.728 Y-0.7",
+        "corrected": "G01 G40 X-0.714 Y-0.714"
       }
     ]
   },
@@ -76,17 +151,77 @@
       "profile-npt",
       "profile-nptf"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 11,
-        "excel": "G00 Z-1.275",
-        "corrected": "G00 Z-1.274"
+        "line": 3,
+        "excel": "G01 G41 X0.415 Y-0.415 F37",
+        "corrected": "G01 G41 X0.416 Y-0.417 F37"
       },
       {
-        "line": 20,
-        "excel": "G00 Z10.823",
-        "corrected": "G00 Z10.824"
+        "line": 4,
+        "excel": "G03 X0.415 Y0.415 Z0.118 I0. J0.415",
+        "corrected": "G03 X0.417 Y0.417 Z0.118 I0. J0.417"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X-0.83 Y0.837 Z0.235 I-0.83 J0.007 F73",
+        "corrected": "G03 X-0.833 Y0.841 Z0.235 I-0.837 J0.004 F73"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-0.844 Y-0.837 Z0.235 I-0.007 J-0.837",
+        "corrected": "G03 X-0.847 Y-0.841 Z0.235 I-0.003 J-0.844"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X0.844 Y-0.851 Z0.235 I0.844 J-0.007",
+        "corrected": "G03 X0.847 Y-0.855 Z0.236 I0.851 J-0.004"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X0.858 Y0.851 Z0.235 I0.007 J0.851",
+        "corrected": "G03 X0.863 Y0.855 Z0.235 I0.004 J0.859"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-0.415 Y0.415 Z0.118 I-0.415 J0. F365",
+        "corrected": "G03 X-0.432 Y0.432 Z0.118 I-0.432 J0. F365"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-0.443 Y-0.415",
+        "corrected": "G01 G40 X-0.431 Y-0.432"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X-1. Y1.007 Z0.235 I-1. J0.007 F84",
+        "corrected": "G03 X-1. Y1.008 Z0.235 I-1.004 J0.004 F84"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-1.014 Y-1.007 Z0.235 I-0.007 J-1.007",
+        "corrected": "G03 X-1.014 Y-1.008 Z0.235 I-0.003 J-1.011"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X1.014 Y-1.021 Z0.235 I1.014 J-0.007",
+        "corrected": "G03 X1.014 Y-1.022 Z0.236 I1.018 J-0.004"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X1.028 Y1.021 Z0.235 I0.007 J1.021",
+        "corrected": "G03 X1.03 Y1.022 Z0.235 I0.004 J1.026"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X-0.5 Y0.5 Z0.118 I-0.5 J0. F420",
+        "corrected": "G03 X-0.515 Y0.515 Z0.118 I-0.515 J0. F420"
+      },
+      {
+        "line": 19,
+        "excel": "G01 G40 X-0.528 Y-0.5",
+        "corrected": "G01 G40 X-0.515 Y-0.515"
       }
     ]
   },
@@ -332,12 +467,42 @@
     "cases": [
       "heidenhain-profile-bspt"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 18,
-        "excel": "18 L IZ+10.867 FMAX",
-        "corrected": "18 L IZ+10.866 FMAX"
+        "line": 7,
+        "excel": "7 CC IX-1.4 IY+0.007",
+        "corrected": "7 CC IX-1.404 IY+0.004"
+      },
+      {
+        "line": 9,
+        "excel": "9 CC IX-0.007 IY-1.407",
+        "corrected": "9 CC IX-0.003 IY-1.411"
+      },
+      {
+        "line": 11,
+        "excel": "11 CC IX+1.414 IY-0.007",
+        "corrected": "11 CC IX+1.418 IY-0.004"
+      },
+      {
+        "line": 12,
+        "excel": "12 CP IPA+90 IZ+0.227 DR+",
+        "corrected": "12 CP IPA+90 IZ+0.226 DR+"
+      },
+      {
+        "line": 13,
+        "excel": "13 CC IX+0.007 IY+1.421",
+        "corrected": "13 CC IX+0.003 IY+1.425"
+      },
+      {
+        "line": 15,
+        "excel": "15 CC IX-0.7 IY+0",
+        "corrected": "15 CC IX-0.714 IY+0"
+      },
+      {
+        "line": 17,
+        "excel": "17 L IX-0.728 IY-0.7 R0",
+        "corrected": "17 L IX-0.714 IY-0.714 R0"
       }
     ]
   },
@@ -348,17 +513,87 @@
       "heidenhain-profile-npt",
       "heidenhain-profile-nptf"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 18,
-        "excel": "18 L IZ-1.275 FMAX",
-        "corrected": "18 L IZ-1.274 FMAX"
+        "line": 4,
+        "excel": "4 L IX+0.415 IY-0.415 RL F37",
+        "corrected": "4 L IX+0.416 IY-0.417 RL F37"
       },
       {
-        "line": 33,
-        "excel": "33 L IZ+10.823 FMAX",
-        "corrected": "33 L IZ+10.824 FMAX"
+        "line": 5,
+        "excel": "5 CC IX+0 IY+0.415",
+        "corrected": "5 CC IX+0 IY+0.417"
+      },
+      {
+        "line": 7,
+        "excel": "7 CC IX-0.83 IY+0.007",
+        "corrected": "7 CC IX-0.837 IY+0.004"
+      },
+      {
+        "line": 9,
+        "excel": "9 CC IX-0.007 IY-0.837",
+        "corrected": "9 CC IX-0.003 IY-0.844"
+      },
+      {
+        "line": 11,
+        "excel": "11 CC IX+0.844 IY-0.007",
+        "corrected": "11 CC IX+0.851 IY-0.004"
+      },
+      {
+        "line": 12,
+        "excel": "12 CP IPA+90 IZ+0.235 DR+",
+        "corrected": "12 CP IPA+90 IZ+0.236 DR+"
+      },
+      {
+        "line": 13,
+        "excel": "13 CC IX+0.007 IY+0.851",
+        "corrected": "13 CC IX+0.004 IY+0.859"
+      },
+      {
+        "line": 15,
+        "excel": "15 CC IX-0.415 IY+0",
+        "corrected": "15 CC IX-0.432 IY+0"
+      },
+      {
+        "line": 17,
+        "excel": "17 L IX-0.443 IY-0.415 R0",
+        "corrected": "17 L IX-0.431 IY-0.432 R0"
+      },
+      {
+        "line": 22,
+        "excel": "22 CC IX-1 IY+0.007",
+        "corrected": "22 CC IX-1.004 IY+0.004"
+      },
+      {
+        "line": 24,
+        "excel": "24 CC IX-0.007 IY-1.007",
+        "corrected": "24 CC IX-0.003 IY-1.011"
+      },
+      {
+        "line": 26,
+        "excel": "26 CC IX+1.014 IY-0.007",
+        "corrected": "26 CC IX+1.018 IY-0.004"
+      },
+      {
+        "line": 27,
+        "excel": "27 CP IPA+90 IZ+0.235 DR+",
+        "corrected": "27 CP IPA+90 IZ+0.236 DR+"
+      },
+      {
+        "line": 28,
+        "excel": "28 CC IX+0.007 IY+1.021",
+        "corrected": "28 CC IX+0.004 IY+1.026"
+      },
+      {
+        "line": 30,
+        "excel": "30 CC IX-0.5 IY+0",
+        "corrected": "30 CC IX-0.515 IY+0"
+      },
+      {
+        "line": 32,
+        "excel": "32 L IX-0.528 IY-0.5 R0",
+        "corrected": "32 L IX-0.515 IY-0.515 R0"
       }
     ]
   },
@@ -388,17 +623,77 @@
     "cases": [
       "regression-angle-bspt-machining-center-2"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 11,
-        "excel": "G00 Z-1.216",
-        "corrected": "G00 Z-1.217"
+        "line": 3,
+        "excel": "G01 G41 X0.62 Y-0.62 F81",
+        "corrected": "G01 G41 X0.621 Y-0.622 F81"
       },
       {
-        "line": 20,
-        "excel": "G00 Z10.867",
-        "corrected": "G00 Z10.866"
+        "line": 4,
+        "excel": "G03 X0.62 Y0.62 Z0.113 I0. J0.62",
+        "corrected": "G03 X0.622 Y0.622 Z0.113 I0. J0.622"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X-1.24 Y1.247 Z0.227 I-1.24 J0.007 F161",
+        "corrected": "G03 X-1.243 Y1.249 Z0.227 I-1.246 J0.003 F161"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.254 Y-1.247 Z0.227 I-0.007 J-1.247",
+        "corrected": "G03 X-1.257 Y-1.249 Z0.227 I-0.004 J-1.253"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X1.254 Y-1.261 Z0.227 I1.254 J-0.007",
+        "corrected": "G03 X1.257 Y-1.263 Z0.226 I1.26 J-0.003"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.268 Y1.261 Z0.227 I0.007 J1.261",
+        "corrected": "G03 X1.271 Y1.263 Z0.227 I0.004 J1.267"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-0.62 Y0.62 Z0.113 I-0.62 J0. F805",
+        "corrected": "G03 X-0.636 Y0.636 Z0.113 I-0.636 J0. F805"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-0.648 Y-0.62",
+        "corrected": "G01 G40 X-0.635 Y-0.636"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X-1.4 Y1.407 Z0.227 I-1.4 J0.007 F175",
+        "corrected": "G03 X-1.4 Y1.408 Z0.227 I-1.404 J0.004 F175"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-1.414 Y-1.407 Z0.227 I-0.007 J-1.407",
+        "corrected": "G03 X-1.414 Y-1.408 Z0.227 I-0.003 J-1.411"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X1.414 Y-1.421 Z0.227 I1.414 J-0.007",
+        "corrected": "G03 X1.414 Y-1.422 Z0.226 I1.418 J-0.004"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X1.428 Y1.421 Z0.227 I0.007 J1.421",
+        "corrected": "G03 X1.428 Y1.422 Z0.227 I0.003 J1.425"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X-0.7 Y0.7 Z0.113 I-0.7 J0. F875",
+        "corrected": "G03 X-0.714 Y0.714 Z0.113 I-0.714 J0. F875"
+      },
+      {
+        "line": 19,
+        "excel": "G01 G40 X-0.728 Y-0.7",
+        "corrected": "G01 G40 X-0.714 Y-0.714"
       }
     ]
   },
@@ -408,22 +703,122 @@
     "cases": [
       "regression-angle-bspt-machining-center-3"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
-        "line": 11,
-        "excel": "G00 Z-1.208",
-        "corrected": "G00 Z-1.209"
+        "line": 3,
+        "excel": "G01 G41 X0.578 Y-0.578 F96",
+        "corrected": "G01 G41 X0.579 Y-0.58 F96"
+      },
+      {
+        "line": 4,
+        "excel": "G03 X0.578 Y0.578 Z0.113 I0. J0.578",
+        "corrected": "G03 X0.58 Y0.58 Z0.113 I0. J0.58"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X-1.156 Y1.163 Z0.227 I-1.156 J0.007 F191",
+        "corrected": "G03 X-1.159 Y1.167 Z0.227 I-1.163 J0.004 F191"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.17 Y-1.163 Z0.227 I-0.007 J-1.163",
+        "corrected": "G03 X-1.173 Y-1.167 Z0.227 I-0.003 J-1.17"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X1.17 Y-1.177 Z0.227 I1.17 J-0.007",
+        "corrected": "G03 X1.173 Y-1.181 Z0.226 I1.177 J-0.004"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.184 Y1.177 Z0.227 I0.007 J1.177",
+        "corrected": "G03 X1.187 Y1.181 Z0.227 I0.003 J1.184"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-0.578 Y0.578 Z0.113 I-0.578 J0. F955",
+        "corrected": "G03 X-0.594 Y0.594 Z0.113 I-0.594 J0. F955"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-0.606 Y-0.578",
+        "corrected": "G01 G40 X-0.593 Y-0.594"
+      },
+      {
+        "line": 12,
+        "excel": "G01 G41 X0.65 Y-0.65 F104",
+        "corrected": "G01 G41 X0.651 Y-0.651 F104"
+      },
+      {
+        "line": 13,
+        "excel": "G03 X0.65 Y0.65 Z0.113 I0. J0.65",
+        "corrected": "G03 X0.651 Y0.651 Z0.113 I0. J0.651"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X-1.3 Y1.307 Z0.227 I-1.3 J0.007 F208",
+        "corrected": "G03 X-1.302 Y1.308 Z0.227 I-1.305 J0.003 F208"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-1.314 Y-1.307 Z0.227 I-0.007 J-1.307",
+        "corrected": "G03 X-1.316 Y-1.308 Z0.227 I-0.004 J-1.312"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X1.314 Y-1.321 Z0.227 I1.314 J-0.007",
+        "corrected": "G03 X1.316 Y-1.322 Z0.226 I1.319 J-0.003"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X1.328 Y1.321 Z0.227 I0.007 J1.321",
+        "corrected": "G03 X1.33 Y1.322 Z0.227 I0.004 J1.326"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X-0.65 Y0.65 Z0.113 I-0.65 J0. F1040",
+        "corrected": "G03 X-0.665 Y0.665 Z0.113 I-0.665 J0. F1040"
+      },
+      {
+        "line": 19,
+        "excel": "G01 G40 X-0.678 Y-0.65",
+        "corrected": "G01 G40 X-0.665 Y-0.665"
       },
       {
         "line": 20,
         "excel": "G00 Z-1.208",
-        "corrected": "G00 Z-1.187"
+        "corrected": "G00 Z-1.186"
       },
       {
-        "line": 29,
-        "excel": "G00 Z10.867",
-        "corrected": "G00 Z10.866"
+        "line": 23,
+        "excel": "G03 X-1.4 Y1.407 Z0.227 I-1.4 J0.007 F219",
+        "corrected": "G03 X-1.4 Y1.408 Z0.227 I-1.404 J0.004 F219"
+      },
+      {
+        "line": 24,
+        "excel": "G03 X-1.414 Y-1.407 Z0.227 I-0.007 J-1.407",
+        "corrected": "G03 X-1.414 Y-1.408 Z0.227 I-0.003 J-1.411"
+      },
+      {
+        "line": 25,
+        "excel": "G03 X1.414 Y-1.421 Z0.227 I1.414 J-0.007",
+        "corrected": "G03 X1.414 Y-1.422 Z0.226 I1.418 J-0.004"
+      },
+      {
+        "line": 26,
+        "excel": "G03 X1.428 Y1.421 Z0.227 I0.007 J1.421",
+        "corrected": "G03 X1.428 Y1.422 Z0.227 I0.003 J1.425"
+      },
+      {
+        "line": 27,
+        "excel": "G03 X-0.7 Y0.7 Z0.113 I-0.7 J0. F1095",
+        "corrected": "G03 X-0.714 Y0.714 Z0.113 I-0.714 J0. F1095"
+      },
+      {
+        "line": 28,
+        "excel": "G01 G40 X-0.728 Y-0.7",
+        "corrected": "G01 G40 X-0.714 Y-0.714"
       }
     ]
   },
@@ -493,12 +888,42 @@
     "cases": [
       "fanuc-cached-milling-tapered-1-pass.json"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
         "line": 2,
         "excel": "G00 G91 Z-35.587",
         "corrected": "G00 G91 Z-36."
+      },
+      {
+        "line": 5,
+        "excel": "G03 X-2.5 Y2.531 Z1. I-2.5 J0.031 F140",
+        "corrected": "G03 X-2.5 Y2.532 Z1. I-2.516 J0.016 F140"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-2.562 Y-2.531 Z1. I-0.031 J-2.531",
+        "corrected": "G03 X-2.562 Y-2.532 Z1. I-0.015 J-2.547"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X2.562 Y-2.593 Z1. I2.562 J-0.031",
+        "corrected": "G03 X2.562 Y-2.594 Z1. I2.578 J-0.016"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X2.624 Y2.593 Z1. I0.031 J2.593",
+        "corrected": "G03 X2.626 Y2.594 Z1. I0.016 J2.61"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-1.25 Y1.25 Z0.5 I-1.25 J0. F700",
+        "corrected": "G03 X-1.313 Y1.313 Z0.5 I-1.313 J0. F700"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-1.374 Y-1.25",
+        "corrected": "G01 G40 X-1.313 Y-1.313"
       }
     ]
   },
@@ -508,7 +933,7 @@
     "cases": [
       "fanuc-cached-milling-tapered-3-pass.json"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
         "line": 2,
@@ -516,9 +941,119 @@
         "corrected": "G00 G91 Z-35.376"
       },
       {
+        "line": 3,
+        "excel": "G01 G41 X0.71 Y-0.71 F46",
+        "corrected": "G01 G41 X0.719 Y-0.72 F46"
+      },
+      {
+        "line": 4,
+        "excel": "G03 X0.71 Y0.71 Z0.5 I0. J0.71",
+        "corrected": "G03 X0.72 Y0.72 Z0.5 I0. J0.72"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X-1.42 Y1.451 Z1. I-1.42 J0.031 F92",
+        "corrected": "G03 X-1.439 Y1.471 Z1. I-1.455 J0.016 F92"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.482 Y-1.451 Z1. I-0.031 J-1.451",
+        "corrected": "G03 X-1.503 Y-1.471 Z1. I-0.016 J-1.487"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X1.482 Y-1.513 Z1. I1.482 J-0.031",
+        "corrected": "G03 X1.503 Y-1.533 Z1. I1.518 J-0.015"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.544 Y1.513 Z1. I0.031 J1.513",
+        "corrected": "G03 X1.565 Y1.533 Z1. I0.016 J1.549"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-0.71 Y0.71 Z0.5 I-0.71 J0. F460",
+        "corrected": "G03 X-0.783 Y0.783 Z0.5 I-0.783 J0. F460"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-0.834 Y-0.71",
+        "corrected": "G01 G40 X-0.782 Y-0.783"
+      },
+      {
+        "line": 12,
+        "excel": "G01 G41 X1.035 Y-1.035 F61",
+        "corrected": "G01 G41 X1.038 Y-1.039 F61"
+      },
+      {
+        "line": 13,
+        "excel": "G03 X1.035 Y1.035 Z0.5 I0. J1.035",
+        "corrected": "G03 X1.039 Y1.039 Z0.5 I0. J1.039"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X-2.07 Y2.101 Z1. I-2.07 J0.031 F122",
+        "corrected": "G03 X-2.077 Y2.109 Z1. I-2.093 J0.016 F122"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-2.132 Y-2.101 Z1. I-0.031 J-2.101",
+        "corrected": "G03 X-2.141 Y-2.109 Z1. I-0.016 J-2.125"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X2.132 Y-2.163 Z1. I2.132 J-0.031",
+        "corrected": "G03 X2.141 Y-2.171 Z1. I2.156 J-0.015"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X2.194 Y2.163 Z1. I0.031 J2.163",
+        "corrected": "G03 X2.203 Y2.171 Z1. I0.016 J2.187"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X-1.035 Y1.035 Z0.5 I-1.035 J0. F610",
+        "corrected": "G03 X-1.102 Y1.102 Z0.5 I-1.102 J0. F610"
+      },
+      {
+        "line": 19,
+        "excel": "G01 G40 X-1.159 Y-1.035",
+        "corrected": "G01 G40 X-1.101 Y-1.102"
+      },
+      {
         "line": 20,
         "excel": "G00 Z-5.375",
         "corrected": "G00 Z-5.249"
+      },
+      {
+        "line": 23,
+        "excel": "G03 X-2.5 Y2.531 Z1. I-2.5 J0.031 F140",
+        "corrected": "G03 X-2.5 Y2.532 Z1. I-2.516 J0.016 F140"
+      },
+      {
+        "line": 24,
+        "excel": "G03 X-2.562 Y-2.531 Z1. I-0.031 J-2.531",
+        "corrected": "G03 X-2.562 Y-2.532 Z1. I-0.015 J-2.547"
+      },
+      {
+        "line": 25,
+        "excel": "G03 X2.562 Y-2.593 Z1. I2.562 J-0.031",
+        "corrected": "G03 X2.562 Y-2.594 Z1. I2.578 J-0.016"
+      },
+      {
+        "line": 26,
+        "excel": "G03 X2.624 Y2.593 Z1. I0.031 J2.593",
+        "corrected": "G03 X2.626 Y2.594 Z1. I0.016 J2.61"
+      },
+      {
+        "line": 27,
+        "excel": "G03 X-1.25 Y1.25 Z0.5 I-1.25 J0. F700",
+        "corrected": "G03 X-1.313 Y1.313 Z0.5 I-1.313 J0. F700"
+      },
+      {
+        "line": 28,
+        "excel": "G01 G40 X-1.374 Y-1.25",
+        "corrected": "G01 G40 X-1.313 Y-1.313"
       }
     ]
   },
@@ -593,12 +1128,42 @@
     "cases": [
       "heidenhain-cached-milling-tapered-1-pass.json"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
         "line": 3,
         "excel": "3 L IZ-35.587 FMAX",
         "corrected": "3 L IZ-36 FMAX"
+      },
+      {
+        "line": 7,
+        "excel": "7 CC IX-2.5 IY+0.031",
+        "corrected": "7 CC IX-2.516 IY+0.016"
+      },
+      {
+        "line": 9,
+        "excel": "9 CC IX-0.031 IY-2.531",
+        "corrected": "9 CC IX-0.015 IY-2.547"
+      },
+      {
+        "line": 11,
+        "excel": "11 CC IX+2.562 IY-0.031",
+        "corrected": "11 CC IX+2.578 IY-0.016"
+      },
+      {
+        "line": 13,
+        "excel": "13 CC IX+0.031 IY+2.593",
+        "corrected": "13 CC IX+0.016 IY+2.61"
+      },
+      {
+        "line": 15,
+        "excel": "15 CC IX-1.25 IY+0",
+        "corrected": "15 CC IX-1.313 IY+0"
+      },
+      {
+        "line": 17,
+        "excel": "17 L IX-1.374 IY-1.25 R0",
+        "corrected": "17 L IX-1.313 IY-1.313 R0"
       }
     ]
   },
@@ -608,7 +1173,7 @@
     "cases": [
       "heidenhain-cached-milling-tapered-3-pass.json"
     ],
-    "reason": "milling-z-balance-2026-10-12",
+    "reason": "pipe-taper-geometry-1.6",
     "changes": [
       {
         "line": 3,
@@ -616,14 +1181,1101 @@
         "corrected": "3 L IZ-35.376 FMAX"
       },
       {
+        "line": 4,
+        "excel": "4 L IX+0.71 IY-0.71 RL F46",
+        "corrected": "4 L IX+0.719 IY-0.72 RL F46"
+      },
+      {
+        "line": 5,
+        "excel": "5 CC IX+0 IY+0.71",
+        "corrected": "5 CC IX+0 IY+0.72"
+      },
+      {
+        "line": 7,
+        "excel": "7 CC IX-1.42 IY+0.031",
+        "corrected": "7 CC IX-1.455 IY+0.016"
+      },
+      {
+        "line": 9,
+        "excel": "9 CC IX-0.031 IY-1.451",
+        "corrected": "9 CC IX-0.016 IY-1.487"
+      },
+      {
+        "line": 11,
+        "excel": "11 CC IX+1.482 IY-0.031",
+        "corrected": "11 CC IX+1.518 IY-0.015"
+      },
+      {
+        "line": 13,
+        "excel": "13 CC IX+0.031 IY+1.513",
+        "corrected": "13 CC IX+0.016 IY+1.549"
+      },
+      {
+        "line": 15,
+        "excel": "15 CC IX-0.71 IY+0",
+        "corrected": "15 CC IX-0.783 IY+0"
+      },
+      {
+        "line": 17,
+        "excel": "17 L IX-0.834 IY-0.71 R0",
+        "corrected": "17 L IX-0.782 IY-0.783 R0"
+      },
+      {
         "line": 18,
         "excel": "18 L IZ-5.413 FMAX",
         "corrected": "18 L IZ-5.375 FMAX"
       },
       {
+        "line": 19,
+        "excel": "19 L IX+1.035 IY-1.035 RL F61",
+        "corrected": "19 L IX+1.038 IY-1.039 RL F61"
+      },
+      {
+        "line": 20,
+        "excel": "20 CC IX+0 IY+1.035",
+        "corrected": "20 CC IX+0 IY+1.039"
+      },
+      {
+        "line": 22,
+        "excel": "22 CC IX-2.07 IY+0.031",
+        "corrected": "22 CC IX-2.093 IY+0.016"
+      },
+      {
+        "line": 24,
+        "excel": "24 CC IX-0.031 IY-2.101",
+        "corrected": "24 CC IX-0.016 IY-2.125"
+      },
+      {
+        "line": 26,
+        "excel": "26 CC IX+2.132 IY-0.031",
+        "corrected": "26 CC IX+2.156 IY-0.015"
+      },
+      {
+        "line": 28,
+        "excel": "28 CC IX+0.031 IY+2.163",
+        "corrected": "28 CC IX+0.016 IY+2.187"
+      },
+      {
+        "line": 30,
+        "excel": "30 CC IX-1.035 IY+0",
+        "corrected": "30 CC IX-1.102 IY+0"
+      },
+      {
+        "line": 32,
+        "excel": "32 L IX-1.159 IY-1.035 R0",
+        "corrected": "32 L IX-1.101 IY-1.102 R0"
+      },
+      {
         "line": 33,
         "excel": "33 L IZ-5.413 FMAX",
         "corrected": "33 L IZ-5.249 FMAX"
+      },
+      {
+        "line": 37,
+        "excel": "37 CC IX-2.5 IY+0.031",
+        "corrected": "37 CC IX-2.516 IY+0.016"
+      },
+      {
+        "line": 39,
+        "excel": "39 CC IX-0.031 IY-2.531",
+        "corrected": "39 CC IX-0.015 IY-2.547"
+      },
+      {
+        "line": 41,
+        "excel": "41 CC IX+2.562 IY-0.031",
+        "corrected": "41 CC IX+2.578 IY-0.016"
+      },
+      {
+        "line": 43,
+        "excel": "43 CC IX+0.031 IY+2.593",
+        "corrected": "43 CC IX+0.016 IY+2.61"
+      },
+      {
+        "line": 45,
+        "excel": "45 CC IX-1.25 IY+0",
+        "corrected": "45 CC IX-1.313 IY+0"
+      },
+      {
+        "line": 47,
+        "excel": "47 L IX-1.374 IY-1.25 R0",
+        "corrected": "47 L IX-1.313 IY-1.313 R0"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "2254f51c829bb5f5c88b3fdf79cb783ba3d4dd58abdeb35dfa124708c5762827",
+    "cases": [
+      "baseline-fanuc-recalc-lathe-axial-custom",
+      "fanuc-recalc-lathe-axial-custom.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 12,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.375"
+      },
+      {
+        "line": 18,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.249"
+      },
+      {
+        "line": 24,
+        "excel": "G00 Z3.",
+        "corrected": "G00 Z3.624"
+      },
+      {
+        "line": 28,
+        "excel": "G00 Z-4.",
+        "corrected": "G00 Z-4.624"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "99996cb4ce15ca8de10126e181a301c1a260325b8876017433f73c84404aa4c9",
+    "cases": [
+      "baseline-fanuc-recalc-lathe-tapered-nptf",
+      "fanuc-recalc-lathe-tapered-nptf.json"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 6,
+        "excel": "G03 X-5. C5.025 Z0.794 I-5. J0.025 F110",
+        "corrected": "G03 X-5. C5.024 Z0.794 I-5.012 J0.012 F110"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X-5.05 C-5.025 Z0.794 I-0.025 J-5.025",
+        "corrected": "G03 X-5.05 C-5.024 Z0.794 I-0.013 J-5.037"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X5.05 C-5.075 Z0.794 I5.05 J-0.025",
+        "corrected": "G03 X5.05 C-5.074 Z0.793 I5.062 J-0.012"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X5.1 C5.075 Z0.794 I0.025 J5.075",
+        "corrected": "G03 X5.1 C5.074 Z0.794 I0.013 J5.087"
+      },
+      {
+        "line": 10,
+        "excel": "G03 X-2.5 C2.5 Z0.397 I-2.5 J0. F550",
+        "corrected": "G03 X-2.55 C2.55 Z0.397 I-2.55 J0. F550"
+      },
+      {
+        "line": 11,
+        "excel": "G01 G40 X-2.6 C-2.5",
+        "corrected": "G01 G40 X-2.55 C-2.55"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "4f883a16733cbc8ad687015f215584fb5aaf9e1efb2826a648f61556acc2ad13",
+    "cases": [
+      "override-passes-3-lathe-live-tool"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 9,
+        "excel": "G00 Z-2.029",
+        "corrected": "G00 Z-2.017"
+      },
+      {
+        "line": 15,
+        "excel": "G00 Z-2.029",
+        "corrected": "G00 Z-1.969"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "056b9d2193140d7f73b6d81a7bb6abf5a1e06f202b21292b13419a4b2d07e443",
+    "cases": [
+      "regression-lathe-axial-1"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 12,
+        "excel": "G00 Z5.625",
+        "corrected": "G00 Z5.624"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "64b8f0cb2d1f02eb05e4eaa0af3b58ce33980718aa79d2b45fc9021deb77b846",
+    "cases": [
+      "regression-lathe-axial-2"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 18,
+        "excel": "G00 Z5.625",
+        "corrected": "G00 Z5.777"
+      },
+      {
+        "line": 22,
+        "excel": "G00 Z2.",
+        "corrected": "G00 Z1.847"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "976d3ea99f8fb3e6d90fd7479b9e3eee0b11eadc9ed7c156c11ffb3fc449583d",
+    "cases": [
+      "regression-lathe-axial-3"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 12,
+        "excel": "G00 Z-2.029",
+        "corrected": "G00 Z-2.017"
+      },
+      {
+        "line": 18,
+        "excel": "G00 Z-2.029",
+        "corrected": "G00 Z-1.969"
+      },
+      {
+        "line": 24,
+        "excel": "G00 Z5.625",
+        "corrected": "G00 Z5.858"
+      },
+      {
+        "line": 28,
+        "excel": "G00 Z2.",
+        "corrected": "G00 Z1.766"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "0a6d6f2d6afec4268ec016c2cce01a8605613fd498bf94ca30632e8d53938bd7",
+    "cases": [
+      "regression-angle-g-lathe-live-tool-3"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 9,
+        "excel": "G00 Z-1.216",
+        "corrected": "G00 Z-1.208"
+      },
+      {
+        "line": 15,
+        "excel": "G00 Z-1.216",
+        "corrected": "G00 Z-1.186"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "3c41b566c4a0975d8cff25de6351f6fb3ac139ae785b639fa3f28e66829b4461",
+    "cases": [
+      "regression-angle-bspt-lathe-live-tool-2"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 4,
+        "excel": "G01 G41 X0.62 C-0.62 F81",
+        "corrected": "G01 G41 X0.621 C-0.622 F81"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X0.62 C0.62 Z0.113 I0. J0.62",
+        "corrected": "G03 X0.622 C0.622 Z0.113 I0. J0.622"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.24 C1.247 Z0.227 I-1.24 J0.007 F161",
+        "corrected": "G03 X-1.243 C1.249 Z0.227 I-1.246 J0.003 F161"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X-1.254 C-1.247 Z0.227 I-0.007 J-1.247",
+        "corrected": "G03 X-1.257 C-1.249 Z0.227 I-0.004 J-1.253"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.254 C-1.261 Z0.227 I1.254 J-0.007",
+        "corrected": "G03 X1.257 C-1.263 Z0.226 I1.26 J-0.003"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X1.268 C1.261 Z0.227 I0.007 J1.261",
+        "corrected": "G03 X1.271 C1.263 Z0.227 I0.004 J1.267"
+      },
+      {
+        "line": 10,
+        "excel": "G03 X-0.62 C0.62 Z0.113 I-0.62 J0. F805",
+        "corrected": "G03 X-0.636 C0.636 Z0.113 I-0.636 J0. F805"
+      },
+      {
+        "line": 11,
+        "excel": "G01 G40 X-0.648 C-0.62",
+        "corrected": "G01 G40 X-0.635 C-0.636"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-1.4 C1.407 Z0.227 I-1.4 J0.007 F175",
+        "corrected": "G03 X-1.4 C1.408 Z0.227 I-1.404 J0.004 F175"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X-1.414 C-1.407 Z0.227 I-0.007 J-1.407",
+        "corrected": "G03 X-1.414 C-1.408 Z0.227 I-0.003 J-1.411"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X1.414 C-1.421 Z0.227 I1.414 J-0.007",
+        "corrected": "G03 X1.414 C-1.422 Z0.226 I1.418 J-0.004"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X1.428 C1.421 Z0.227 I0.007 J1.421",
+        "corrected": "G03 X1.428 C1.422 Z0.227 I0.003 J1.425"
+      },
+      {
+        "line": 19,
+        "excel": "G03 X-0.7 C0.7 Z0.113 I-0.7 J0. F875",
+        "corrected": "G03 X-0.714 C0.714 Z0.113 I-0.714 J0. F875"
+      },
+      {
+        "line": 20,
+        "excel": "G01 G40 X-0.728 C-0.7",
+        "corrected": "G01 G40 X-0.714 C-0.714"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "8a7efd37e73f48e0ef02b7ffe1e08f5a41f1b234e58c5c8bb7b2cc10d8844e38",
+    "cases": [
+      "regression-angle-bspt-lathe-live-tool-3"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 4,
+        "excel": "G01 G41 X0.578 C-0.578 F96",
+        "corrected": "G01 G41 X0.579 C-0.58 F96"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X0.578 C0.578 Z0.113 I0. J0.578",
+        "corrected": "G03 X0.58 C0.58 Z0.113 I0. J0.58"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.156 C1.163 Z0.227 I-1.156 J0.007 F191",
+        "corrected": "G03 X-1.159 C1.167 Z0.227 I-1.163 J0.004 F191"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X-1.17 C-1.163 Z0.227 I-0.007 J-1.163",
+        "corrected": "G03 X-1.173 C-1.167 Z0.227 I-0.003 J-1.17"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.17 C-1.177 Z0.227 I1.17 J-0.007",
+        "corrected": "G03 X1.173 C-1.181 Z0.226 I1.177 J-0.004"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X1.184 C1.177 Z0.227 I0.007 J1.177",
+        "corrected": "G03 X1.187 C1.181 Z0.227 I0.003 J1.184"
+      },
+      {
+        "line": 10,
+        "excel": "G03 X-0.578 C0.578 Z0.113 I-0.578 J0. F955",
+        "corrected": "G03 X-0.594 C0.594 Z0.113 I-0.594 J0. F955"
+      },
+      {
+        "line": 11,
+        "excel": "G01 G40 X-0.606 C-0.578",
+        "corrected": "G01 G40 X-0.593 C-0.594"
+      },
+      {
+        "line": 12,
+        "excel": "G00 Z-1.216",
+        "corrected": "G00 Z-1.208"
+      },
+      {
+        "line": 13,
+        "excel": "G01 G41 X0.65 C-0.65 F104",
+        "corrected": "G01 G41 X0.651 C-0.651 F104"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X0.65 C0.65 Z0.113 I0. J0.65",
+        "corrected": "G03 X0.651 C0.651 Z0.113 I0. J0.651"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-1.3 C1.307 Z0.227 I-1.3 J0.007 F208",
+        "corrected": "G03 X-1.302 C1.308 Z0.227 I-1.305 J0.003 F208"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X-1.314 C-1.307 Z0.227 I-0.007 J-1.307",
+        "corrected": "G03 X-1.316 C-1.308 Z0.227 I-0.004 J-1.312"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X1.314 C-1.321 Z0.227 I1.314 J-0.007",
+        "corrected": "G03 X1.316 C-1.322 Z0.226 I1.319 J-0.003"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X1.328 C1.321 Z0.227 I0.007 J1.321",
+        "corrected": "G03 X1.33 C1.322 Z0.227 I0.004 J1.326"
+      },
+      {
+        "line": 19,
+        "excel": "G03 X-0.65 C0.65 Z0.113 I-0.65 J0. F1040",
+        "corrected": "G03 X-0.665 C0.665 Z0.113 I-0.665 J0. F1040"
+      },
+      {
+        "line": 20,
+        "excel": "G01 G40 X-0.678 C-0.65",
+        "corrected": "G01 G40 X-0.665 C-0.665"
+      },
+      {
+        "line": 21,
+        "excel": "G00 Z-1.216",
+        "corrected": "G00 Z-1.186"
+      },
+      {
+        "line": 24,
+        "excel": "G03 X-1.4 C1.407 Z0.227 I-1.4 J0.007 F219",
+        "corrected": "G03 X-1.4 C1.408 Z0.227 I-1.404 J0.004 F219"
+      },
+      {
+        "line": 25,
+        "excel": "G03 X-1.414 C-1.407 Z0.227 I-0.007 J-1.407",
+        "corrected": "G03 X-1.414 C-1.408 Z0.227 I-0.003 J-1.411"
+      },
+      {
+        "line": 26,
+        "excel": "G03 X1.414 C-1.421 Z0.227 I1.414 J-0.007",
+        "corrected": "G03 X1.414 C-1.422 Z0.226 I1.418 J-0.004"
+      },
+      {
+        "line": 27,
+        "excel": "G03 X1.428 C1.421 Z0.227 I0.007 J1.421",
+        "corrected": "G03 X1.428 C1.422 Z0.227 I0.003 J1.425"
+      },
+      {
+        "line": 28,
+        "excel": "G03 X-0.7 C0.7 Z0.113 I-0.7 J0. F1095",
+        "corrected": "G03 X-0.714 C0.714 Z0.113 I-0.714 J0. F1095"
+      },
+      {
+        "line": 29,
+        "excel": "G01 G40 X-0.728 C-0.7",
+        "corrected": "G01 G40 X-0.714 C-0.714"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "e9a65fb0833ba3242b69f7cc4695565772ddecc136231c61c574ca14ba8ab650",
+    "cases": [
+      "regression-angle-pg-lathe-live-tool-3"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 9,
+        "excel": "G00 Z-1.777",
+        "corrected": "G00 Z-1.764"
+      },
+      {
+        "line": 15,
+        "excel": "G00 Z-1.777",
+        "corrected": "G00 Z-1.701"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "ab48a5f49fade1732cc9566c4ff132fbca13705f3817a77e8e6b39e5f6d8d0ee",
+    "cases": [
+      "fanuc-cached-lathe-axial-1-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-36."
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "eee2b68d65c4ed6890e052b6d6aad3cdcf251b386f90e079a1de1fbb637731c7",
+    "cases": [
+      "fanuc-cached-lathe-axial-2-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 18,
+        "excel": "G00 Z-1.",
+        "corrected": "G00 Z-0.587"
+      },
+      {
+        "line": 22,
+        "excel": "G00 Z0.",
+        "corrected": "G00 Z-0.413"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "bffdfad40036e5193e889593dccdf3fe2add62a8068d16975dd49596dce918c9",
+    "cases": [
+      "fanuc-cached-lathe-axial-3-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-35.376"
+      },
+      {
+        "line": 12,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.375"
+      },
+      {
+        "line": 18,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.249"
+      },
+      {
+        "line": 24,
+        "excel": "G00 Z-1.",
+        "corrected": "G00 Z-0.376"
+      },
+      {
+        "line": 28,
+        "excel": "G00 Z0.",
+        "corrected": "G00 Z-0.624"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "376038e531060f680c36e7350e8ae7a9192fbe0ae349220cc57e77d75c811b1d",
+    "cases": [
+      "fanuc-cached-lathe-micro-1-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-36."
+      },
+      {
+        "line": 15,
+        "excel": "G00 Z-1.413",
+        "corrected": "G00 Z-1."
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "5503f5cbe9bb254a2aaa94107aee0a66b9b3ea5979adc6545d3d2654c5b3fe5d",
+    "cases": [
+      "fanuc-cached-lathe-micro-3-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-35.376"
+      },
+      {
+        "line": 35,
+        "excel": "G00 Z-1.413",
+        "corrected": "G00 Z-1.624"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "0244b6c976fe575dbb4af2df92cc19ef514258fa18523f3435825fd696ca514b",
+    "cases": [
+      "fanuc-cached-lathe-normal-1-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-36."
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "7b87033f8a79ebf3527d47dfc57de8053f3cbcf3aba720ee18e88582e331f041",
+    "cases": [
+      "fanuc-cached-lathe-normal-3-pass.json"
+    ],
+    "reason": "lathe-z-balance-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-35.376"
+      },
+      {
+        "line": 9,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.375"
+      },
+      {
+        "line": 15,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.249"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "70a6b75e22eb47b3cae263ad29b406e9b5e621d879370f246bb4626acbe413b7",
+    "cases": [
+      "fanuc-cached-lathe-tapered-1-pass.json"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-36."
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-2.5 C2.531 Z1. I-2.5 J0.031 F140",
+        "corrected": "G03 X-2.5 C2.532 Z1. I-2.516 J0.016 F140"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X-2.562 C-2.531 Z1. I-0.031 J-2.531",
+        "corrected": "G03 X-2.562 C-2.532 Z1. I-0.015 J-2.547"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X2.562 C-2.593 Z1. I2.562 J-0.031",
+        "corrected": "G03 X2.562 C-2.594 Z1. I2.578 J-0.016"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X2.624 C2.593 Z1. I0.031 J2.593",
+        "corrected": "G03 X2.626 C2.594 Z1. I0.016 J2.61"
+      },
+      {
+        "line": 10,
+        "excel": "G03 X-1.25 C1.25 Z0.5 I-1.25 J0. F700",
+        "corrected": "G03 X-1.313 C1.313 Z0.5 I-1.313 J0. F700"
+      },
+      {
+        "line": 11,
+        "excel": "G01 G40 X-1.374 C-1.25",
+        "corrected": "G01 G40 X-1.313 C-1.313"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "6deb06ba18be231c081f891c7c48a384cc63206fdf8e944faed7a36af86ad5a4",
+    "cases": [
+      "fanuc-cached-lathe-tapered-2-pass.json"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 4,
+        "excel": "G01 G41 X0.893 C-0.893 F55",
+        "corrected": "G01 G41 X0.898 C-0.899 F55"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X0.893 C0.893 Z0.5 I0. J0.893",
+        "corrected": "G03 X0.899 C0.899 Z0.5 I0. J0.899"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.786 C1.817 Z1. I-1.786 J0.031 F110",
+        "corrected": "G03 X-1.797 C1.829 Z1. I-1.813 J0.016 F110"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X-1.848 C-1.817 Z1. I-0.031 J-1.817",
+        "corrected": "G03 X-1.861 C-1.829 Z1. I-0.016 J-1.845"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.848 C-1.879 Z1. I1.848 J-0.031",
+        "corrected": "G03 X1.861 C-1.891 Z1. I1.876 J-0.015"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X1.91 C1.879 Z1. I0.031 J1.879",
+        "corrected": "G03 X1.923 C1.891 Z1. I0.016 J1.907"
+      },
+      {
+        "line": 10,
+        "excel": "G03 X-0.893 C0.893 Z0.5 I-0.893 J0. F550",
+        "corrected": "G03 X-0.962 C0.962 Z0.5 I-0.962 J0. F550"
+      },
+      {
+        "line": 11,
+        "excel": "G01 G40 X-1.017 C-0.893",
+        "corrected": "G01 G40 X-0.961 C-0.962"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-2.5 C2.531 Z1. I-2.5 J0.031 F140",
+        "corrected": "G03 X-2.5 C2.532 Z1. I-2.516 J0.016 F140"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X-2.562 C-2.531 Z1. I-0.031 J-2.531",
+        "corrected": "G03 X-2.562 C-2.532 Z1. I-0.015 J-2.547"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X2.562 C-2.593 Z1. I2.562 J-0.031",
+        "corrected": "G03 X2.562 C-2.594 Z1. I2.578 J-0.016"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X2.624 C2.593 Z1. I0.031 J2.593",
+        "corrected": "G03 X2.626 C2.594 Z1. I0.016 J2.61"
+      },
+      {
+        "line": 19,
+        "excel": "G03 X-1.25 C1.25 Z0.5 I-1.25 J0. F700",
+        "corrected": "G03 X-1.313 C1.313 Z0.5 I-1.313 J0. F700"
+      },
+      {
+        "line": 20,
+        "excel": "G01 G40 X-1.374 C-1.25",
+        "corrected": "G01 G40 X-1.313 C-1.313"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "a1609cd0eba5f94ff8dd722e7af36b46dbd62c4af2f66c5af7fb44549ec93870",
+    "cases": [
+      "fanuc-cached-lathe-tapered-3-pass.json"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 2,
+        "excel": "G00 G91 G94 Z-35.587",
+        "corrected": "G00 G91 G94 Z-35.376"
+      },
+      {
+        "line": 4,
+        "excel": "G01 G41 X0.71 C-0.71 F46",
+        "corrected": "G01 G41 X0.719 C-0.72 F46"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X0.71 C0.71 Z0.5 I0. J0.71",
+        "corrected": "G03 X0.72 C0.72 Z0.5 I0. J0.72"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.42 C1.451 Z1. I-1.42 J0.031 F92",
+        "corrected": "G03 X-1.439 C1.471 Z1. I-1.455 J0.016 F92"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X-1.482 C-1.451 Z1. I-0.031 J-1.451",
+        "corrected": "G03 X-1.503 C-1.471 Z1. I-0.016 J-1.487"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.482 C-1.513 Z1. I1.482 J-0.031",
+        "corrected": "G03 X1.503 C-1.533 Z1. I1.518 J-0.015"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X1.544 C1.513 Z1. I0.031 J1.513",
+        "corrected": "G03 X1.565 C1.533 Z1. I0.016 J1.549"
+      },
+      {
+        "line": 10,
+        "excel": "G03 X-0.71 C0.71 Z0.5 I-0.71 J0. F460",
+        "corrected": "G03 X-0.783 C0.783 Z0.5 I-0.783 J0. F460"
+      },
+      {
+        "line": 11,
+        "excel": "G01 G40 X-0.834 C-0.71",
+        "corrected": "G01 G40 X-0.782 C-0.783"
+      },
+      {
+        "line": 12,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.375"
+      },
+      {
+        "line": 13,
+        "excel": "G01 G41 X1.035 C-1.035 F61",
+        "corrected": "G01 G41 X1.038 C-1.039 F61"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X1.035 C1.035 Z0.5 I0. J1.035",
+        "corrected": "G03 X1.039 C1.039 Z0.5 I0. J1.039"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-2.07 C2.101 Z1. I-2.07 J0.031 F122",
+        "corrected": "G03 X-2.077 C2.109 Z1. I-2.093 J0.016 F122"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X-2.132 C-2.101 Z1. I-0.031 J-2.101",
+        "corrected": "G03 X-2.141 C-2.109 Z1. I-0.016 J-2.125"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X2.132 C-2.163 Z1. I2.132 J-0.031",
+        "corrected": "G03 X2.141 C-2.171 Z1. I2.156 J-0.015"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X2.194 C2.163 Z1. I0.031 J2.163",
+        "corrected": "G03 X2.203 C2.171 Z1. I0.016 J2.187"
+      },
+      {
+        "line": 19,
+        "excel": "G03 X-1.035 C1.035 Z0.5 I-1.035 J0. F610",
+        "corrected": "G03 X-1.102 C1.102 Z0.5 I-1.102 J0. F610"
+      },
+      {
+        "line": 20,
+        "excel": "G01 G40 X-1.159 C-1.035",
+        "corrected": "G01 G40 X-1.101 C-1.102"
+      },
+      {
+        "line": 21,
+        "excel": "G00 Z-5.413",
+        "corrected": "G00 Z-5.249"
+      },
+      {
+        "line": 24,
+        "excel": "G03 X-2.5 C2.531 Z1. I-2.5 J0.031 F140",
+        "corrected": "G03 X-2.5 C2.532 Z1. I-2.516 J0.016 F140"
+      },
+      {
+        "line": 25,
+        "excel": "G03 X-2.562 C-2.531 Z1. I-0.031 J-2.531",
+        "corrected": "G03 X-2.562 C-2.532 Z1. I-0.015 J-2.547"
+      },
+      {
+        "line": 26,
+        "excel": "G03 X2.562 C-2.593 Z1. I2.562 J-0.031",
+        "corrected": "G03 X2.562 C-2.594 Z1. I2.578 J-0.016"
+      },
+      {
+        "line": 27,
+        "excel": "G03 X2.624 C2.593 Z1. I0.031 J2.593",
+        "corrected": "G03 X2.626 C2.594 Z1. I0.016 J2.61"
+      },
+      {
+        "line": 28,
+        "excel": "G03 X-1.25 C1.25 Z0.5 I-1.25 J0. F700",
+        "corrected": "G03 X-1.313 C1.313 Z0.5 I-1.313 J0. F700"
+      },
+      {
+        "line": 29,
+        "excel": "G01 G40 X-1.374 C-1.25",
+        "corrected": "G01 G40 X-1.313 C-1.313"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "fanuc",
+    "referenceSha256": "1b3a76bef51109281f9913f7a6dc8cab7e0e6c734815588fc8b6c5d6b33496ce",
+    "cases": [
+      "fanuc-cached-milling-tapered-2-pass.json"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 3,
+        "excel": "G01 G41 X0.893 Y-0.893 F55",
+        "corrected": "G01 G41 X0.898 Y-0.899 F55"
+      },
+      {
+        "line": 4,
+        "excel": "G03 X0.893 Y0.893 Z0.5 I0. J0.893",
+        "corrected": "G03 X0.899 Y0.899 Z0.5 I0. J0.899"
+      },
+      {
+        "line": 5,
+        "excel": "G03 X-1.786 Y1.817 Z1. I-1.786 J0.031 F110",
+        "corrected": "G03 X-1.797 Y1.829 Z1. I-1.813 J0.016 F110"
+      },
+      {
+        "line": 6,
+        "excel": "G03 X-1.848 Y-1.817 Z1. I-0.031 J-1.817",
+        "corrected": "G03 X-1.861 Y-1.829 Z1. I-0.016 J-1.845"
+      },
+      {
+        "line": 7,
+        "excel": "G03 X1.848 Y-1.879 Z1. I1.848 J-0.031",
+        "corrected": "G03 X1.861 Y-1.891 Z1. I1.876 J-0.015"
+      },
+      {
+        "line": 8,
+        "excel": "G03 X1.91 Y1.879 Z1. I0.031 J1.879",
+        "corrected": "G03 X1.923 Y1.891 Z1. I0.016 J1.907"
+      },
+      {
+        "line": 9,
+        "excel": "G03 X-0.893 Y0.893 Z0.5 I-0.893 J0. F550",
+        "corrected": "G03 X-0.962 Y0.962 Z0.5 I-0.962 J0. F550"
+      },
+      {
+        "line": 10,
+        "excel": "G01 G40 X-1.017 Y-0.893",
+        "corrected": "G01 G40 X-0.961 Y-0.962"
+      },
+      {
+        "line": 14,
+        "excel": "G03 X-2.5 Y2.531 Z1. I-2.5 J0.031 F140",
+        "corrected": "G03 X-2.5 Y2.532 Z1. I-2.516 J0.016 F140"
+      },
+      {
+        "line": 15,
+        "excel": "G03 X-2.562 Y-2.531 Z1. I-0.031 J-2.531",
+        "corrected": "G03 X-2.562 Y-2.532 Z1. I-0.015 J-2.547"
+      },
+      {
+        "line": 16,
+        "excel": "G03 X2.562 Y-2.593 Z1. I2.562 J-0.031",
+        "corrected": "G03 X2.562 Y-2.594 Z1. I2.578 J-0.016"
+      },
+      {
+        "line": 17,
+        "excel": "G03 X2.624 Y2.593 Z1. I0.031 J2.593",
+        "corrected": "G03 X2.626 Y2.594 Z1. I0.016 J2.61"
+      },
+      {
+        "line": 18,
+        "excel": "G03 X-1.25 Y1.25 Z0.5 I-1.25 J0. F700",
+        "corrected": "G03 X-1.313 Y1.313 Z0.5 I-1.313 J0. F700"
+      },
+      {
+        "line": 19,
+        "excel": "G01 G40 X-1.374 Y-1.25",
+        "corrected": "G01 G40 X-1.313 Y-1.313"
+      }
+    ]
+  },
+  {
+    "controlSystemId": "heidenhain",
+    "referenceSha256": "aeaa80cbcf691ca821ef27b2f61c5a33480d253455d6cd223c2b2d9d942407f7",
+    "cases": [
+      "heidenhain-cached-milling-tapered-2-pass.json"
+    ],
+    "reason": "pipe-taper-geometry-1.6",
+    "changes": [
+      {
+        "line": 4,
+        "excel": "4 L IX+0.893 IY-0.893 RL F55",
+        "corrected": "4 L IX+0.898 IY-0.899 RL F55"
+      },
+      {
+        "line": 5,
+        "excel": "5 CC IX+0 IY+0.893",
+        "corrected": "5 CC IX+0 IY+0.899"
+      },
+      {
+        "line": 7,
+        "excel": "7 CC IX-1.786 IY+0.031",
+        "corrected": "7 CC IX-1.813 IY+0.016"
+      },
+      {
+        "line": 9,
+        "excel": "9 CC IX-0.031 IY-1.817",
+        "corrected": "9 CC IX-0.016 IY-1.845"
+      },
+      {
+        "line": 11,
+        "excel": "11 CC IX+1.848 IY-0.031",
+        "corrected": "11 CC IX+1.876 IY-0.015"
+      },
+      {
+        "line": 13,
+        "excel": "13 CC IX+0.031 IY+1.879",
+        "corrected": "13 CC IX+0.016 IY+1.907"
+      },
+      {
+        "line": 15,
+        "excel": "15 CC IX-0.893 IY+0",
+        "corrected": "15 CC IX-0.962 IY+0"
+      },
+      {
+        "line": 17,
+        "excel": "17 L IX-1.017 IY-0.893 R0",
+        "corrected": "17 L IX-0.961 IY-0.962 R0"
+      },
+      {
+        "line": 22,
+        "excel": "22 CC IX-2.5 IY+0.031",
+        "corrected": "22 CC IX-2.516 IY+0.016"
+      },
+      {
+        "line": 24,
+        "excel": "24 CC IX-0.031 IY-2.531",
+        "corrected": "24 CC IX-0.015 IY-2.547"
+      },
+      {
+        "line": 26,
+        "excel": "26 CC IX+2.562 IY-0.031",
+        "corrected": "26 CC IX+2.578 IY-0.016"
+      },
+      {
+        "line": 28,
+        "excel": "28 CC IX+0.031 IY+2.593",
+        "corrected": "28 CC IX+0.016 IY+2.61"
+      },
+      {
+        "line": 30,
+        "excel": "30 CC IX-1.25 IY+0",
+        "corrected": "30 CC IX-1.313 IY+0"
+      },
+      {
+        "line": 32,
+        "excel": "32 L IX-1.374 IY-1.25 R0",
+        "corrected": "32 L IX-1.313 IY-1.313 R0"
       }
     ]
   }

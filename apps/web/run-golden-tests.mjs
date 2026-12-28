@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { compareCncPrograms } from "./tests/cnc-parity-policy.mjs";
+import { calculateReference, compareCncPrograms, isSyntheticPipeInput } from "./tests/cnc-parity-policy.mjs";
 
 const rootDir = process.cwd();
 const context = { window: {}, console };
@@ -78,7 +78,7 @@ for (const file of fixtureFiles) {
     continue;
   }
 
-  const result = core.calculate(fixture.input, data, {
+  const result = calculateReference(core, fixture.input, data, {
     includeInternalPosts: fixture.allowInternalPost === true
   });
   const failures = [];
@@ -96,7 +96,7 @@ for (const file of fixtureFiles) {
 
   const programCheck = compareCncPrograms(Array.from(result.cncProgram), fixture.expectedCncProgram, controlSystemId);
   for (const difference of programCheck.differences) {
-    failures.push(`${fixture.name} CNC line ${difference.line}: expected ${JSON.stringify(difference.excel)}, got ${JSON.stringify(difference.web)}`);
+    failures.push(`${fixture.name} CNC line ${difference.line}: expected ${JSON.stringify(difference.corrected ?? difference.excel)}, got ${JSON.stringify(difference.web)}`);
   }
 
   if (postId === "fanuc-iso-ijk") {
@@ -115,6 +115,7 @@ for (const file of fixtureFiles) {
     name: fixture.name,
     controlSystemId,
     postId,
+    rawPipeReference: isSyntheticPipeInput(fixture.input),
     passed: failures.length === 0,
     acceptedFormattingChanges: programCheck.accepted,
     failures
@@ -149,6 +150,7 @@ const fixtureResults = results.filter((result) => result.file !== "release-gates
 console.log(JSON.stringify({
   fixtureCount: fixtureFiles.length,
   activeCount: fixtureResults.filter((result) => result.status !== "todo").length,
+  nonstandardPipeRejections: fixtureResults.filter(result => result.passed && result.rawPipeReference).length,
   todoCount: fixtureResults.filter((result) => result.status === "todo").length,
   byControlSystem,
   byPostFeatureSummary,

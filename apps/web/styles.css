@@ -2812,3 +2812,28 @@
 #smiprog-app .sj-dialog.sj-menu>button:focus-visible{outline-offset:-3px}
 #smiprog-app .sj-dialog.sj-menu select{margin-bottom:5px}
 @container (max-width:720px){#smiprog-app .sj-bar{gap:4px;padding:0 5px 0 2px}#smiprog-app .sj-bar .sj-trigger{width:44px;min-height:44px;padding:0}#smiprog-app .sj-label{display:none}}
+
+/* Pipe measurements are scoped to one cutter and one selected size. */
+#smiprog-app #spg-pipe-setup:not([hidden]) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  align-items: end;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+#smiprog-app #spg-pipe-setup[hidden],
+#smiprog-app #spg-pipe-setup > [hidden],
+#smiprog-app #spg-compare-pipe[hidden] { display: none !important; }
+#smiprog-app #spg-pipe-setup .spg-field-label {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  line-height: 1.3 !important;
+}
+#smiprog-app #spg-pipe-status,
+#smiprog-app #spg-compare-pipe {
+  grid-column: 1 / -1;
+  color: #784830 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  font-weight: 600;
+}

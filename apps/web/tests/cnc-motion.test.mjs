@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { inspectKlartext } from './cnc-command-trace.mjs';
 import { catalogueSamples } from './cnc-catalogue-samples.mjs';
+import { calculateReference, calculateRawPipeReference } from './cnc-parity-policy.mjs';
 const context = { window: {} };
 vm.createContext(context);
 for (const file of ['../data/smiprog-data.js', '../js/core.js']) {
@@ -70,7 +71,14 @@ test('catalogue and boundaries: every accepted Klartext program passes independe
   for (const sample of samples) for (const threadHand of ["right", "left"]) {
     const id = `${sample.id}/${threadHand}`;
     const input = { ...sample.input, threadHand };
-    const result = core.calculate(input, data);
+    // The boundary matrix specifies synthetic path diameters. Check the
+    // production guard separately, then exercise the same posts in isolation.
+    if (core.pipeTables[input.threadProfileId]) {
+      const guarded = core.calculate(input, data);
+      assert.equal(guarded.canGenerateCncProgram, false, id);
+      assert.equal(guarded.cncProgram.some(l => /CP IPA|G0[123]/.test(l)), false, id);
+    }
+    const result = calculateRawPipeReference(core, input, data);
     if (result.errors.length) {
       rejected++;
       assert.equal(result.canGenerateCncProgram, false, id);
@@ -125,7 +133,7 @@ test('all reviewed reference corrections close Z, including forced templates and
       ? JSON.parse(fs.readFileSync(new URL('./golden/' + id, import.meta.url)))
       : oracle.cases.find(e => e.id === id);
     for (const threadHand of ['right', 'left']) {
-      const result = core.calculate({ ...source.input, threadHand }, data);
+      const result = calculateReference(core, { ...source.input, threadHand }, data);
       assert.equal(result.canGenerateCncProgram, true, id);
       if (source.input.controlSystemId === 'heidenhain') {
         const trace = inspectKlartext(result.cncProgram, threadHand);

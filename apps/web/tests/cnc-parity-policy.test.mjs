@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fs from "node:fs";
 import vm from "node:vm";
-import { compareCncPrograms, rejectsInputSafely } from "./cnc-parity-policy.mjs";
+import { createHash } from "node:crypto";
+import { compareCncPrograms, isSyntheticPipeInput, rejectsInputSafely } from "./cnc-parity-policy.mjs";
 
 test("exact CNC programs have no accepted exceptions", () => {
   assert.deepEqual(compareCncPrograms(["G00 Z1.234"], ["G00 Z1.234"], "fanuc"), { differences: [], accepted: [] });
@@ -41,7 +42,7 @@ test("invalid input must never yield cutting data or a usable CNC program", () =
   }
 });
 
-test("the real core only marks supported, valid CNC output as available", () => {
+function loadCore() {
   const context = { window: {} };
   vm.createContext(context);
   for (const file of ["../data/smiprog-data.js", "../js/core.js"]) {
@@ -49,6 +50,29 @@ test("the real core only marks supported, valid CNC output as available", () => 
   }
   const { SmiProgCore: core, SmiProgData: data } = context.window;
   const manifest = JSON.parse(fs.readFileSync(new URL("./excel-parity-cases.json", import.meta.url), "utf8"));
+  return { core, data, manifest };
+}
+
+test("no nominal pipe selection may silently use a synthetic workbook diameter", () => {
+  const { core, data, manifest } = loadCore();
+  const counts = {};
+  for (const { id, input } of manifest.cases) {
+    if (!isSyntheticPipeInput(input)) continue;
+    const profile = input.threadProfileId;
+    counts[profile] = (counts[profile] || 0) + 1;
+    assert.ok(core.pipeTables[profile].length, id);
+    for (const size of core.pipeTables[profile]) {
+      const result = core.calculate({ ...input, pipeSize: size.label }, data);
+      assert.ok(result.errors.includes("pipe.legacy"), id);
+      assert.equal(result.candidates.length, 0, id);
+      assert.ok(rejectsInputSafely(result), id);
+    }
+  }
+  assert.deepEqual(counts, { npt: 3, nptf: 4, npsf: 3, bspt: 7 });
+});
+
+test("the real core only marks supported, valid CNC output as available", () => {
+  const { core, data, manifest } = loadCore();
   const input = manifest.cases[0].input;
   assert.ok(core.getReleasedControlSystems(data).some(control => control.id === "heidenhain"));
   assert.equal(core.calculate(input, data).canGenerateCncProgram, true);
@@ -82,4 +106,45 @@ test("reviewed motion corrections cannot hide changed feeds, counts or unreviewe
   }
   const changedReference = reference.map(l => l.replace('Q1 =+10', 'Q1 =+9'));
   assert.ok(compareCncPrograms(corrected, changedReference, 'heidenhain').differences.length);
+});
+
+test("each reviewed correction is required and tied to its original Excel blocks", () => {
+  const read = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url)));
+  const corrections = read("./cnc-reviewed-corrections.json");
+  const native = read("./excel-parity-oracle.json").cases;
+  const seen = new Set();
+  for (const entry of corrections) {
+    assert.ok(entry.cases.length && entry.changes.length);
+    assert.ok(!seen.has(entry.referenceSha256), entry.cases[0]);
+    seen.add(entry.referenceSha256);
+    // Retain the same commands, axes, feed rates and block numbers. Only the
+    // taper correction is allowed to change XY / XC coordinates or centres.
+    const motion = entry.reason === "pipe-taper-geometry-1.6"
+      ? /(^| )(I?[XYZ]|I|J|C)[+\-.\d]+/g
+      : /(^| )(IZ|Z)[+\-.\d]+/g;
+    for (const id of entry.cases) {
+      const source = id.endsWith(".json") ? read("./golden/" + id) : native.find(e => e.id === id);
+      const original = source.cncProgram || source.expectedCncProgram;
+      const post = entry.controlSystemId;
+      assert.equal(source.input.controlSystemId, post, id);
+      assert.equal(createHash("sha256").update(JSON.stringify(original)).digest("hex"), entry.referenceSha256, id);
+      const reviewed = original.slice();
+      for (const { line, excel, corrected } of entry.changes) {
+        assert.equal(reviewed[line - 1], excel, id);
+        assert.notEqual(excel, corrected, id);
+        assert.equal(typeof corrected, "string", id);
+        assert.equal(excel.replace(motion, "$1$2"), corrected.replace(motion, "$1$2"), id);
+        reviewed[line - 1] = corrected;
+      }
+      const result = compareCncPrograms(reviewed, original, post);
+      assert.deepEqual(result.differences, [], id);
+      assert.equal(result.accepted.length, entry.changes.length, id);
+      // Reverting a single reviewed line must fail even if all the other fixes remain.
+      for (const { line, excel } of entry.changes) {
+        const reverted = reviewed.slice();
+        reverted[line - 1] = excel;
+        assert.deepEqual(compareCncPrograms(reverted, original, post).differences.map(d => d.line), [line], id);
+      }
+    }
+  }
 });

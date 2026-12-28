@@ -295,6 +295,21 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-cutter" data-i18n="pipe.cutter">Fräsens uppmätta flankdiameter (mm)</label>
+                  <input class="spg-control" id="spg-pipe-cutter" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Från spetsen till sista hela tanden närmast skaftet (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Mätplanets djup från ändytan (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Korrigera inmatningen för att generera ett CNC-program." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -336,6 +351,7 @@
                   <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Uppskattade skärdata. Kontrollera verktygets mått före bearbetning.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Maskinkostnad per timme (kr)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">

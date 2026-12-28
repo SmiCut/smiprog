@@ -295,6 +295,21 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-cutter" data-i18n="pipe.cutter">銑牙刀實測中徑（mm）</label>
+                  <input class="spg-control" id="spg-pipe-cutter" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">刀尖至最靠近刀柄的最後一個完整刀齒的距離（mm）</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">端面至基準平面的深度（mm）</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="修正輸入值以產生 CNC 程式。" data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -336,6 +351,7 @@
                   <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">切削參數為估算值。加工前請確認刀具尺寸。</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">每小時機台成本 (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">

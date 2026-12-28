@@ -295,6 +295,21 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-cutter" data-i18n="pipe.cutter">공구의 실측 유효경 (mm)</label>
+                  <input class="spg-control" id="spg-pipe-cutter" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">공구 끝에서 생크에 가장 가까운 마지막 완전 나사산까지의 거리 (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">단면에서 게이지 평면까지의 깊이 (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="CNC 프로그램을 생성하려면 입력값을 수정하십시오." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -336,6 +351,7 @@
                   <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">예상 절삭 조건입니다. 가공 전에 공구 치수를 확인하세요.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">시간당 기계 비용 (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">

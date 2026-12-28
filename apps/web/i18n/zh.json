@@ -392,7 +392,7 @@
   "jobs.current": "当前作业",
   "jobs.new": "新建作业",
   "jobs.prices": "包含价格信息",
-  "pipe.target": "螺纹中径",
+  "pipe.target": "理论大径",
   "pipe.verify": "请核对第 8 栏的数值与激光标记是否一致。投产前请用螺纹量规检验首件螺纹。",
   "pipe.tooth": "从刀尖到最靠近刀柄的最后一个完整刀齿的距离（mm）",
   "pipe.gauge": "从端面到基准平面的深度（mm）",
@@ -400,5 +400,5 @@
   "pipe.estimate": "切削参数为估算值。加工前请核对刀具尺寸。",
   "pipe.catalogue": "请从目录中选择匹配的全牙型铣刀以生成 CNC 程序。",
   "pipe.legacy": "此规格已不再受支持。请选择标准螺纹规格。",
-  "pipe.program": "理论编程直径"
+  "pipe.program": "基准齿处的编程直径"
 }

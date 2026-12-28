@@ -392,7 +392,7 @@
   "jobs.current": "Gjeldende jobb",
   "jobs.new": "Ny jobb",
   "jobs.prices": "Ta med prisopplysninger",
-  "pipe.target": "Gjengens middeldiameter",
+  "pipe.target": "Teoretisk ytterdiameter",
   "pipe.verify": "Sammenlign verdien i felt 8 med lasermerkingen. Kontroller den første gjengen med en gjengelære før produksjon.",
   "pipe.tooth": "Fra spissen til siste hele tann nærmest skaftet (mm)",
   "pipe.gauge": "Måleplanets dybde fra endeflaten (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Anslåtte skjæredata. Kontroller verktøyets mål før bearbeiding.",
   "pipe.catalogue": "Velg en passende fullprofilfres fra katalogen for å lage CNC-programmet.",
   "pipe.legacy": "Denne størrelsen støttes ikke lenger. Velg en standard gjengestørrelse.",
-  "pipe.program": "Teoretisk programmeringsdiameter"
+  "pipe.program": "Programmeringsdiameter ved referansetannen"
 }

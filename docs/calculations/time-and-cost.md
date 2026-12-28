@@ -1,6 +1,6 @@
 # Machining time and Compare costs
 
-Updated for SmiProg v1.6.1. See the [reference map](README.md).
+Updated for SmiProg v1.6.2. See the [reference map](README.md).
 
 ## What the time means
 

@@ -21,6 +21,7 @@ test('all seven internal NPSF sizes use pitch midpoints, independent of nominal 
   const major = [7.66889538,10.01585538,13.34801807,16.78463807,20.95014752,26.29684752,32.88681654];
   assert.equal(core.pipeTables.npsf.length, expected.length);
   for (const [idx,size] of core.pipeTables.npsf.entries()) {
+    assert.equal(size.diameter, Number(major[idx].toFixed(3)));
     for (const diameter of [size.stock,size.diameter]) {
       const input = {...base, diameter, pipeSize:size.label, pitch:size.tpi};
       const tool = core.filterTools(data,input)[0];
@@ -44,7 +45,7 @@ test('all seven internal NPSF sizes use pitch midpoints, independent of nominal 
 });
 test('unverified combinations, stale job keys, raw diameters and manual templates cannot bypass size and tool checks', () => {
   for (const cutterDiameter of [0,-1,6.01]) blocked({...base,overrides:{cutterDiameter}});
-  for (const diameter of [9.93,9.929,10.016,14,42.164]) blocked({...base,diameter,pipeSize:undefined});
+  for (const diameter of [9.93,9.929,9.422,14,42.164]) blocked({...base,diameter,pipeSize:undefined});
   for (const change of [{threadLength:16},{pitch:24},{pipeSize:'NPSF 1/16'},{selectedToolId:'missing'},
     {customTool:true},{overrides:{cutterDiameter:6,cuttingEdgeLength:12,flutes:4}},
     {programVariant:'lathe-tapered-1-pass'},{programVariant:'milling-normal-1-pass'}]) {
@@ -56,6 +57,6 @@ test('unverified combinations, stale job keys, raw diameters and manual template
   assert.equal(core.pipeTables.nptf.length,12);
   assert.equal(core.pipeTables.npt.length,13);
   assert.equal(core.filterTools(data,{...taper,pipeSize:'NPT 1/2',diameter:21.336,pitch:14,threadLength:22.75}).length,0);
-  assert.ok(core.filterTools(data,{...taper,pipeSize:'NPT 1/4',diameter:12.487,pitch:18})
+  assert.ok(core.filterTools(data,{...taper,pipeSize:'NPT 1/4',diameter:13.616,pitch:18})
     .some(t=>t.description==='XB1010D16_18NPT_AC'));
 });

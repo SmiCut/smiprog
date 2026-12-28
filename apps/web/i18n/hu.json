@@ -392,7 +392,7 @@
   "jobs.current": "Aktuális munka",
   "jobs.new": "Új munka",
   "jobs.prices": "Áradatok mellékelése",
-  "pipe.target": "Menet középátmérője",
+  "pipe.target": "Elméleti külső átmérő",
   "pipe.verify": "Vesse össze a 8. mező értékét a lézeres jelöléssel. Gyártás előtt ellenőrizze az első menetet menetidomszerrel.",
   "pipe.tooth": "A csúcstól a szárhoz legközelebbi utolsó teljes fogig (mm)",
   "pipe.gauge": "A mérősík mélysége a homlokfelülettől (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Becsült forgácsolási adatok. Megmunkálás előtt ellenőrizze a szerszám méreteit.",
   "pipe.catalogue": "A CNC-program létrehozásához válasszon a katalógusból megfelelő teljes profilú marót.",
   "pipe.legacy": "Ez a méret már nem támogatott. Válasszon szabványos menetméretet.",
-  "pipe.program": "Elméleti programozási átmérő"
+  "pipe.program": "Programozási átmérő a referenciafognál"
 }

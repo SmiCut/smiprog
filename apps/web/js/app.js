@@ -1223,8 +1223,8 @@
     const pipe = currentResult?.pipe;
     if (!pipe) return [];
     if (pipe.estimate) return [[uiText("pipe.estimate"),""]];
-    const rows = [];
-    if (pipe.size.tapered) rows.push(["pipe.tooth",pipe.referenceTooth],["pipe.gauge",pipe.gaugeDepth]);
+    if (!pipe.size.tapered) return [[uiText("pipe.verify"),""]];
+    const rows = [["pipe.tooth",pipe.referenceTooth],["pipe.gauge",pipe.gaugeDepth]];
     return [...rows.map(([key,n]) => [uiText(key),formatCopyInputNumber(n,6)]),
       [uiText("pipe.program"),formatCopyInputNumber(pipe.programDiameter,3)+" mm"],
       [uiText("pipe.verify"),""]];
@@ -3401,7 +3401,10 @@
       updateThreadSizeOptions(size?.value,c);
       if(size || retiredSize(d)) {
         const matches=(text,n)=>/^\d+(?:[.,]\d+)?$/.test(text) && roundDimension(text.replace(',','.'))===roundDimension(n);
-        if(size && (matches(d.diameter,size.diameter) || (size.stock && matches(d.diameter,size.stock))) && matches(d.pitch,getThreadSizePitchValue(size,pitch))) {
+        // v1 files normally use stock OD. Also recognise old displayed pitch
+        // targets and the new major reference, only for the named size and TPI.
+        const validDiameters = size?.stock ? [size.stock,size.target,size.diameter] : [size?.diameter];
+        if(size && validDiameters.some(n=>matches(d.diameter,n)) && matches(d.pitch,getThreadSizePitchValue(size,pitch))) {
           applyThreadSizeSelection(c);
         } else {
           // Do not substitute catalogue dimensions for an incomplete or inconsistent draft.

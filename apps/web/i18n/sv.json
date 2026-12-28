@@ -392,7 +392,7 @@
   "jobs.current": "Nuvarande jobb",
   "jobs.new": "Nytt jobb",
   "jobs.prices": "Ta med prisuppgifter",
-  "pipe.target": "Gängans flankdiameter",
+  "pipe.target": "Teoretisk ytterdiameter",
   "pipe.verify": "Kontrollera värdet i ruta 8 mot lasermärkningen. Kontrollera den första gängan med gängtolk före produktion.",
   "pipe.tooth": "Från spetsen till sista hela tanden närmast skaftet (mm)",
   "pipe.gauge": "Mätplanets djup från ändytan (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Uppskattade skärdata. Kontrollera verktygets mått före bearbetning.",
   "pipe.catalogue": "Välj en passande fullprofilfräs ur katalogen för att skapa CNC-programmet.",
   "pipe.legacy": "Storleken stöds inte längre. Välj en standardstorlek för gängan.",
-  "pipe.program": "Teoretisk programmeringsdiameter"
+  "pipe.program": "Programmeringsdiameter vid referenstanden"
 }

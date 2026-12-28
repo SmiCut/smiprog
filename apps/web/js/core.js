@@ -306,9 +306,11 @@
       id === "npsf" ? low != null : id !== "nptf" || size !== "4"
     ).map(([size,tpi,stock,base,low,high]) => {
       const target = id === "bspt" ? base : id === "npsf" ? (low+high)*12.7 : base*25.4;
-      return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target,
-        major:pipeMajor(id, tpi, target, stock),
-        diameter:round(target,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
+      // Field 4 shows the workpiece major diameter at the gauge plane.
+      // Keep full precision for depth, motion and feed calculations.
+      const major = pipeMajor(id, tpi, target, stock);
+      return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target, major,
+        diameter:round(major,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
     }));
   }
 

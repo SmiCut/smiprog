@@ -1,6 +1,6 @@
 # Cutting data and tool inputs
 
-Updated for SmiProg v1.6.1. See the [reference map](README.md).
+Updated for SmiProg v1.6.2. See the [reference map](README.md).
 
 ## Inputs and effective tool
 
@@ -48,7 +48,7 @@ separate geometry matrix. See `getGeometryFactor`, `getMicroGeometryFactor` and
 ## Internal pipe threads
 
 The authoritative rows are in `SmiProgCore.pipeTables`. Field 4 displays the
-workpiece pitch diameter at the gauge plane rounded to 0.001 mm. Calculation
+theoretical major diameter at the gauge plane rounded to 0.001 mm. Calculation
 retains source precision. Profile, size and TPI identify the row. The nominal
 stock OD remains a catalogue filter and v1 job key. Existing G and PG dimensions
 retain their prior meaning.
@@ -82,6 +82,14 @@ lead-in rise. At the deeper end of the finishing orbit the depth x = L − t −
 is positive into the part. Use `Dprog = D − (x − gaugeDepth) / 16`.
 The nominal finishing radius is `(Dprog − dL) / 2`. Both hands reference
 the same lower end. See [post validation](cnc-motion-and-validation.md).
+
+When comparing with SmiProg Excel, field 4 gives D for straight NPSF.
+For a taper use Dprog at the reference tooth. The UI shows three decimals
+while the calculation keeps full precision. Differences at rounding
+boundaries and different postprocessors can affect the generated motion.
+The saved job uses the nominal size key. On import the named size and TPI
+must match before accepting its nominal key, old displayed pitch diameter
+or current displayed major diameter.
 
 Use a matching full-profile catalogue tool and check the marked value.
 The tapered reference tooth must lie within the cutting length and the gauge

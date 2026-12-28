@@ -392,7 +392,7 @@
   "jobs.current": "Lavorazione corrente",
   "jobs.new": "Nuova lavorazione",
   "jobs.prices": "Includi informazioni sui prezzi",
-  "pipe.target": "Diametro medio del filetto",
+  "pipe.target": "Diametro maggiore teorico",
   "pipe.verify": "Confrontare il valore nel campo 8 con la marcatura laser. Controllare la prima filettatura con un tampone filettato prima di avviare la produzione.",
   "pipe.tooth": "Dalla punta all’ultimo dente completo vicino al codolo (mm)",
   "pipe.gauge": "Profondità del piano di misura dalla faccia frontale (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Dati di taglio stimati. Verificare le dimensioni dell’utensile prima della lavorazione.",
   "pipe.catalogue": "Selezionare dal catalogo una fresa a profilo completo adatta per generare il programma CNC.",
   "pipe.legacy": "Questa dimensione non è più supportata. Selezionare una dimensione di filettatura standard.",
-  "pipe.program": "Diametro teorico di programmazione"
+  "pipe.program": "Diametro di programmazione al dente di riferimento"
 }

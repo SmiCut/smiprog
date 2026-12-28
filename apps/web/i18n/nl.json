@@ -392,7 +392,7 @@
   "jobs.current": "Huidige taak",
   "jobs.new": "Nieuwe taak",
   "jobs.prices": "Prijsinformatie opnemen",
-  "pipe.target": "Flankdiameter van de schroefdraad",
+  "pipe.target": "Theoretische buitendiameter",
   "pipe.verify": "Vergelijk de waarde in veld 8 met de lasermarkering. Controleer de eerste schroefdraad vóór productie met een schroefdraadkaliber.",
   "pipe.tooth": "Van de punt tot de laatste volledige tand bij de schacht (mm)",
   "pipe.gauge": "Diepte van het meetvlak vanaf het kopvlak (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Geschatte snijgegevens. Controleer de gereedschapsmaten vóór de bewerking.",
   "pipe.catalogue": "Kies een geschikte volprofielfrees uit de catalogus om het CNC-programma te genereren.",
   "pipe.legacy": "Deze maat wordt niet meer ondersteund. Kies een standaard schroefdraadmaat.",
-  "pipe.program": "Theoretische programmeerdiameter"
+  "pipe.program": "Programmeerdiameter bij de referentietand"
 }

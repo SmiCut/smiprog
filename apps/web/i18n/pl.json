@@ -392,7 +392,7 @@
   "jobs.current": "Bieżące zadanie",
   "jobs.new": "Nowe zadanie",
   "jobs.prices": "Dołącz informacje o cenach",
-  "pipe.target": "Średnica podziałowa gwintu",
+  "pipe.target": "Teoretyczna średnica zewnętrzna",
   "pipe.verify": "Porównaj wartość w polu 8 z oznaczeniem laserowym. Przed rozpoczęciem produkcji sprawdź pierwszy gwint sprawdzianem do gwintów.",
   "pipe.tooth": "Od końca frezu do ostatniego pełnego zęba przy chwycie (mm)",
   "pipe.gauge": "Głębokość płaszczyzny pomiarowej od czoła (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Szacunkowe parametry skrawania. Przed obróbką sprawdź wymiary narzędzia.",
   "pipe.catalogue": "Aby wygenerować program CNC, wybierz z katalogu odpowiedni frez pełnoprofilowy.",
   "pipe.legacy": "Ten rozmiar nie jest już obsługiwany. Wybierz znormalizowany rozmiar gwintu.",
-  "pipe.program": "Teoretyczna średnica do programowania"
+  "pipe.program": "Średnica do programowania na zębie odniesienia"
 }

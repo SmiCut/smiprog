@@ -392,7 +392,7 @@
   "jobs.current": "Praegune töö",
   "jobs.new": "Uus töö",
   "jobs.prices": "Lisa hinnaandmed",
-  "pipe.target": "Keerme keskläbimõõt",
+  "pipe.target": "Teoreetiline välisläbimõõt",
   "pipe.verify": "Võrdle välja 8 väärtust lasermärgistusega. Enne tootmist kontrolli esimest keeret keermekaliibriga.",
   "pipe.tooth": "Otsast varrele lähima viimase täishambani (mm)",
   "pipe.gauge": "Mõõtetasandi sügavus otsapinnast (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Hinnangulised lõikeandmed. Enne töötlemist kontrolli tööriista mõõtmeid.",
   "pipe.catalogue": "CNC-programmi loomiseks vali kataloogist sobiv täisprofiilfrees.",
   "pipe.legacy": "Seda mõõtu enam ei toetata. Vali standardne keermemõõt.",
-  "pipe.program": "Teoreetiline programmeerimisläbimõõt"
+  "pipe.program": "Programmeerimisläbimõõt võrdlushamba juures"
 }

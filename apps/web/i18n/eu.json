@@ -392,7 +392,7 @@
   "jobs.current": "Uneko lana",
   "jobs.new": "Lan berria",
   "jobs.prices": "Sartu prezioei buruzko informazioa",
-  "pipe.target": "Hariaren batez besteko diametroa",
+  "pipe.target": "Kanpo-diametro teorikoa",
   "pipe.verify": "Alderatu 8. eremuko balioa laser bidezko markarekin. Ekoizpena hasi aurretik, egiaztatu lehen haria hari-kalibre batekin.",
   "pipe.tooth": "Puntatik kirtenetik hurbilen dagoen azken hortz osoraino (mm)",
   "pipe.gauge": "Neurketa-planoaren sakonera muturreko aurpegitik (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Ebaketa-datuak gutxi gorabeherakoak dira. Egiaztatu erremintaren neurriak mekanizatu aurretik.",
   "pipe.catalogue": "CNC programa sortzeko, hautatu katalogoan profil osoko fresa egokia.",
   "pipe.legacy": "Neurri hau ez da jada onartzen. Hautatu hari-neurri estandar bat.",
-  "pipe.program": "Programazio-diametro teorikoa"
+  "pipe.program": "Programazio-diametroa erreferentzia-hortzean"
 }

@@ -104,7 +104,7 @@ You can enter your own prices or apply a shared discount.
 
 ### Internal pipe threads
 
-For NPSF, NPT, NPTF and Rc (BSPT), field 4 shows the workpiece pitch diameter.
+For NPSF, NPT, NPTF and Rc (BSPT), field 4 shows the theoretical major diameter of the workpiece. For tapered threads it is measured at the gauge plane. The CNC section reports the diameter at the reference tooth.
 Use the laser-marked theoretical cutter diameter in **field 8**. SmiProg
 calculates a theoretical workpiece major diameter from the thread profile and
 uses the difference between these two diameters to position the cutter.

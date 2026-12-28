@@ -392,7 +392,7 @@
   "jobs.current": "Aktuelt job",
   "jobs.new": "Nyt job",
   "jobs.prices": "Medtag prisoplysninger",
-  "pipe.target": "Gevindets middeldiameter",
+  "pipe.target": "Teoretisk yderdiameter",
   "pipe.verify": "Sammenlign værdien i felt 8 med lasermærkningen. Kontrollér det første gevind med en gevinddorn før produktion.",
   "pipe.tooth": "Fra spidsen til sidste hele tand nærmest skaftet (mm)",
   "pipe.gauge": "Måleplanets dybde fra endefladen (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Anslåede skæredata. Kontrollér værktøjets mål før bearbejdning.",
   "pipe.catalogue": "Vælg en passende fuldprofilfræser i kataloget for at oprette CNC-programmet.",
   "pipe.legacy": "Denne størrelse understøttes ikke længere. Vælg en standardgevindstørrelse.",
-  "pipe.program": "Teoretisk programmeringsdiameter"
+  "pipe.program": "Programmeringsdiameter ved referencetanden"
 }

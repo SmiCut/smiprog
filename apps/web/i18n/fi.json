@@ -392,7 +392,7 @@
   "jobs.current": "Nykyinen työ",
   "jobs.new": "Uusi työ",
   "jobs.prices": "Sisällytä hintatiedot",
-  "pipe.target": "Kierteen kylkihalkaisija",
+  "pipe.target": "Teoreettinen ulkohalkaisija",
   "pipe.verify": "Vertaa kentän 8 arvoa lasermerkintään. Tarkista ensimmäinen kierre kierretulkilla ennen tuotannon aloittamista.",
   "pipe.tooth": "Kärjestä vartta lähimpään täyteen hampaaseen (mm)",
   "pipe.gauge": "Mittatason syvyys päätypinnasta (mm)",
@@ -400,5 +400,5 @@
   "pipe.estimate": "Arvioidut lastuamisarvot. Tarkista työkalun mitat ennen koneistusta.",
   "pipe.catalogue": "Luo CNC-ohjelma valitsemalla luettelosta sopiva täysprofiilijyrsin.",
   "pipe.legacy": "Tätä kokoa ei enää tueta. Valitse vakiokierrekoko.",
-  "pipe.program": "Teoreettinen ohjelmointihalkaisija"
+  "pipe.program": "Ohjelmointihalkaisija vertailuhampaan kohdalla"
 }

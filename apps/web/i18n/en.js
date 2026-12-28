@@ -396,7 +396,7 @@
     "jobs.current": "Current job",
     "jobs.new": "New job",
     "jobs.prices": "Include pricing information",
-    "pipe.target": "Thread pitch diameter",
+    "pipe.target": "Theoretical major diameter",
     "pipe.verify": "Check the laser marking in field 8. Gauge the first thread before production.",
     "pipe.tooth": "Tip to last full tooth near shank (mm)",
     "pipe.gauge": "Gauge plane depth from face (mm)",
@@ -404,7 +404,7 @@
     "pipe.estimate": "Estimated cutting data. Verify the tool measurements before machining.",
     "pipe.catalogue": "Select a matching full-profile catalogue tool to generate CNC.",
     "pipe.legacy": "This size is no longer supported. Select a standard thread size.",
-    "pipe.program": "Theoretical programming diameter"
+    "pipe.program": "Programming diameter at the reference tooth"
   },
   "sv": {
     "help.safetyDistance": "Axiellt säkerhetsavstånd vid framkörning och återgång.",
@@ -800,7 +800,7 @@
     "jobs.current": "Nuvarande jobb",
     "jobs.new": "Nytt jobb",
     "jobs.prices": "Ta med prisuppgifter",
-    "pipe.target": "Gängans flankdiameter",
+    "pipe.target": "Teoretisk ytterdiameter",
     "pipe.verify": "Kontrollera värdet i ruta 8 mot lasermärkningen. Kontrollera den första gängan med gängtolk före produktion.",
     "pipe.tooth": "Från spetsen till sista hela tanden närmast skaftet (mm)",
     "pipe.gauge": "Mätplanets djup från ändytan (mm)",
@@ -808,7 +808,7 @@
     "pipe.estimate": "Uppskattade skärdata. Kontrollera verktygets mått före bearbetning.",
     "pipe.catalogue": "Välj en passande fullprofilfräs ur katalogen för att skapa CNC-programmet.",
     "pipe.legacy": "Storleken stöds inte längre. Välj en standardstorlek för gängan.",
-    "pipe.program": "Teoretisk programmeringsdiameter"
+    "pipe.program": "Programmeringsdiameter vid referenstanden"
   },
   "da": {
     "help.safetyDistance": "Aksial sikkerhedsafstand ved tilkørsel og tilbagetrækning.",
@@ -1204,7 +1204,7 @@
     "jobs.current": "Aktuelt job",
     "jobs.new": "Nyt job",
     "jobs.prices": "Medtag prisoplysninger",
-    "pipe.target": "Gevindets middeldiameter",
+    "pipe.target": "Teoretisk yderdiameter",
     "pipe.verify": "Sammenlign værdien i felt 8 med lasermærkningen. Kontrollér det første gevind med en gevinddorn før produktion.",
     "pipe.tooth": "Fra spidsen til sidste hele tand nærmest skaftet (mm)",
     "pipe.gauge": "Måleplanets dybde fra endefladen (mm)",
@@ -1212,7 +1212,7 @@
     "pipe.estimate": "Anslåede skæredata. Kontrollér værktøjets mål før bearbejdning.",
     "pipe.catalogue": "Vælg en passende fuldprofilfræser i kataloget for at oprette CNC-programmet.",
     "pipe.legacy": "Denne størrelse understøttes ikke længere. Vælg en standardgevindstørrelse.",
-    "pipe.program": "Teoretisk programmeringsdiameter"
+    "pipe.program": "Programmeringsdiameter ved referencetanden"
   },
   "de": {
     "help.safetyDistance": "Axialer Freiraum für Annäherungs- und Rückzugsbewegungen.",
@@ -1608,7 +1608,7 @@
     "jobs.current": "Aktueller Auftrag",
     "jobs.new": "Neuer Auftrag",
     "jobs.prices": "Preisangaben einschließen",
-    "pipe.target": "Flankendurchmesser des Gewindes",
+    "pipe.target": "Theoretischer Außendurchmesser",
     "pipe.verify": "Vergleichen Sie den Wert in Feld 8 mit der Laserbeschriftung. Prüfen Sie das erste Gewinde vor Produktionsbeginn mit einer Gewindelehre.",
     "pipe.tooth": "Von der Spitze bis zum letzten vollen Zahn am Schaft (mm)",
     "pipe.gauge": "Tiefe der Messebene ab Stirnfläche (mm)",
@@ -1616,7 +1616,7 @@
     "pipe.estimate": "Geschätzte Schnittdaten. Prüfen Sie die Werkzeugmaße vor der Bearbeitung.",
     "pipe.catalogue": "Wählen Sie einen passenden Vollprofilfräser aus dem Katalog, um das CNC-Programm zu erstellen.",
     "pipe.legacy": "Diese Größe wird nicht mehr unterstützt. Wählen Sie eine genormte Gewindegröße.",
-    "pipe.program": "Theoretischer Programmierdurchmesser"
+    "pipe.program": "Programmierdurchmesser am Referenzzahn"
   },
   "es": {
     "help.safetyDistance": "Distancia de seguridad axial para los movimientos de aproximación y retirada.",
@@ -2012,7 +2012,7 @@
     "jobs.current": "Trabajo actual",
     "jobs.new": "Nuevo trabajo",
     "jobs.prices": "Incluir información de precios",
-    "pipe.target": "Diámetro medio de la rosca",
+    "pipe.target": "Diámetro mayor teórico",
     "pipe.verify": "Compare el valor del campo 8 con el marcado láser. Compruebe la primera rosca con un calibre de roscas antes de iniciar la producción.",
     "pipe.tooth": "De la punta al último diente completo junto al mango (mm)",
     "pipe.gauge": "Profundidad del plano de medición desde la cara frontal (mm)",
@@ -2020,7 +2020,7 @@
     "pipe.estimate": "Datos de corte estimados. Verifique las medidas de la herramienta antes de mecanizar.",
     "pipe.catalogue": "Seleccione una fresa de perfil completo compatible del catálogo para generar el programa CNC.",
     "pipe.legacy": "Este tamaño ya no es compatible. Seleccione un tamaño de rosca normalizado.",
-    "pipe.program": "Diámetro teórico de programación"
+    "pipe.program": "Diámetro de programación en el diente de referencia"
   },
   "fr": {
     "help.safetyDistance": "Dégagement axial utilisé pour les déplacements d'approche et de retrait.",
@@ -2416,7 +2416,7 @@
     "jobs.current": "Travail en cours",
     "jobs.new": "Nouveau travail",
     "jobs.prices": "Inclure les informations tarifaires",
-    "pipe.target": "Diamètre sur flancs du filetage",
+    "pipe.target": "Diamètre extérieur théorique",
     "pipe.verify": "Comparez la valeur du champ 8 au marquage laser. Contrôlez le premier filetage avec un tampon fileté avant de lancer la production.",
     "pipe.tooth": "De la pointe à la dernière dent complète côté queue (mm)",
     "pipe.gauge": "Profondeur du plan de jauge depuis la face (mm)",
@@ -2424,7 +2424,7 @@
     "pipe.estimate": "Données de coupe estimées. Vérifiez les dimensions de l’outil avant l’usinage.",
     "pipe.catalogue": "Sélectionnez une fraise à profil complet adaptée dans le catalogue pour générer le programme CNC.",
     "pipe.legacy": "Cette dimension n’est plus prise en charge. Sélectionnez une dimension de filetage normalisée.",
-    "pipe.program": "Diamètre théorique de programmation"
+    "pipe.program": "Diamètre de programmation à la dent de référence"
   },
   "hu": {
     "help.safetyDistance": "Axialisan használt szabad tér megközelítési és visszahúzási lépésekhez.",
@@ -2820,7 +2820,7 @@
     "jobs.current": "Aktuális munka",
     "jobs.new": "Új munka",
     "jobs.prices": "Áradatok mellékelése",
-    "pipe.target": "Menet középátmérője",
+    "pipe.target": "Elméleti külső átmérő",
     "pipe.verify": "Vesse össze a 8. mező értékét a lézeres jelöléssel. Gyártás előtt ellenőrizze az első menetet menetidomszerrel.",
     "pipe.tooth": "A csúcstól a szárhoz legközelebbi utolsó teljes fogig (mm)",
     "pipe.gauge": "A mérősík mélysége a homlokfelülettől (mm)",
@@ -2828,7 +2828,7 @@
     "pipe.estimate": "Becsült forgácsolási adatok. Megmunkálás előtt ellenőrizze a szerszám méreteit.",
     "pipe.catalogue": "A CNC-program létrehozásához válasszon a katalógusból megfelelő teljes profilú marót.",
     "pipe.legacy": "Ez a méret már nem támogatott. Válasszon szabványos menetméretet.",
-    "pipe.program": "Elméleti programozási átmérő"
+    "pipe.program": "Programozási átmérő a referenciafognál"
   },
   "id": {
     "help.safetyDistance": "Jarak aman aksial untuk gerakan mendekat dan menarik kembali pahat.",
@@ -3224,7 +3224,7 @@
     "jobs.current": "Pekerjaan saat ini",
     "jobs.new": "Pekerjaan baru",
     "jobs.prices": "Sertakan informasi harga",
-    "pipe.target": "Diameter pitch ulir",
+    "pipe.target": "Diameter mayor teoretis",
     "pipe.verify": "Cocokkan nilai di kolom 8 dengan penandaan laser. Periksa ulir pertama dengan kaliber ulir sebelum produksi.",
     "pipe.tooth": "Dari ujung ke gigi penuh terakhir di dekat tangkai (mm)",
     "pipe.gauge": "Kedalaman bidang ukur dari permukaan ujung (mm)",
@@ -3232,7 +3232,7 @@
     "pipe.estimate": "Perkiraan data pemotongan. Periksa ukuran tool sebelum pemesinan.",
     "pipe.catalogue": "Pilih cutter profil penuh yang sesuai dari katalog untuk membuat program CNC.",
     "pipe.legacy": "Ukuran ini tidak lagi didukung. Pilih ukuran ulir standar.",
-    "pipe.program": "Diameter pemrograman teoretis"
+    "pipe.program": "Diameter pemrograman pada gigi acuan"
   },
   "it": {
     "help.safetyDistance": "Distanza di sicurezza assiale per i movimenti di avvicinamento e di uscita.",
@@ -3628,7 +3628,7 @@
     "jobs.current": "Lavorazione corrente",
     "jobs.new": "Nuova lavorazione",
     "jobs.prices": "Includi informazioni sui prezzi",
-    "pipe.target": "Diametro medio del filetto",
+    "pipe.target": "Diametro maggiore teorico",
     "pipe.verify": "Confrontare il valore nel campo 8 con la marcatura laser. Controllare la prima filettatura con un tampone filettato prima di avviare la produzione.",
     "pipe.tooth": "Dalla punta all’ultimo dente completo vicino al codolo (mm)",
     "pipe.gauge": "Profondità del piano di misura dalla faccia frontale (mm)",
@@ -3636,7 +3636,7 @@
     "pipe.estimate": "Dati di taglio stimati. Verificare le dimensioni dell’utensile prima della lavorazione.",
     "pipe.catalogue": "Selezionare dal catalogo una fresa a profilo completo adatta per generare il programma CNC.",
     "pipe.legacy": "Questa dimensione non è più supportata. Selezionare una dimensione di filettatura standard.",
-    "pipe.program": "Diametro teorico di programmazione"
+    "pipe.program": "Diametro di programmazione al dente di riferimento"
   },
   "ja": {
     "help.safetyDistance": "接近および退刀移動に使用される軸方向クリアランス。",
@@ -4032,7 +4032,7 @@
     "jobs.current": "現在のジョブ",
     "jobs.new": "新規ジョブ",
     "jobs.prices": "価格情報を含める",
-    "pipe.target": "ねじの有効径",
+    "pipe.target": "めねじの理論谷径",
     "pipe.verify": "入力欄8の値をレーザーマークと照合してください。量産前に最初のねじをねじゲージで検査してください。",
     "pipe.tooth": "工具先端からシャンクに最も近い最後の完全ねじ山までの距離 (mm)",
     "pipe.gauge": "端面からゲージ平面までの深さ (mm)",
@@ -4040,7 +4040,7 @@
     "pipe.estimate": "切削条件は目安です。加工前に工具の寸法を確認してください。",
     "pipe.catalogue": "CNCプログラムを作成するには、カタログから適合するフルプロファイル工具を選択してください。",
     "pipe.legacy": "このサイズはサポート対象外になりました。規格にあるねじサイズを選択してください。",
-    "pipe.program": "理論上のプログラミング径"
+    "pipe.program": "基準刃でのプログラミング径"
   },
   "ko": {
     "help.safetyDistance": "접근 및 후퇴 이동에 사용되는 축 방향 여유.",
@@ -4436,7 +4436,7 @@
     "jobs.current": "현재 작업",
     "jobs.new": "새 작업",
     "jobs.prices": "가격 정보 포함",
-    "pipe.target": "나사 유효경",
+    "pipe.target": "이론 바깥지름",
     "pipe.verify": "8번 입력란의 값이 레이저 각인과 일치하는지 확인하세요. 생산 전에 첫 번째 나사를 나사 게이지로 검사하세요.",
     "pipe.tooth": "공구 끝에서 생크에 가장 가까운 마지막 완전 나사산까지의 거리 (mm)",
     "pipe.gauge": "단면에서 게이지 평면까지의 깊이 (mm)",
@@ -4444,7 +4444,7 @@
     "pipe.estimate": "예상 절삭 조건입니다. 가공 전에 공구 치수를 확인하세요.",
     "pipe.catalogue": "CNC 프로그램을 생성하려면 카탈로그에서 적합한 완전 프로파일 공구를 선택하세요.",
     "pipe.legacy": "더 이상 지원되지 않는 크기입니다. 표준 나사 크기를 선택하세요.",
-    "pipe.program": "이론 프로그래밍 직경"
+    "pipe.program": "기준 날에서의 프로그래밍 직경"
   },
   "nl": {
     "help.safetyDistance": "Axiale vrijruimte gebruikt voor nader- en terugtrekbewegingen.",
@@ -4840,7 +4840,7 @@
     "jobs.current": "Huidige taak",
     "jobs.new": "Nieuwe taak",
     "jobs.prices": "Prijsinformatie opnemen",
-    "pipe.target": "Flankdiameter van de schroefdraad",
+    "pipe.target": "Theoretische buitendiameter",
     "pipe.verify": "Vergelijk de waarde in veld 8 met de lasermarkering. Controleer de eerste schroefdraad vóór productie met een schroefdraadkaliber.",
     "pipe.tooth": "Van de punt tot de laatste volledige tand bij de schacht (mm)",
     "pipe.gauge": "Diepte van het meetvlak vanaf het kopvlak (mm)",
@@ -4848,7 +4848,7 @@
     "pipe.estimate": "Geschatte snijgegevens. Controleer de gereedschapsmaten vóór de bewerking.",
     "pipe.catalogue": "Kies een geschikte volprofielfrees uit de catalogus om het CNC-programma te genereren.",
     "pipe.legacy": "Deze maat wordt niet meer ondersteund. Kies een standaard schroefdraadmaat.",
-    "pipe.program": "Theoretische programmeerdiameter"
+    "pipe.program": "Programmeerdiameter bij de referentietand"
   },
   "pl": {
     "help.safetyDistance": "Osiowy luz używany do ruchów przybliżania i wycofywania.",
@@ -5244,7 +5244,7 @@
     "jobs.current": "Bieżące zadanie",
     "jobs.new": "Nowe zadanie",
     "jobs.prices": "Dołącz informacje o cenach",
-    "pipe.target": "Średnica podziałowa gwintu",
+    "pipe.target": "Teoretyczna średnica zewnętrzna",
     "pipe.verify": "Porównaj wartość w polu 8 z oznaczeniem laserowym. Przed rozpoczęciem produkcji sprawdź pierwszy gwint sprawdzianem do gwintów.",
     "pipe.tooth": "Od końca frezu do ostatniego pełnego zęba przy chwycie (mm)",
     "pipe.gauge": "Głębokość płaszczyzny pomiarowej od czoła (mm)",
@@ -5252,7 +5252,7 @@
     "pipe.estimate": "Szacunkowe parametry skrawania. Przed obróbką sprawdź wymiary narzędzia.",
     "pipe.catalogue": "Aby wygenerować program CNC, wybierz z katalogu odpowiedni frez pełnoprofilowy.",
     "pipe.legacy": "Ten rozmiar nie jest już obsługiwany. Wybierz znormalizowany rozmiar gwintu.",
-    "pipe.program": "Teoretyczna średnica do programowania"
+    "pipe.program": "Średnica do programowania na zębie odniesienia"
   },
   "ru": {
     "help.safetyDistance": "Осевой безопасный зазор при подводе и отводе инструмента.",
@@ -5648,7 +5648,7 @@
     "jobs.current": "Текущее задание",
     "jobs.new": "Новое задание",
     "jobs.prices": "Включить сведения о ценах",
-    "pipe.target": "Средний диаметр резьбы",
+    "pipe.target": "Теоретический наружный диаметр",
     "pipe.verify": "Сверьте значение в поле 8 с лазерной маркировкой. Перед началом производства проверьте первую резьбу резьбовым калибром.",
     "pipe.tooth": "От торца фрезы до последнего полного зуба у хвостовика (мм)",
     "pipe.gauge": "Глубина основной плоскости от торца (мм)",
@@ -5656,7 +5656,7 @@
     "pipe.estimate": "Ориентировочные режимы резания. Перед обработкой проверьте размеры инструмента.",
     "pipe.catalogue": "Для создания программы ЧПУ выберите подходящую полнопрофильную фрезу из каталога.",
     "pipe.legacy": "Этот размер больше не поддерживается. Выберите стандартный размер резьбы.",
-    "pipe.program": "Теоретический диаметр для программирования"
+    "pipe.program": "Диаметр программирования на опорном зубе"
   },
   "zh": {
     "help.safetyDistance": "用于接近和退刀移动的轴向安全距离。",
@@ -6052,7 +6052,7 @@
     "jobs.current": "当前作业",
     "jobs.new": "新建作业",
     "jobs.prices": "包含价格信息",
-    "pipe.target": "螺纹中径",
+    "pipe.target": "理论大径",
     "pipe.verify": "请核对第 8 栏的数值与激光标记是否一致。投产前请用螺纹量规检验首件螺纹。",
     "pipe.tooth": "从刀尖到最靠近刀柄的最后一个完整刀齿的距离（mm）",
     "pipe.gauge": "从端面到基准平面的深度（mm）",
@@ -6060,7 +6060,7 @@
     "pipe.estimate": "切削参数为估算值。加工前请核对刀具尺寸。",
     "pipe.catalogue": "请从目录中选择匹配的全牙型铣刀以生成 CNC 程序。",
     "pipe.legacy": "此规格已不再受支持。请选择标准螺纹规格。",
-    "pipe.program": "理论编程直径"
+    "pipe.program": "基准齿处的编程直径"
   },
   "zh-tw": {
     "help.safetyDistance": "用於進刀與退刀的軸向間隙。",
@@ -6456,7 +6456,7 @@
     "jobs.current": "目前的作業",
     "jobs.new": "新增作業",
     "jobs.prices": "包含價格資訊",
-    "pipe.target": "螺紋中徑",
+    "pipe.target": "理論大徑",
     "pipe.verify": "請核對第 8 欄的數值與雷射標記是否一致。量產前請用螺紋規檢驗首件螺紋。",
     "pipe.tooth": "刀尖至最靠近刀柄的最後一個完整刀齒的距離（mm）",
     "pipe.gauge": "端面至基準平面的深度（mm）",
@@ -6464,7 +6464,7 @@
     "pipe.estimate": "切削參數為估算值。加工前請確認刀具尺寸。",
     "pipe.catalogue": "請從型錄中選擇相符的全牙型銑牙刀，以產生 CNC 程式。",
     "pipe.legacy": "已不再支援此尺寸。請選擇標準螺紋尺寸。",
-    "pipe.program": "理論程式設計用直徑"
+    "pipe.program": "基準齒處的程式設計用直徑"
   },
   "nb": {
     "help.safetyDistance": "Aksial sikkerhetsavstand ved innkjøring og tilbaketrekking.",
@@ -6860,7 +6860,7 @@
     "jobs.current": "Gjeldende jobb",
     "jobs.new": "Ny jobb",
     "jobs.prices": "Ta med prisopplysninger",
-    "pipe.target": "Gjengens middeldiameter",
+    "pipe.target": "Teoretisk ytterdiameter",
     "pipe.verify": "Sammenlign verdien i felt 8 med lasermerkingen. Kontroller den første gjengen med en gjengelære før produksjon.",
     "pipe.tooth": "Fra spissen til siste hele tann nærmest skaftet (mm)",
     "pipe.gauge": "Måleplanets dybde fra endeflaten (mm)",
@@ -6868,7 +6868,7 @@
     "pipe.estimate": "Anslåtte skjæredata. Kontroller verktøyets mål før bearbeiding.",
     "pipe.catalogue": "Velg en passende fullprofilfres fra katalogen for å lage CNC-programmet.",
     "pipe.legacy": "Denne størrelsen støttes ikke lenger. Velg en standard gjengestørrelse.",
-    "pipe.program": "Teoretisk programmeringsdiameter"
+    "pipe.program": "Programmeringsdiameter ved referansetannen"
   },
   "cs": {
     "help.safetyDistance": "Axiální bezpečná vzdálenost při nájezdu a odjezdu.",
@@ -7264,7 +7264,7 @@
     "jobs.current": "Aktuální úloha",
     "jobs.new": "Nová úloha",
     "jobs.prices": "Zahrnout cenové údaje",
-    "pipe.target": "Střední průměr závitu",
+    "pipe.target": "Teoretický velký průměr",
     "pipe.verify": "Porovnejte hodnotu v poli 8 s laserovým značením. Před zahájením výroby zkontrolujte první závit závitovým kalibrem.",
     "pipe.tooth": "Od špičky k poslednímu úplnému zubu u stopky (mm)",
     "pipe.gauge": "Hloubka měřicí roviny od čela (mm)",
@@ -7272,7 +7272,7 @@
     "pipe.estimate": "Orientační řezné podmínky. Před obráběním ověřte rozměry nástroje.",
     "pipe.catalogue": "Pro vytvoření CNC programu vyberte z katalogu vhodnou plnoprofilovou frézu.",
     "pipe.legacy": "Tento rozměr již není podporován. Vyberte normalizovaný rozměr závitu.",
-    "pipe.program": "Teoretický programovací průměr"
+    "pipe.program": "Programovací průměr u referenčního zubu"
   },
   "et": {
     "help.safetyDistance": "Aksiaalne ohutuskaugus lähenemisel ja eemaldumisel.",
@@ -7668,7 +7668,7 @@
     "jobs.current": "Praegune töö",
     "jobs.new": "Uus töö",
     "jobs.prices": "Lisa hinnaandmed",
-    "pipe.target": "Keerme keskläbimõõt",
+    "pipe.target": "Teoreetiline välisläbimõõt",
     "pipe.verify": "Võrdle välja 8 väärtust lasermärgistusega. Enne tootmist kontrolli esimest keeret keermekaliibriga.",
     "pipe.tooth": "Otsast varrele lähima viimase täishambani (mm)",
     "pipe.gauge": "Mõõtetasandi sügavus otsapinnast (mm)",
@@ -7676,7 +7676,7 @@
     "pipe.estimate": "Hinnangulised lõikeandmed. Enne töötlemist kontrolli tööriista mõõtmeid.",
     "pipe.catalogue": "CNC-programmi loomiseks vali kataloogist sobiv täisprofiilfrees.",
     "pipe.legacy": "Seda mõõtu enam ei toetata. Vali standardne keermemõõt.",
-    "pipe.program": "Teoreetiline programmeerimisläbimõõt"
+    "pipe.program": "Programmeerimisläbimõõt võrdlushamba juures"
   },
   "eu": {
     "help.safetyDistance": "Hurbiltzean eta atzeratzean uzten den segurtasun-tarte axiala.",
@@ -8072,7 +8072,7 @@
     "jobs.current": "Uneko lana",
     "jobs.new": "Lan berria",
     "jobs.prices": "Sartu prezioei buruzko informazioa",
-    "pipe.target": "Hariaren batez besteko diametroa",
+    "pipe.target": "Kanpo-diametro teorikoa",
     "pipe.verify": "Alderatu 8. eremuko balioa laser bidezko markarekin. Ekoizpena hasi aurretik, egiaztatu lehen haria hari-kalibre batekin.",
     "pipe.tooth": "Puntatik kirtenetik hurbilen dagoen azken hortz osoraino (mm)",
     "pipe.gauge": "Neurketa-planoaren sakonera muturreko aurpegitik (mm)",
@@ -8080,7 +8080,7 @@
     "pipe.estimate": "Ebaketa-datuak gutxi gorabeherakoak dira. Egiaztatu erremintaren neurriak mekanizatu aurretik.",
     "pipe.catalogue": "CNC programa sortzeko, hautatu katalogoan profil osoko fresa egokia.",
     "pipe.legacy": "Neurri hau ez da jada onartzen. Hautatu hari-neurri estandar bat.",
-    "pipe.program": "Programazio-diametro teorikoa"
+    "pipe.program": "Programazio-diametroa erreferentzia-hortzean"
   },
   "pt-pt": {
     "help.safetyDistance": "Folga axial de segurança na aproximação e na retração.",
@@ -8476,7 +8476,7 @@
     "jobs.current": "Trabalho atual",
     "jobs.new": "Novo trabalho",
     "jobs.prices": "Incluir informações sobre preços",
-    "pipe.target": "Diâmetro médio da rosca",
+    "pipe.target": "Diâmetro maior teórico",
     "pipe.verify": "Compare o valor do campo 8 com a marcação a laser. Verifique a primeira rosca com um calibre de roscas antes de iniciar a produção.",
     "pipe.tooth": "Da ponta ao último dente completo junto à haste (mm)",
     "pipe.gauge": "Profundidade do plano de referência a partir da face (mm)",
@@ -8484,7 +8484,7 @@
     "pipe.estimate": "Dados de corte estimados. Verifique as dimensões da ferramenta antes da maquinação.",
     "pipe.catalogue": "Selecione no catálogo uma fresa de perfil completo adequada para gerar o programa CNC.",
     "pipe.legacy": "Esta dimensão já não é suportada. Selecione uma dimensão de rosca normalizada.",
-    "pipe.program": "Diâmetro teórico de programação"
+    "pipe.program": "Diâmetro de programação no dente de referência"
   },
   "ro": {
     "help.safetyDistance": "Distanță axială de siguranță la apropiere și retragere.",
@@ -8880,7 +8880,7 @@
     "jobs.current": "Lucrare curentă",
     "jobs.new": "Lucrare nouă",
     "jobs.prices": "Include informațiile despre prețuri",
-    "pipe.target": "Diametrul mediu al filetului",
+    "pipe.target": "Diametru exterior teoretic",
     "pipe.verify": "Comparați valoarea din câmpul 8 cu marcajul laser. Înainte de începerea producției, verificați primul filet cu un calibru filetat.",
     "pipe.tooth": "De la vârf la ultimul dinte complet dinspre coadă (mm)",
     "pipe.gauge": "Adâncimea planului de măsurare față de suprafața frontală (mm)",
@@ -8888,7 +8888,7 @@
     "pipe.estimate": "Date de așchiere estimate. Verificați dimensiunile sculei înainte de prelucrare.",
     "pipe.catalogue": "Pentru a genera programul CNC, selectați din catalog o freză cu profil complet adecvată.",
     "pipe.legacy": "Această dimensiune nu mai este acceptată. Selectați o dimensiune standard de filet.",
-    "pipe.program": "Diametru teoretic de programare"
+    "pipe.program": "Diametru de programare la dintele de referință"
   },
   "fi": {
     "help.safetyDistance": "Aksiaalinen turvaetäisyys lähestyttäessä ja vetäydyttäessä.",
@@ -9284,7 +9284,7 @@
     "jobs.current": "Nykyinen työ",
     "jobs.new": "Uusi työ",
     "jobs.prices": "Sisällytä hintatiedot",
-    "pipe.target": "Kierteen kylkihalkaisija",
+    "pipe.target": "Teoreettinen ulkohalkaisija",
     "pipe.verify": "Vertaa kentän 8 arvoa lasermerkintään. Tarkista ensimmäinen kierre kierretulkilla ennen tuotannon aloittamista.",
     "pipe.tooth": "Kärjestä vartta lähimpään täyteen hampaaseen (mm)",
     "pipe.gauge": "Mittatason syvyys päätypinnasta (mm)",
@@ -9292,7 +9292,7 @@
     "pipe.estimate": "Arvioidut lastuamisarvot. Tarkista työkalun mitat ennen koneistusta.",
     "pipe.catalogue": "Luo CNC-ohjelma valitsemalla luettelosta sopiva täysprofiilijyrsin.",
     "pipe.legacy": "Tätä kokoa ei enää tueta. Valitse vakiokierrekoko.",
-    "pipe.program": "Teoreettinen ohjelmointihalkaisija"
+    "pipe.program": "Ohjelmointihalkaisija vertailuhampaan kohdalla"
   }
 });
 })(window);

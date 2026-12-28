@@ -1,6 +1,6 @@
 # CNC motion calculations and verification
 
-SmiProg Online v1.6.1 uses the same CNC calculations in all 23 languages.
+SmiProg Online v1.6.2 uses the same CNC calculations in all 23 languages.
 See the [reference map](README.md).
 
 ## Released scope and historical corrections

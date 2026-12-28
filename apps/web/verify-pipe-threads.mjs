@@ -25,18 +25,20 @@ for (const engine of [chromium, webkit]) {
     await el('thread-length').fill('10');
     await select('npsf');
     assert.equal(await el('thread-size').locator('option').count(),7);
-    assert.equal(await el('diameter').inputValue(),'9.422');
+    assert.equal(await el('diameter').inputValue(),'10.016');
     assert.ok(await el('pipe-tooth').isHidden());
     assert.equal(await el('pipe-cutter').count(),0);
     assert.equal(await el('pipe-setup').locator('input:visible').count(),0);
     await check(true);
     const original=await el('cnc-program').inputValue();
     assert.match(original,/I-2\.008\b/);
-    assert.match(await el('pipe-status').innerText(),/10[.,]016/);
+    assert.match(await page.locator('label[for="spg-diameter"]').innerText(),/Theoretical major diameter/);
+    assert.doesNotMatch(await el('pipe-status').innerText(),/programming diameter/i);
     assert.match(await el('pipe-status').innerText(),/field 8/);
     await page.locator('#print-cnc').click();
     const preview = el('report-preview');
-    assert.match(await preview.innerText(), /programming diameter/i);
+    assert.match(await preview.innerText(), /Theoretical major diameter/i);
+    assert.match(await preview.innerText(), /10[.,]016/);
     assert.match(await preview.innerText(), /G03/);
     await preview.locator('[data-close]').click();
     await page.locator('.sj-trigger').click();
@@ -53,9 +55,14 @@ for (const engine of [chromium, webkit]) {
       await page.locator('.sj-primary').click();
     }
     await reopen(job);
-    assert.equal(await el('diameter').inputValue(),'9.422');
+    assert.equal(await el('diameter').inputValue(),'10.016');
     await check(true);
     assert.equal(await el('cnc-program').inputValue(),original);
+    for (const diameter of ['9.422','10.016']) {
+      await reopen({...job,milling:{...job.milling,diameter}});
+      assert.equal(await el('diameter').inputValue(),'10.016');
+      assert.equal(await el('cnc-program').inputValue(),original);
+    }
     await el('marked-diameter').fill('5,98');
     await check(true);
     assert.match(await el('cnc-program').inputValue(),/I-2\.018\b/);
@@ -74,14 +81,19 @@ for (const engine of [chromium, webkit]) {
       await el('thread-length').fill('7');
       await select(id);
       await check(false);
-      assert.equal(await el('diameter').inputValue(),id==='bspt'?'9.147':'9.489');
+      const atPlane = {bspt:'9.728',npt:'10.242',nptf:'10.083'}[id];
+      assert.equal(await el('diameter').inputValue(),atPlane);
       assert.equal(await el('pipe-cutter').count(),0);
       await el('pipe-tooth').fill('8');
       await check(true);
+      const status=await el('pipe-status').innerText();
+      assert.match(status,/Programming diameter at the reference tooth/);
       const before=await el('cnc-program').inputValue();
       await el('thread-length').fill('9');
       await check(true);
       assert.notEqual(await el('cnc-program').inputValue(),before);
+      assert.equal(await el('diameter').inputValue(),atPlane);
+      assert.notEqual(await el('pipe-status').innerText(),status);
       await el('pipe-gauge').fill('');
       await check(false);
       assert.ok(await el('pipe-setup').evaluate(e=>e.getBoundingClientRect().right <= window.innerWidth+1));
@@ -89,6 +101,7 @@ for (const engine of [chromium, webkit]) {
     await page.locator('[data-spg-tab="compare"]').click();
     await el('compare-thread-profile').selectOption('npsf');
     assert.ok(await el('compare-pipe').isVisible());
+    assert.equal(await el('compare-diameter').inputValue(),'13.348');
     assert.match(await el('compare-pipe').innerText(),/Estimated/);
     await el('compare-thread-profile').selectOption('g');
     assert.ok(await el('compare-pipe').isHidden());

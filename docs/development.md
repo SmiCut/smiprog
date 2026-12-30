@@ -117,7 +117,7 @@ regional codes, material-category rules and Compare currency behavior.
 
 See [CNC motion calculations and verification](calculations/cnc-motion-and-validation.md)
 for the v1.6 Fanuc live-tool lathe Z corrections, the shared taper geometry
-and the field 8 laser marking and workpiece major diameter.
+and the relationship between the field 8 cutter diameter and workpiece major diameter.
 
 - `npm run test:cnc-motion` checks normal, axial, micro and tapered motion.
   Tests trace actual pass depths and axial loop spacing as well as the final

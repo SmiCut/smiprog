@@ -119,6 +119,7 @@ await page.click("[data-spg-tab=\"main\"]");
 
 const initialThreadLengthUi = await page.evaluate(() => ({
   threadLengthValue: document.querySelector("#spg-thread-length").value,
+  compareLengthValue: document.querySelector("#spg-compare-thread-length").value,
   toolText: document.querySelector("#spg-tool").selectedOptions[0]?.textContent || "",
   toolFieldHeight: document.querySelector("#spg-tool-field").getBoundingClientRect().height,
   toolLinkText: document.querySelector("#spg-tool-link")?.textContent?.trim() || "",
@@ -391,8 +392,8 @@ if (manualThreadUi.diameterReadonly || manualThreadUi.pitchReadonly) {
 });
 
 const toolNoteMismatches = [];
-if (initialThreadLengthUi.threadLengthValue !== "12") {
-  toolNoteMismatches.push("Thread length must start with 12 on first load.");
+if (initialThreadLengthUi.threadLengthValue !== "10" || initialThreadLengthUi.compareLengthValue !== "10") {
+  toolNoteMismatches.push("Milling and Compare must both start with a thread length of 10 mm.");
 }
 if (initialThreadLengthUi.toolText === "Enter thread length" || initialThreadLengthUi.toolText === "No matching tool") {
   toolNoteMismatches.push("Tool selector must select a matching tool on first load.");
@@ -406,11 +407,11 @@ if (!initialThreadLengthUi.noteVisible) {
 if (!initialThreadLengthUi.noteInsideInputs) {
   toolNoteMismatches.push("Note frame must be placed under the input/tool section.");
 }
-if (noMatchingToolUi.toolText !== "No matching tool") {
-  toolNoteMismatches.push("Tool selector must show No matching tool when no tool fits selected thread length.");
+if (noMatchingToolUi.toolText !== "Max. thread length 32.25 mm") {
+  toolNoteMismatches.push("Tool selector must show the catalogue limit for an overlong M10 thread.");
 }
-if (!noMatchingToolUi.noteText.includes("selected thread and thread length")) {
-  toolNoteMismatches.push("No-matching-tool note must mention selected thread and thread length.");
+if (!["M10", "999 mm", "32.25 mm", "18"].every(value => noMatchingToolUi.noteText.includes(value))) {
+  toolNoteMismatches.push("The length warning must give the size, entered and maximum lengths, and tool count.");
 }
 if (!noMatchingToolUi.noteVisible) {
   toolNoteMismatches.push("No-matching-tool note frame must be visible.");

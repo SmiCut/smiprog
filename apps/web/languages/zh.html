@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">螺纹长度 (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="螺纹长度" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="螺纹长度" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">螺纹长度 (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">切削参数为估算值。加工前请核对刀具尺寸。</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">正确的螺纹直径</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut 采用光学方法测量螺纹铣刀的螺纹中径，并将理论外径用激光标记在每把刀具上。请在 SmiProg 中将此数值输入为刀具直径，以便首次加工就获得正确的螺纹直径。如需进一步修正，可修改 SmiProg 中的数值，或调整数控系统中的刀具补偿。</p>
+                <p data-i18n="info.correctThreadDiameter.body">如果 SmiCut 螺纹铣刀上有激光标注的直径，请将该值填入第 8 栏。这个理论外径是根据铣刀中径的光学测量结果计算得出的。如有需要，可调整 SmiProg 中的数值或机床上的刀具补偿值。</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">锥形螺纹</h2>
-                <p data-i18n="info.taperedThreads.body">对于锥螺纹，铣刀直径以最靠近刀柄的最后一个完整牙型为基准。请填写该位置的螺纹直径，以生成正确的 CNC 程序。</p>
+                <p data-i18n="info.taperedThreads.body">第 4 栏显示基准平面处的螺纹直径。第 8 栏的初始值为铣刀的目录直径，测量位置是最靠近刀柄的最后一个完整刀齿。SmiProg 在该刀齿位置计算编程直径。</p>
               </article>
 
               <article class="spg-info-warning" aria-label="警告" data-i18n-aria-label="aria.warning">

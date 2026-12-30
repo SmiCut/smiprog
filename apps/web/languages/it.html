@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Lunghezza del filetto (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Lunghezza del filetto" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Lunghezza del filetto" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Lunghezza del filetto (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Dati di taglio stimati. Verificare le dimensioni dell’utensile prima della lavorazione.</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Diametro corretto della filettatura</h2>
-                <p data-i18n="info.correctThreadDiameter.body">Il diametro medio delle frese a filettare SmiCut viene misurato otticamente e il diametro esterno teorico viene marcato a laser su ogni utensile. Inserisci questa misura come diametro della fresa in SmiProg per ottenere il diametro corretto del filetto fin dalla prima lavorazione. Se sono necessarie ulteriori correzioni, modifica il valore in SmiProg o la compensazione utensile nel controllo numerico.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Se il diametro è marcato a laser sulla fresa a filettare SmiCut, inserirlo nel campo 8. Questo diametro esterno teorico si ricava dalla misurazione ottica del diametro medio della fresa. Se necessario, correggere il valore in SmiProg o la compensazione utensile sulla macchina.</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Filettature coniche</h2>
-                <p data-i18n="info.taperedThreads.body">Per i filetti conici, il diametro della fresa si riferisce all’ultimo filetto completo più vicino al codolo. Inserisci il diametro del filetto in quella posizione per ottenere un programma CNC corretto.</p>
+                <p data-i18n="info.taperedThreads.body">Il campo 4 indica il diametro del filetto sul piano di misura. Il valore iniziale del campo 8 è il diametro di catalogo della fresa in corrispondenza dell’ultimo dente completo vicino al codolo. SmiProg calcola il diametro di programmazione in quel punto.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Avviso" data-i18n-aria-label="aria.warning">

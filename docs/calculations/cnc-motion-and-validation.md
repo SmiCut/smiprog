@@ -1,6 +1,6 @@
 # CNC motion calculations and verification
 
-SmiProg Online v1.6.2 uses the same CNC calculations in all 23 languages.
+SmiProg Online v1.6.3 uses the same CNC calculations in all 23 languages.
 See the [reference map](README.md).
 
 ## Released scope and historical corrections
@@ -25,8 +25,10 @@ NPSF, NPT, NPTF and BSPT (Rc) require a supported size, matching TPI and a
 compatible full-profile catalogue cutter. A stored stock outside diameter
 can identify a size in an older job. It never sets the programmed path.
 The app can show estimated cutting data while CNC remains unavailable.
-Check the laser-marked diameter in field 8 and gauge the first article.
-Re-enter taper references after opening a job.
+For NPSF, use the laser-marked diameter in field 8 when available. For
+tapered cutters, start with the catalogue diameter at the last full tooth
+nearest the shank. Re-enter taper references after opening a job.
+Gauge the first article for every profile.
 
 Let D be the [theoretical workpiece major diameter](cutting-data.md#internal-pipe-threads)
 at the gauge plane. Let Dc be the cutter outside diameter from field 8.
@@ -217,10 +219,10 @@ right-hand on desktop and mobile.
 The Excel references cover right-hand output. Left-hand verification uses
 the independent command reader and controller comparison.
 
-## Laser-marked cutter diameter
+## Cutter diameter in field 8
 
-Step 8 starts with the selected tool's catalogue diameter. Entering the
-laser-marked diameter overrides only cutter diameter: article, cutting length,
+Field 8 starts with the selected tool's catalogue diameter. Entering a new
+value overrides only the cutter diameter. Article, cutting length,
 flutes and tool link remain those of the selected catalogue tool. The effective
 diameter is used in spindle speed, feed, path-radius and CNC calculations for
 both posts and thread hands. Comma and point decimal separators are accepted.

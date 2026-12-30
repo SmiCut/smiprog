@@ -94,27 +94,34 @@ Use the online version for AI-assisted selection.
 ## What can I do?
 
 - Select thread dimensions, workpiece material and a suggested SmiCut tool.
-- Enter custom tool dimensions or the laser-marked diameter on a catalogue tool.
+- Enter custom tool dimensions or adjust the diameter of a catalogue tool.
 - Calculate cutting data and machining time.
 - Generate CNC programs for supported Fanuc / ISO and Heidenhain configurations.
 - Compare two tools, machining times and costs using your own prices.
+
+Milling and Compare start with a thread length of 10 mm. If all suitable
+catalogue cutters are too short, the tool selector shows the maximum length
+and the note gives the number of cutters available for shorter threads.
 
 Compare shows public list prices in SEK for Swedish and EUR for all other languages.
 You can enter your own prices or apply a shared discount.
 
 ### Internal pipe threads
 
-For NPSF, NPT, NPTF and Rc (BSPT), field 4 shows the theoretical major diameter of the workpiece. For tapered threads it is measured at the gauge plane. The CNC section reports the diameter at the reference tooth.
-Use the laser-marked theoretical cutter diameter in **field 8**. SmiProg
-calculates a theoretical workpiece major diameter from the thread profile and
-uses the difference between these two diameters to position the cutter.
-For NPSF the pitch and root truncation midpoints provide a starting target.
-Check the first article with the specified gauges before production.
+**Thread diameter (mm)** in field 4 shows the theoretical major diameter of
+the workpiece. Field 8 starts with the selected cutter's catalogue diameter.
 
-Tapered threads also require the position of the last full tooth near the shank
-and the gauge plane depth. Verify these against the tool inspection record and
-part drawing. Re-enter them on opening a job. Compare shows planning estimates.
-Custom pipe tools cannot produce CNC.
+- For straight **NPSF**, use the laser-marked cutter diameter when available.
+  SmiProg uses the midpoints of the pitch diameter and root truncation limits
+  as a starting target for the workpiece.
+- For **NPT, NPTF and Rc (BSPT)**, field 4 refers to the gauge plane. Field 8
+  refers to the last full tooth nearest the shank. Start with its catalogue
+  diameter. The CNC section shows the programming diameter at that tooth.
+  Verify the tooth position and gauge plane depth against the tool inspection
+  record and part drawing. Re-enter the references when opening a job.
+
+Check the first article with the specified gauges before production.
+Compare shows planning estimates. Custom pipe tools cannot produce CNC.
 
 Review older pipe programs before use. Older applications may use the saved
 nominal pipe size as a programming diameter. See

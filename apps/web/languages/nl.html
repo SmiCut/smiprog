@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Schroefdraadlengte (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Schroefdraadlengte" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Schroefdraadlengte" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Schroefdraadlengte (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Geschatte snijgegevens. Controleer de gereedschapsmaten vóór de bewerking.</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Correcte schroefdraaddiameter</h2>
-                <p data-i18n="info.correctThreadDiameter.body">Bij SmiCut-draadfrezen wordt de flankdiameter optisch gemeten en wordt de theoretische buitendiameter op elke frees met een laser gemarkeerd. Voer deze maat in als freesdiameter in SmiProg om vanaf de eerste bewerking de juiste schroefdraaddiameter te bereiken. Verdere correcties kunt u uitvoeren in SmiProg of via de gereedschapscompensatie in de besturing.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Als de diameter met een laser op uw SmiCut-draadfrees is gemarkeerd, voert u die waarde in veld 8 in. Deze theoretische buitendiameter is gebaseerd op een optische meting van de flankdiameter van de frees. Pas zo nodig de waarde in SmiProg of de gereedschapscompensatie op de machine aan.</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Conische schroefdraad</h2>
-                <p data-i18n="info.taperedThreads.body">Bij conische schroefdraad heeft de freesdiameter betrekking op de laatste volledige draadgang het dichtst bij de schacht. Voer de draaddiameter op die positie in voor een correct CNC-programma.</p>
+                <p data-i18n="info.taperedThreads.body">Veld 4 toont de schroefdraaddiameter in het meetvlak. De beginwaarde in veld 8 is de catalogusdiameter van de frees bij de laatste volledige tand aan de schachtzijde. SmiProg berekent de programmeerdiameter bij die tand.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Waarschuwing" data-i18n-aria-label="aria.warning">

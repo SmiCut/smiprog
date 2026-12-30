@@ -1,6 +1,6 @@
 # Cutting data and tool inputs
 
-Updated for SmiProg v1.6.2. See the [reference map](README.md).
+Updated for SmiProg v1.6.4. See the [reference map](README.md).
 
 ## Inputs and effective tool
 
@@ -10,13 +10,21 @@ two tool scenarios with common operation inputs and separate tool/cutting overri
 Catalogue candidates are selected by `filterTools`; custom dimensions are a
 separate path. Keep the catalogue rules and canonical material IDs in the source.
 
+New Milling and Compare calculations start at 10 mm thread length. Keep
+the actual length on import, when copying a setup or when the user edits
+a field. If no cutter fits, retry catalogue selection without the length
+requirement for diagnostics only. Report the number of otherwise eligible
+cutters and the longest permitted thread across them, including any
+article-specific limit. Equality is allowed. Never shorten the entered length
+or use these diagnostic candidates for CNC, cutting data or cost calculations.
+
 For the metric profile (`excelId = 1`), program pitch P is the entered mm pitch.
 Other profiles convert TPI to `round(25.4 / TPI, 3)` mm. Diameter and length must
 be positive; safety distance must be nonnegative. The cutter must be smaller
 than the thread diameter, and every actual CNC pass must also pass geometry checks.
 
-A laser-marked diameter replaces the catalogue cutter diameter only: article,
-cutting length, flutes and product link remain those of the selected tool. Empty,
+Adjusting field 8 changes only the cutter diameter. Article, cutting length,
+flutes and product link remain those of the selected tool. Empty,
 invalid, nonpositive or above-catalogue diameter blocks CNC in the interface.
 Tool changes/reset restore the catalogue value. Custom tools use their own
 complete geometry instead of this catalogue-only upper bound.
@@ -47,7 +55,8 @@ separate geometry matrix. See `getGeometryFactor`, `getMicroGeometryFactor` and
 
 ## Internal pipe threads
 
-The authoritative rows are in `SmiProgCore.pipeTables`. Field 4 displays the
+The authoritative rows are in `SmiProgCore.pipeTables`. Field 4,
+**Thread diameter (mm)**, displays the
 theoretical major diameter at the gauge plane rounded to 0.001 mm. Calculation
 retains source precision. Profile, size and TPI identify the row. The nominal
 stock OD remains a catalogue filter and v1 job key. Existing G and PG dimensions
@@ -63,7 +72,9 @@ retain their prior meaning.
   inside the face. The user can enter a different verified gauge reference.
 
 SmiProg uses the theoretical major diameter of the workpiece paired with
-the laser-marked theoretical outside diameter dL of the cutter in field 8.
+the effective cutter outside diameter dL in field 8. For NPSF, use the
+laser-marked diameter when available. For NPT, NPTF and Rc, start with the
+catalogue diameter at the last full tooth nearest the shank.
 No inverse laser calibration or cutter pitch diameter input is used.
 Let P = 25.4 / TPI before rounding. At the gauge plane the major diameter D is
 
@@ -91,7 +102,7 @@ The saved job uses the nominal size key. On import the named size and TPI
 must match before accepting its nominal key, old displayed pitch diameter
 or current displayed major diameter.
 
-Use a matching full-profile catalogue tool and check the marked value.
+Use a matching full-profile catalogue tool and verify the value in field 8.
 The tapered reference tooth must lie within the cutting length and the gauge
 depth must be in [0,L). The catalogue conflict for XB1616E22_14NPT_AC
 restricts it to NPT 3/4 and L ≤ 22.68 mm pending confirmation. Retired sizes

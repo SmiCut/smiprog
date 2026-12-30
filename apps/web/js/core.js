@@ -342,11 +342,20 @@
     // right-hand cardinal point. The post handles pass offsets and reversal.
     const depth = size.tapered ? input.threadLength - tooth - round(input.programPitch / 8, 3) : 0;
     const reduction = size.tapered ? (depth - gauge) / 16 : 0;
-    // Field 8 already represents the effective cutter OD. The post subtracts
-    // it exactly once. Changing that marking must change the orbit radius.
+    // Use field 8 once. For a taper the catalogue diameter refers to the
+    // last full tooth near the shank. NPSF uses the marked diameter.
     return {size, estimate:false, error:null,
       referenceTooth:size.tapered ? tooth : null, gaugeDepth:size.tapered ? gauge : null,
       programDiameter:size.major - reduction, workPitch:size.target - reduction};
+  }
+
+  // This article has conflicting catalogue dimensions. The same restriction
+  // applies to the suggestion shown when a thread is too long.
+  function permittedLength(tool, size) {
+    if (size && tool.description === "XB1616E22_14NPT_AC") {
+      return size.label === "NPT 3/4" ? Math.min(22.68, tool.cuttingEdgeLength) : null;
+    }
+    return tool.cuttingEdgeLength;
   }
 
   function filterTools(data, input) {
@@ -357,15 +366,25 @@
       if (!tool.description || !tool.minThreadDiameter || !tool.cuttingEdgeLength) {
         return false;
       }
-      if (size && tool.description === "XB1616E22_14NPT_AC" &&
-          (size.label !== "NPT 3/4" || input.threadLength > 22.68)) return false;
+      const reach = permittedLength(tool, size);
+      if (reach === null) return false;
       return tool.minThreadDiameter <= (size ? size.stock : input.diameter) &&
         isSameNumber(tool.pitch, input.pitch) &&
-        tool.cuttingEdgeLength >= input.threadLength &&
+        reach >= input.threadLength &&
         Number(tool.threadProfileCode) === Number(profile.excelId);
     });
 
     return candidates.sort((a, b) => b.id - a.id);
+  }
+
+  function threadLengthLimit(data, input) {
+    if (![input.threadLength, input.diameter, input.pitch].every(value => isPositiveFiniteNumber(Number(value)))) return null;
+    // Reuse all catalogue checks, relaxing only the requested length.
+    const tools = filterTools(data, { ...input, threadLength: 0 });
+    if (!tools.length) return null;
+    const size = pipeSizeFor(input);
+    const max = Math.max(...tools.map(tool => permittedLength(tool, size)));
+    return input.threadLength > max ? { max, tools } : null;
   }
 
   function getSelectedTool(candidates, selectedToolId) {
@@ -1467,7 +1486,9 @@
     if (catalogueTool && !hasCustomTool(normalizedInput.overrides) &&
         normalizedInput.overrides.cutterDiameter > catalogueTool.cutterDiameter) {
       const maximum = String(catalogueTool.cutterDiameter).replace(".", ",");
-      errors.push(`The laser-marked diameter cannot exceed the catalogue cutter diameter (${maximum} mm). Enter the marked value or reset to the catalogue diameter.`);
+      errors.push(size?.tapered
+        ? `The cutter diameter cannot exceed the catalogue cutter diameter (${maximum} mm). Adjust or reset the value.`
+        : `The laser-marked diameter cannot exceed the catalogue cutter diameter (${maximum} mm). Enter the marked value or reset to the catalogue diameter.`);
     }
 
     if (
@@ -1651,6 +1672,7 @@
     discountedToolPrice,
     calculate,
     filterTools,
+    threadLengthLimit,
     findControlSystem,
     getReleasedControlSystems,
     getVisibleControlSystems,

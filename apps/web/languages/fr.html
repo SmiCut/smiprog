@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Longueur de filetage (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Longueur de filetage" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Longueur de filetage" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Longueur de filetage (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Données de coupe estimées. Vérifiez les dimensions de l’outil avant l’usinage.</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Diamètre de filetage correct</h2>
-                <p data-i18n="info.correctThreadDiameter.body">Le diamètre sur flancs des fraises à fileter SmiCut est mesuré par voie optique et le diamètre extérieur théorique est gravé au laser sur chaque fraise. Saisissez cette valeur comme diamètre de fraise dans SmiProg pour obtenir le bon diamètre de filetage dès la première passe. Si un ajustement est nécessaire, modifiez la valeur dans SmiProg ou la correction d’outil dans la commande numérique.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Si le diamètre est gravé au laser sur votre fraise à fileter SmiCut, saisissez-le dans le champ 8. Ce diamètre extérieur théorique repose sur la mesure optique du diamètre sur flancs de la fraise. Si nécessaire, ajustez la valeur dans SmiProg ou le correcteur d’outil sur la machine.</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Filetages coniques</h2>
-                <p data-i18n="info.taperedThreads.body">Pour les filetages coniques, le diamètre de la fraise correspond au dernier filet complet le plus proche de la queue. Saisissez le diamètre du filetage à cet endroit pour obtenir un programme CNC correct.</p>
+                <p data-i18n="info.taperedThreads.body">Le champ 4 indique le diamètre du filetage dans le plan de jauge. La valeur initiale du champ 8 est le diamètre de la fraise indiqué au catalogue pour la dernière dent complète côté queue. SmiProg calcule le diamètre de programmation au niveau de cette dent.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Avertissement" data-i18n-aria-label="aria.warning">

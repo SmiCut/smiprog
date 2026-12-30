@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">ねじ長さ (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="ねじ長さ" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="ねじ長さ" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">ねじ長さ (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">切削条件は目安です。加工前に工具の寸法を確認してください。</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">正しいねじ径</h2>
-                <p data-i18n="info.correctThreadDiameter.body">スミカットのスレッドミルは有効径を光学測定し、理論外径を各工具にレーザーマークしています。この値をSmiProgのカッタ径に入力することで、初回から正しいねじ径を得やすくなります。さらに調整が必要な場合は、SmiProgの入力値または制御装置の工具補正値を調整してください。</p>
+                <p data-i18n="info.correctThreadDiameter.body">スミカットのスレッドミルに直径がレーザー刻印されている場合は、その値を入力欄8に入力してください。この理論外径は、工具の有効径を光学測定した結果に基づいています。必要に応じて、SmiProgの入力値または機械の工具補正値を調整してください。</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">テーパーねじ</h2>
-                <p data-i18n="info.taperedThreads.body">テーパーねじでは、工具径はシャンクに最も近い最後の完全ねじ山の位置を基準とします。正しいCNCプログラムを得るため、その位置のねじ径を入力してください。</p>
+                <p data-i18n="info.taperedThreads.body">入力欄4はゲージ平面でのねじ径を示します。入力欄8の初期値は、シャンクに最も近い最後の完全刃でのカタログ径です。SmiProgはこの刃の位置でプログラミング径を計算します。</p>
               </article>
 
               <article class="spg-info-warning" aria-label="警告" data-i18n-aria-label="aria.warning">

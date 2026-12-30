@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Keerme pikkus (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Keerme pikkus" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Keerme pikkus" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Keerme pikkus (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Hinnangulised lõikeandmed. Enne töötlemist kontrolli tööriista mõõtmeid.</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Õige keerme läbimõõt esimesel katsel</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut mõõdab keermefreesi keskläbimõõtu optiliselt ja märgib teoreetilise välisläbimõõdu laseriga tööriistale. Sisesta märgitud väärtus freesi läbimõõduna. Vajadusel täpsusta seda SmiProgis või juhtsüsteemi tööriistakompensatsioonis.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Kui SmiCuti keermefreesile on laseriga märgitud läbimõõt, sisesta see väljale 8. See teoreetiline välisläbimõõt põhineb freesi keskläbimõõdu optilisel mõõtmisel. Vajaduse korral korrigeeri väärtust SmiProgis või tööriistakompensatsiooni tööpingil.</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Koonilised keermed</h2>
-                <p data-i18n="info.taperedThreads.body">Koonilise freesi lõikeläbimõõt mõõdetakse viimasel täishambal varre juures. Sisesta keerme läbimõõt kohas, kus see hammas detaili lõikab.</p>
+                <p data-i18n="info.taperedThreads.body">Väljal 4 kuvatakse keerme läbimõõt mõõtetasandil. Välja 8 algväärtus on freesi kataloogiläbimõõt viimasel täishambal varre juures. SmiProg arvutab programmeerimisläbimõõdu selle hamba kohal.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Hoiatus" data-i18n-aria-label="aria.warning">

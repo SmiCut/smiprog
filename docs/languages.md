@@ -60,12 +60,12 @@ retained, including the intentional English fallbacks.
 | --- | --- |
 | How to use the program | Three steps using current selectors; safety distance is under CNC Program, without numbered Excel fields. |
 | Tool compensation | Small corrections, radius compensation during short movements, and a near-zero diameter compensation value. |
-| Correct thread diameter | Optically measured pitch diameter and laser-marked theoretical cutter diameter. |
+| Correct thread diameter | Enter the theoretical cutter diameter in field 8 when it is laser-marked on the tool. |
 | Unlisted/special tooling | Custom dimensions: cutter diameter, cutting edge length and number of flutes. |
 | One or two axial teeth | Automatic spiral for NM tools; pitch entered as cutting edge length for another suitable tool. The web engine supports this cycle. |
 | Reduced neck | Multiple axial passes, subject to tool suitability. |
 | Indexable inserts | Cutter-body cutting diameter, insert cutting edge length and number of inserts; axial passes where needed. |
-| Tapered threads | Diameter at the last full tooth nearest the shank and the corresponding workpiece position. |
+| Tapered threads | Catalogue cutter diameter at the last full tooth nearest the shank, workpiece diameter at the gauge plane and programming diameter at the tooth. |
 | Warning | Recommended starting values, machining-dependent adjustments and responsibility for CNC/cutting-data use. |
 
 Web-only preparation guidance, ThreadBurr, flank infeed and diagram text were

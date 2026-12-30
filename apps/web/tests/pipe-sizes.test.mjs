@@ -60,3 +60,27 @@ test('unverified combinations, stale job keys, raw diameters and manual template
   assert.ok(core.filterTools(data,{...taper,pipeSize:'NPT 1/4',diameter:13.616,pitch:18})
     .some(t=>t.description==='XB1010D16_18NPT_AC'));
 });
+
+test('a length warning requires otherwise suitable articles and uses the effective limit', () => {
+  for (const [profile,pipeSize,max,number] of [
+    ['npt','NPT 1/8',10.82,2],['nptf','NPTF 1/16',10.82,1],['npsf','NPSF 1/8',12.70,1],
+    ['npt','NPT 3/4',22.68,3],['npt','NPT 1/2',22.68,2]
+  ]) {
+    const size = core.pipeTables[profile].find(row => row.label === pipeSize);
+    const input = {threadProfileId:profile,pipeSize,diameter:size.diameter,pitch:size.tpi,threadLength:max};
+    assert.equal(core.threadLengthLimit(data,input),null);
+    assert.ok(core.filterTools(data,input).length > 0);
+    input.threadLength += 0.001;
+    assert.equal(core.filterTools(data,input).length,0);
+    const limit=core.threadLengthLimit(data,input);
+    assert.equal(limit.max,max);
+    assert.equal(limit.tools.length,number);
+  }
+  const metric={threadProfileId:'m',diameter:10,pitch:1.5,threadLength:20};
+  assert.equal(core.threadLengthLimit(data,metric),null);
+  assert.equal(core.threadLengthLimit(data,{...metric,pitch:7,threadLength:999}),null);
+  for (const threadLength of ['',0,-1,NaN,Infinity]) {
+    assert.equal(core.threadLengthLimit(data,{...metric,threadLength}),null);
+  }
+  assert.equal(core.threadLengthLimit(data,{...base,pipeSize:'NPSF 1 1/4',threadLength:99}),null);
+});

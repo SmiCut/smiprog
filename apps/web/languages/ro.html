@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Lungimea filetului (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Lungimea filetului" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Lungimea filetului" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Lungimea filetului (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Date de așchiere estimate. Verificați dimensiunile sculei înainte de prelucrare.</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Diametrul corect al filetului de la prima trecere</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut măsoară optic diametrul mediu al frezei și marchează cu laser diametrul exterior teoretic. Introduceți valoarea marcată ca diametru al frezei. Dacă este necesar, reglați valoarea în SmiProg sau prin compensarea sculei în comandă.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Dacă diametrul este marcat cu laser pe freza de filetat SmiCut, introduceți-l în câmpul 8. Acest diametru exterior teoretic se bazează pe măsurarea optică a diametrului mediu al frezei. Dacă este necesar, ajustați valoarea în SmiProg sau compensarea sculei pe mașină.</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Filete conice</h2>
-                <p data-i18n="info.taperedThreads.body">La frezele conice, diametrul de așchiere se măsoară la ultimul dinte complet dinspre coadă. Introduceți diametrul filetului în poziția în care lucrează acest dinte.</p>
+                <p data-i18n="info.taperedThreads.body">Câmpul 4 indică diametrul filetului în planul de măsurare. Valoarea inițială din câmpul 8 este diametrul de catalog al frezei la ultimul dinte complet dinspre coadă. SmiProg calculează diametrul de programare în dreptul acestui dinte.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Avertisment" data-i18n-aria-label="aria.warning">

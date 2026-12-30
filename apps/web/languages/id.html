@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Panjang ulir (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Panjang ulir" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Panjang ulir" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -344,7 +344,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Panjang ulir (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Perkiraan data pemotongan. Periksa ukuran tool sebelum pemesinan.</div>
@@ -503,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Diameter Ulir yang Benar</h2>
-                <p data-i18n="info.correctThreadDiameter.body">Diameter pitch thread mill SmiCut diukur secara optik, lalu diameter luar teoretis ditandai dengan laser pada setiap tool. Masukkan nilai ini sebagai diameter cutter di SmiProg untuk membantu mendapatkan diameter ulir yang tepat sejak pemotongan pertama. Jika perlu penyesuaian lebih lanjut, ubah nilainya di SmiProg atau kompensasi tool pada sistem kontrol.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Jika diameter tertera pada cutter ulir SmiCut dengan penandaan laser, masukkan nilainya di kolom 8. Diameter luar teoretis ini diperoleh dari pengukuran optik diameter pitch cutter. Jika perlu, sesuaikan nilai di SmiProg atau kompensasi alat pada mesin.</p>
               </article>
 
               <article class="spg-info-card">
@@ -540,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Ulir tirus</h2>
-                <p data-i18n="info.taperedThreads.body">Untuk ulir tirus, diameter pemotong mengacu pada ulir penuh terakhir yang paling dekat dengan tangkai. Masukkan diameter ulir pada posisi tersebut untuk menghasilkan program CNC yang benar.</p>
+                <p data-i18n="info.taperedThreads.body">Kolom 4 menunjukkan diameter ulir pada bidang ukur. Nilai awal di kolom 8 adalah diameter katalog cutter pada gigi penuh terakhir yang paling dekat dengan tangkai. SmiProg menghitung diameter pemrograman pada gigi tersebut.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Peringatan" data-i18n-aria-label="aria.warning">

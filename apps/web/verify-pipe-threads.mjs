@@ -48,6 +48,18 @@ for (const engine of [chromium, webkit]) {
       await el('thread-profile').selectOption(profile);
       await el('thread-size').selectOption({label:profile.toUpperCase()+' 1/8'});
     };
+    async function checkPipeHelp() {
+      assert.ok(await el('pipe-setup').isHidden());
+      assert.equal(await el('pipe-status').textContent(),'');
+      const tip=el('cnc-disclaimer');
+      assert.ok(await tip.isHidden());
+      await page.locator('[aria-controls="spg-cnc-disclaimer"]').click();
+      assert.ok(await tip.isVisible());
+      assert.equal(await tip.innerText(),en['cnc.disclaimer']+' '+en['pipe.gauge']);
+      assert.ok(await tip.evaluate(e=>e.getBoundingClientRect().right <= window.innerWidth+1));
+      await page.keyboard.press('Escape');
+      assert.ok(await tip.isHidden());
+    }
     async function check(available) {
       const program = await el('cnc-program').inputValue();
       assert.equal(await el('copy-cnc').isEnabled(),available,program);
@@ -107,8 +119,8 @@ for (const engine of [chromium, webkit]) {
     assert.match(original,/I-2\.008\b/);
     await checkLabel('diameter');
     assert.equal(await el('marked-diameter-help').textContent(), en['tool.markedHelp']);
-    assert.doesNotMatch(await el('pipe-status').innerText(),/programming diameter/i);
-    assert.match(await el('pipe-status').innerText(),/field 8/);
+    await checkPipeHelp();
+    assert.ok((await copy('copy-cutting-data')).includes(en['pipe.verify']));
     await page.locator('#print-cnc').click();
     const preview = el('report-preview');
     assert.match(await preview.innerText(), /Thread diameter/i);
@@ -195,16 +207,7 @@ for (const engine of [chromium, webkit]) {
       await el('reset-diameter').click();
       assert.equal(await el('marked-diameter').inputValue(),catalogue);
       await check(true);
-      assert.ok(await el('pipe-setup').isHidden());
-      assert.equal(await el('pipe-status').textContent(),'');
-      const tip=el('cnc-disclaimer');
-      assert.ok(await tip.isHidden());
-      await page.locator('[aria-controls="spg-cnc-disclaimer"]').click();
-      assert.ok(await tip.isVisible());
-      assert.equal(await tip.innerText(),en['cnc.disclaimer']+' '+en['pipe.gauge']);
-      assert.ok(await tip.evaluate(e=>e.getBoundingClientRect().right <= window.innerWidth+1));
-      await page.keyboard.press('Escape');
-      assert.ok(await tip.isHidden());
+      await checkPipeHelp();
       const before=await el('cnc-program').inputValue();
       const saved=await saveJob();
       assert.equal(saved.milling.size,size);
@@ -253,8 +256,15 @@ for (const engine of [chromium, webkit]) {
       assert.equal(await el('diameter').inputValue(),standard);
     }
     await select('npsf');
+    await checkPipeHelp();
+    await select('npt');
+    await checkPipeHelp();
+    assert.equal(await el('marked-diameter-help').textContent(),en['tool.taperHelp']);
+    await select('npsf');
+    await el('thread-profile').selectOption('m');
     assert.equal(await el('cnc-disclaimer').textContent(),en['cnc.disclaimer']);
-    assert.equal(await el('pipe-status').textContent(),en['pipe.verify']);
+    assert.ok(await el('pipe-setup').isHidden());
+    await select('npsf');
     assert.equal(await el('marked-diameter-help').textContent(),en['tool.markedHelp']);
     await page.locator('[data-spg-tab="compare"]').click();
     await el('compare-thread-profile').selectOption('npsf');

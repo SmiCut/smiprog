@@ -2351,9 +2351,9 @@
     if (missing || incomplete) blockJobResult(result, uiText(missing ? "jobs.missing" : "error.cutting"));
     elements.copyCnc.disabled = !result.canGenerateCncProgram;
     currentResult = result;
-    const tapered = isTaperedProfile(elements.threadProfile.value);
-    cncDisclaimer.textContent = tapered ? withGaugeNote("cnc.disclaimer") : uiText("cnc.disclaimer");
-    const showStatus = result.pipe && result.cuttingData && (!tapered || result.pipe.estimate);
+    const pipeProfile = core.pipeTables[elements.threadProfile.value];
+    cncDisclaimer.textContent = pipeProfile ? withGaugeNote("cnc.disclaimer") : uiText("cnc.disclaimer");
+    const showStatus = result.pipe?.estimate && result.cuttingData;
     pipeStatus.textContent = showStatus ? pipeCopy(false).join(" · ") : "";
     pipeSetup.hidden = !pipeStatus.textContent;
     renderTool(result);

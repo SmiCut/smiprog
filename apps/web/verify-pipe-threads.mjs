@@ -91,6 +91,7 @@ for (const engine of [chromium, webkit]) {
     await page.locator('[data-spg-tab="compare"]').click();
     assert.equal(await el('compare-thread-length').inputValue(),'12');
     assert.equal(await el('compare-summary').innerText(),warning);
+    assert.ok(!(await el('compare-panel').innerText()).includes(en['pipe.estimate']));
     await el('compare-thread-length').fill('10.82');
     assert.equal(await el('compare-tool-b').locator('option:checked').textContent(),'XB0606F10_27NPT_AC');
     assert.doesNotMatch(await el('compare-summary').innerText(),/too long/);
@@ -270,11 +271,12 @@ for (const engine of [chromium, webkit]) {
     await el('compare-thread-profile').selectOption('npsf');
     await checkLabel('compare-diameter');
     assert.equal(await el('compare-diameter').isEditable(),false);
-    assert.ok(await el('compare-pipe').isVisible());
     assert.equal(await el('compare-diameter').inputValue(),'13.348');
-    assert.match(await el('compare-pipe').innerText(),/Estimated/);
-    await el('compare-thread-profile').selectOption('g');
-    assert.ok(await el('compare-pipe').isHidden());
+    assert.equal(await el('compare-pipe').count(),0);
+    for (const profile of ['npsf','npt','nptf','bspt','g']) {
+      await el('compare-thread-profile').selectOption(profile);
+      assert.ok(!(await el('compare-panel').innerText()).includes(en['pipe.estimate']), profile);
+    }
     // Imported jobs pin the saved article, so exercise them separately
     // from automatic catalogue selection when switching profiles.
     for (const {saved,before,standard,custom,manual,adjusted} of taperJobs) {
@@ -300,7 +302,12 @@ for (const engine of [chromium, webkit]) {
     await el('compare-diameter').fill('10.212');
     assert.equal(await el('compare-pitch').inputValue(),'27');
     assert.equal(await el('compare-thread-size').locator('option:checked').textContent(),'NPT 1/8');
-    assert.match(await copy('copy-compare-results'),/10[.,]212 mm/);
+    const comparison = await copy('copy-compare-results');
+    assert.match(comparison,/10[.,]212 mm/);
+    assert.ok(comparison.includes(en['pipe.estimate']));
+    await page.locator('#print-compare').click();
+    assert.ok((await preview.innerText()).toLowerCase().includes(en['pipe.estimate'].toLowerCase()));
+    await preview.locator('[data-close]').click();
     const compared=await saveJob();
     assert.equal(compared.milling.programDiameter,npt.manual);
     for(const draft of [compared.operation,compared.a.milling,compared.b.milling]) {

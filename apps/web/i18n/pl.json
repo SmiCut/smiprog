@@ -185,7 +185,7 @@
   "info.inserts.title": "Głowice frezujące gwinty z płytką wymienną",
   "info.inserts.body": "Wybierz niestandardowe wymiary narzędzia i wprowadź średnicę skrawania korpusu freza, długość krawędzi skrawającej płytki oraz liczbę płytek. W razie potrzeby SmiProg wykonuje całą długość gwintu w kilku przejściach osiowych. Sprawdź wygenerowany program przed obróbką.",
   "info.taperedThreads.title": "Gwinty stożkowe",
-  "info.taperedThreads.body": "Pole 4 pokazuje średnicę gwintu w płaszczyźnie pomiarowej. Wartość początkowa w polu 8 to średnica katalogowa frezu na ostatnim pełnym zębie najbliżej chwytu. SmiProg oblicza średnicę do programowania w miejscu tego zęba.",
+  "info.taperedThreads.body": "Dla gwintów NPT, NPTF i Rc (BSPT) SmiProg używa wartości z pola 4 bezpośrednio, bez korekty głębokości. Podaj średnicę gwintu w miejscu, w którym skrawa ząb frezu położony najbliżej chwytu. Pole 8 określa średnicę frezu na tym zębie.",
   "info.warning.title": "Ostrzeżenie",
   "info.warning.body": "Dane skrawania w SmiProg są zalecanymi wartościami początkowymi. Wiele czynników może wymagać ich korekty, między innymi materiał przedmiotu, stabilność maszyny, mocowanie, ustawienie narzędzia, chłodzenie i odprowadzanie wiórów. SmiCut nie ponosi odpowiedzialności za szkody wynikające z użycia programu CNC lub danych skrawania zalecanych przez oprogramowanie.",
   "materialSelector.welcomeTitle": "Jaki materiał chcesz obrabiać?",
@@ -397,12 +397,9 @@
   "jobs.new": "Nowe zadanie",
   "jobs.prices": "Dołącz informacje o cenach",
   "pipe.verify": "Porównaj wartość w polu 8 z oznaczeniem laserowym. Przed rozpoczęciem produkcji sprawdź pierwszy gwint sprawdzianem do gwintów.",
-  "pipe.taperVerify": "Jako wartość początkową przyjmij średnicę katalogową w polu 8. Przed rozpoczęciem produkcji sprawdź pierwszy gwint sprawdzianem do gwintów.",
-  "pipe.tooth": "Od końca frezu do ostatniego pełnego zęba przy chwycie (mm)",
-  "pipe.gauge": "Głębokość płaszczyzny pomiarowej od czoła (mm)",
-  "pipe.measure": "Sprawdź położenie zęba odniesienia i głębokość płaszczyzny pomiarowej. Po otwarciu zadania wprowadź te wartości ponownie.",
+  "pipe.taperDiameter": "Sprawdź, czy średnica w polu 4 odpowiada średnicy gwintu na głębokości skrawania zęba.",
+  "pipe.gauge": "Przed rozpoczęciem produkcji sprawdź pierwszy gwint sprawdzianem do gwintów.",
   "pipe.estimate": "Szacunkowe parametry skrawania. Przed obróbką sprawdź wymiary narzędzia.",
   "pipe.catalogue": "Aby wygenerować program CNC, wybierz z katalogu odpowiedni frez pełnoprofilowy.",
-  "pipe.legacy": "Ten rozmiar nie jest już obsługiwany. Wybierz znormalizowany rozmiar gwintu.",
-  "pipe.program": "Średnica do programowania na zębie odniesienia"
+  "pipe.legacy": "Ten rozmiar nie jest już obsługiwany. Wybierz znormalizowany rozmiar gwintu."
 }

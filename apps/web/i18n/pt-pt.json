@@ -185,7 +185,7 @@
   "info.inserts.title": "Fresas de roscar com pastilhas intercambiáveis",
   "info.inserts.body": "Nas dimensões próprias, indique o diâmetro de corte do corpo da fresa, o comprimento de corte da pastilha e o número de pastilhas. Se necessário, a rosca é feita em várias passagens axiais. Verifique o programa CNC.",
   "info.taperedThreads.title": "Roscas cónicas",
-  "info.taperedThreads.body": "O campo 4 indica o diâmetro da rosca no plano de referência. O valor inicial do campo 8 é o diâmetro de catálogo da fresa no último dente completo junto à haste. O SmiProg calcula o diâmetro de programação nesse dente.",
+  "info.taperedThreads.body": "Para roscas NPT, NPTF e Rc (BSPT), o SmiProg utiliza diretamente o valor do campo 4, sem correção de profundidade. Introduza o diâmetro da rosca no ponto em que corta o dente da fresa mais próximo da haste. O campo 8 indica o diâmetro da fresa nesse dente.",
   "info.warning.title": "Aviso",
   "info.warning.body": "Os dados de corte são valores iniciais recomendados. O material, a rigidez da máquina, a fixação, a montagem da ferramenta, a refrigeração e a evacuação de apara podem exigir ajustes. A SmiCut não se responsabiliza por danos decorrentes da utilização do programa CNC ou dos dados de corte recomendados.",
   "materialSelector.welcomeTitle": "Que material vai maquinar?",
@@ -397,12 +397,9 @@
   "jobs.new": "Novo trabalho",
   "jobs.prices": "Incluir informações sobre preços",
   "pipe.verify": "Compare o valor do campo 8 com a marcação a laser. Verifique a primeira rosca com um calibre de roscas antes de iniciar a produção.",
-  "pipe.taperVerify": "Utilize o diâmetro de catálogo do campo 8 como valor inicial. Verifique a primeira rosca com um calibre de roscas antes de iniciar a produção.",
-  "pipe.tooth": "Da ponta ao último dente completo junto à haste (mm)",
-  "pipe.gauge": "Profundidade do plano de referência a partir da face (mm)",
-  "pipe.measure": "Verifique a posição do dente de referência e a profundidade do plano de referência. Volte a introduzir estes valores ao abrir um trabalho.",
+  "pipe.taperDiameter": "Confirme que o diâmetro do campo 4 corresponde à profundidade de corte do dente.",
+  "pipe.gauge": "Verifique a primeira rosca com um calibre de roscas antes de iniciar a produção.",
   "pipe.estimate": "Dados de corte estimados. Verifique as dimensões da ferramenta antes da maquinação.",
   "pipe.catalogue": "Selecione no catálogo uma fresa de perfil completo adequada para gerar o programa CNC.",
-  "pipe.legacy": "Esta dimensão já não é suportada. Selecione uma dimensão de rosca normalizada.",
-  "pipe.program": "Diâmetro de programação no dente de referência"
+  "pipe.legacy": "Esta dimensão já não é suportada. Selecione uma dimensão de rosca normalizada."
 }

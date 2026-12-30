@@ -185,7 +185,7 @@
   "info.inserts.title": "Fraises à fileter à plaquettes indexables",
   "info.inserts.body": "Choisissez les dimensions d’outil personnalisées et saisissez le diamètre de coupe du corps de fraise, la longueur de coupe de la plaquette et le nombre de plaquettes. Si nécessaire, SmiProg réalise toute la longueur du filetage en plusieurs passes axiales. Vérifiez le programme généré avant l’usinage.",
   "info.taperedThreads.title": "Filetages coniques",
-  "info.taperedThreads.body": "Le champ 4 indique le diamètre du filetage dans le plan de jauge. La valeur initiale du champ 8 est le diamètre de la fraise indiqué au catalogue pour la dernière dent complète côté queue. SmiProg calcule le diamètre de programmation au niveau de cette dent.",
+  "info.taperedThreads.body": "Pour les filetages NPT, NPTF et Rc (BSPT), SmiProg utilise directement la valeur du champ 4 sans correction de profondeur. Saisissez le diamètre du filetage au point où la dent de la fraise la plus proche de la queue entre en prise. Le champ 8 indique le diamètre de la fraise au niveau de cette dent.",
   "info.warning.title": "Avertissement",
   "info.warning.body": "Les données de coupe dans SmiProg sont des données de départ recommandées. De nombreux facteurs peuvent nécessiter des ajustements, notamment la matière de la pièce, la stabilité de la machine, le serrage, le montage de l'outil, le fluide de refroidissement et l'évacuation des copeaux. SmiCut décline toute responsabilité en cas de dommages causés par l'utilisation du programme CNC ou des données de coupe recommandées par le logiciel.",
   "materialSelector.welcomeTitle": "Quel matériau allez-vous usiner ?",
@@ -397,12 +397,9 @@
   "jobs.new": "Nouveau travail",
   "jobs.prices": "Inclure les informations tarifaires",
   "pipe.verify": "Comparez la valeur du champ 8 au marquage laser. Contrôlez le premier filetage avec un tampon fileté avant de lancer la production.",
-  "pipe.taperVerify": "Utilisez le diamètre du catalogue indiqué dans le champ 8 comme valeur initiale. Contrôlez le premier filetage avec un tampon fileté avant de lancer la production.",
-  "pipe.tooth": "De la pointe à la dernière dent complète côté queue (mm)",
-  "pipe.gauge": "Profondeur du plan de jauge depuis la face (mm)",
-  "pipe.measure": "Vérifiez la position de la dent de référence et la profondeur du plan de jauge. Saisissez à nouveau ces valeurs à l’ouverture d’un travail.",
+  "pipe.taperDiameter": "Vérifiez que le diamètre du champ 4 correspond à la profondeur d’engagement de la dent.",
+  "pipe.gauge": "Contrôlez le premier filetage avec un tampon fileté avant de lancer la production.",
   "pipe.estimate": "Données de coupe estimées. Vérifiez les dimensions de l’outil avant l’usinage.",
   "pipe.catalogue": "Sélectionnez une fraise à profil complet adaptée dans le catalogue pour générer le programme CNC.",
-  "pipe.legacy": "Cette dimension n’est plus prise en charge. Sélectionnez une dimension de filetage normalisée.",
-  "pipe.program": "Diamètre de programmation à la dent de référence"
+  "pipe.legacy": "Cette dimension n’est plus prise en charge. Sélectionnez une dimension de filetage normalisée."
 }

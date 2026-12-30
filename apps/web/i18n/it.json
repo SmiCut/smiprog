@@ -185,7 +185,7 @@
   "info.inserts.title": "Frese a filettare ad inserti intercambiabili",
   "info.inserts.body": "Selezionare le dimensioni personalizzate dell’utensile e inserire il diametro di taglio del corpo fresa, la lunghezza tagliente dell’inserto e il numero di inserti. Se necessario, SmiProg esegue l’intera lunghezza del filetto in più passate assiali. Verificare il programma generato prima della lavorazione.",
   "info.taperedThreads.title": "Filettature coniche",
-  "info.taperedThreads.body": "Il campo 4 indica il diametro del filetto sul piano di misura. Il valore iniziale del campo 8 è il diametro di catalogo della fresa in corrispondenza dell’ultimo dente completo vicino al codolo. SmiProg calcola il diametro di programmazione in quel punto.",
+  "info.taperedThreads.body": "Per NPT, NPTF e Rc (BSPT), SmiProg usa direttamente il valore del campo 4 senza correzione di profondità. Inserire il diametro del filetto nel punto in cui lavora il dente della fresa più vicino al codolo. Il campo 8 indica il diametro della fresa in corrispondenza di quel dente.",
   "info.warning.title": "Avviso",
   "info.warning.body": "I dati di taglio in SmiProg sono dati di avvio consigliati. Molti fattori possono richiedere regolazioni, tra cui il materiale del pezzo, la stabilità della macchina, il fissaggio, la configurazione dell'utensile, il refrigerante e l'evacuazione dei trucioli. SmiCut non si assume la responsabilità per danni causati dall'utilizzo del programma CNC o dei dati di taglio consigliati dal software.",
   "materialSelector.welcomeTitle": "Quale materiale vuoi lavorare?",
@@ -397,12 +397,9 @@
   "jobs.new": "Nuova lavorazione",
   "jobs.prices": "Includi informazioni sui prezzi",
   "pipe.verify": "Confrontare il valore nel campo 8 con la marcatura laser. Controllare la prima filettatura con un tampone filettato prima di avviare la produzione.",
-  "pipe.taperVerify": "Usare il diametro di catalogo nel campo 8 come valore iniziale. Controllare la prima filettatura con un tampone filettato prima di avviare la produzione.",
-  "pipe.tooth": "Dalla punta all’ultimo dente completo vicino al codolo (mm)",
-  "pipe.gauge": "Profondità del piano di misura dalla faccia frontale (mm)",
-  "pipe.measure": "Verificare la posizione del dente di riferimento e la profondità del piano di misura. Reinserire questi valori all’apertura di un lavoro.",
+  "pipe.taperDiameter": "Verificare che il diametro nel campo 4 corrisponda alla profondità di impegno del dente.",
+  "pipe.gauge": "Controllare la prima filettatura con un tampone filettato prima di avviare la produzione.",
   "pipe.estimate": "Dati di taglio stimati. Verificare le dimensioni dell’utensile prima della lavorazione.",
   "pipe.catalogue": "Selezionare dal catalogo una fresa a profilo completo adatta per generare il programma CNC.",
-  "pipe.legacy": "Questa dimensione non è più supportata. Selezionare una dimensione di filettatura standard.",
-  "pipe.program": "Diametro di programmazione al dente di riferimento"
+  "pipe.legacy": "Questa dimensione non è più supportata. Selezionare una dimensione di filettatura standard."
 }

@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Da ponta ao último dente completo junto à haste (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Profundidade do plano de referência a partir da face (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Introduza o comprimento da rosca para gerar o programa CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Roscas cónicas</h2>
-                <p data-i18n="info.taperedThreads.body">O campo 4 indica o diâmetro da rosca no plano de referência. O valor inicial do campo 8 é o diâmetro de catálogo da fresa no último dente completo junto à haste. O SmiProg calcula o diâmetro de programação nesse dente.</p>
+                <p data-i18n="info.taperedThreads.body">Para roscas NPT, NPTF e Rc (BSPT), o SmiProg utiliza diretamente o valor do campo 4, sem correção de profundidade. Introduza o diâmetro da rosca no ponto em que corta o dente da fresa mais próximo da haste. O campo 8 indica o diâmetro da fresa nesse dente.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Aviso" data-i18n-aria-label="aria.warning">

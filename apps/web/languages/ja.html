@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">工具先端からシャンクに最も近い最後の完全ねじ山までの距離 (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">端面からゲージ平面までの深さ (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="CNCプログラムを生成するには、入力値を修正してください。" data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">テーパーねじ</h2>
-                <p data-i18n="info.taperedThreads.body">入力欄4はゲージ平面でのねじ径を示します。入力欄8の初期値は、シャンクに最も近い最後の完全刃でのカタログ径です。SmiProgはこの刃の位置でプログラミング径を計算します。</p>
+                <p data-i18n="info.taperedThreads.body">NPT、NPTF、Rc（BSPT）では、SmiProgは深さ補正を行わず、入力欄4の値をそのまま使用します。シャンクに最も近い刃が切削する位置でのねじ径を入力してください。入力欄8はその刃の位置での工具径です。</p>
               </article>
 
               <article class="spg-info-warning" aria-label="警告" data-i18n-aria-label="aria.warning">

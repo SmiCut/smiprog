@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">De la pointe à la dernière dent complète côté queue (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Profondeur du plan de jauge depuis la face (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Corrigez les entrées pour générer un programme CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Filetages coniques</h2>
-                <p data-i18n="info.taperedThreads.body">Le champ 4 indique le diamètre du filetage dans le plan de jauge. La valeur initiale du champ 8 est le diamètre de la fraise indiqué au catalogue pour la dernière dent complète côté queue. SmiProg calcule le diamètre de programmation au niveau de cette dent.</p>
+                <p data-i18n="info.taperedThreads.body">Pour les filetages NPT, NPTF et Rc (BSPT), SmiProg utilise directement la valeur du champ 4 sans correction de profondeur. Saisissez le diamètre du filetage au point où la dent de la fraise la plus proche de la queue entre en prise. Le champ 8 indique le diamètre de la fraise au niveau de cette dent.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Avertissement" data-i18n-aria-label="aria.warning">

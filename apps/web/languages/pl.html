@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Od końca frezu do ostatniego pełnego zęba przy chwycie (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Głębokość płaszczyzny pomiarowej od czoła (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Skoryguj dane wejściowe, aby wygenerować program CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Gwinty stożkowe</h2>
-                <p data-i18n="info.taperedThreads.body">Pole 4 pokazuje średnicę gwintu w płaszczyźnie pomiarowej. Wartość początkowa w polu 8 to średnica katalogowa frezu na ostatnim pełnym zębie najbliżej chwytu. SmiProg oblicza średnicę do programowania w miejscu tego zęba.</p>
+                <p data-i18n="info.taperedThreads.body">Dla gwintów NPT, NPTF i Rc (BSPT) SmiProg używa wartości z pola 4 bezpośrednio, bez korekty głębokości. Podaj średnicę gwintu w miejscu, w którym skrawa ząb frezu położony najbliżej chwytu. Pole 8 określa średnicę frezu na tym zębie.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Ostrzeżenie" data-i18n-aria-label="aria.warning">

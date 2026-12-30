@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Od špičky k poslednímu úplnému zubu u stopky (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Hloubka měřicí roviny od čela (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Pro vytvoření CNC programu opravte zadané hodnoty." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Kuželové závity</h2>
-                <p data-i18n="info.taperedThreads.body">Pole 4 zobrazuje průměr závitu v měřicí rovině. Výchozí hodnotou v poli 8 je katalogový průměr frézy na posledním úplném zubu nejblíže stopce. SmiProg vypočítá programovací průměr v místě tohoto zubu.</p>
+                <p data-i18n="info.taperedThreads.body">U závitů NPT, NPTF a Rc (BSPT) používá SmiProg hodnotu z pole 4 přímo, bez korekce hloubky. Zadejte průměr závitu v místě záběru zubu frézy nejblíže stopce. Pole 8 udává průměr frézy u tohoto zubu.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Varování" data-i18n-aria-label="aria.warning">

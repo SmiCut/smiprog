@@ -185,7 +185,7 @@
   "info.inserts.title": "Gevindfræsere med vendeskær",
   "info.inserts.body": "Vælg brugerdefinerede værktøjsdimensioner, og angiv fræserkroppens skærediameter, vendeskærets skærekantslængde og antal skær. Ved behov udfører SmiProg hele gevindlængden i flere aksiale gennemløb. Kontrollér det genererede program før bearbejdning.",
   "info.taperedThreads.title": "Koniske gevind",
-  "info.taperedThreads.body": "Felt 4 viser gevinddiameteren i måleplanet. Startværdien i felt 8 er fræserens katalogdiameter ved den sidste hele tand nærmest skaftet. SmiProg beregner programmeringsdiameteren ved denne tand.",
+  "info.taperedThreads.body": "Ved NPT, NPTF og Rc (BSPT) bruger SmiProg værdien i felt 4 direkte uden dybdekorrektion. Angiv gevinddiameteren dér, hvor fræsertanden nærmest skaftet går i indgreb. Felt 8 angiver fræserens diameter ved denne tand.",
   "info.warning.title": "Advarsel",
   "info.warning.body": "Skæredataene i SmiProg er anbefalede startværdier. Mange faktorer kan kræve justeringer, herunder emnemateriale, maskinstabilitet, opspænding, værktøjsudrustning, køling og spånafgang. SmiCut påtager sig intet ansvar for skader som følge af brug af CNC-programmet eller de skæredata, softwaren anbefaler.",
   "materialSelector.welcomeTitle": "Hvilket materiale skal du bearbejde?",
@@ -397,12 +397,9 @@
   "jobs.new": "Nyt job",
   "jobs.prices": "Medtag prisoplysninger",
   "pipe.verify": "Sammenlign værdien i felt 8 med lasermærkningen. Kontrollér det første gevind med en gevinddorn før produktion.",
-  "pipe.taperVerify": "Brug katalogdiameteren i felt 8 som udgangspunkt. Kontrollér det første gevind med en gevinddorn før produktion.",
-  "pipe.tooth": "Fra spidsen til sidste hele tand nærmest skaftet (mm)",
-  "pipe.gauge": "Måleplanets dybde fra endefladen (mm)",
-  "pipe.measure": "Kontrollér referencetandens position og måleplanets dybde. Indtast værdierne igen, når du åbner et job.",
+  "pipe.taperDiameter": "Kontrollér, at gevinddiameteren i felt 4 gælder i indgrebsdybden.",
+  "pipe.gauge": "Kontrollér det første gevind med en gevinddorn før produktion.",
   "pipe.estimate": "Anslåede skæredata. Kontrollér værktøjets mål før bearbejdning.",
   "pipe.catalogue": "Vælg en passende fuldprofilfræser i kataloget for at oprette CNC-programmet.",
-  "pipe.legacy": "Denne størrelse understøttes ikke længere. Vælg en standardgevindstørrelse.",
-  "pipe.program": "Programmeringsdiameter ved referencetanden"
+  "pipe.legacy": "Denne størrelse understøttes ikke længere. Vælg en standardgevindstørrelse."
 }

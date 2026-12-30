@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">공구 끝에서 생크에 가장 가까운 마지막 완전 나사산까지의 거리 (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">단면에서 게이지 평면까지의 깊이 (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="CNC 프로그램을 생성하려면 입력값을 수정하십시오." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">테이퍼 나사</h2>
-                <p data-i18n="info.taperedThreads.body">4번 입력란에는 게이지 평면에서의 나사 직경이 표시됩니다. 8번 입력란의 초기값은 생크에 가장 가까운 마지막 완전한 날에서 측정한 카탈로그 직경입니다. SmiProg는 이 날의 위치에서 프로그래밍 직경을 계산합니다.</p>
+                <p data-i18n="info.taperedThreads.body">NPT, NPTF 및 Rc(BSPT)의 경우 SmiProg는 깊이 보정 없이 4번 입력란의 값을 그대로 사용합니다. 생크에 가장 가까운 날이 절삭하는 위치의 나사 직경을 입력하세요. 8번 입력란은 해당 날의 위치에서 측정한 커터 직경입니다.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="경고" data-i18n-aria-label="aria.warning">

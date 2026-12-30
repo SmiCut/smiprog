@@ -310,7 +310,7 @@
       // Keep full precision for depth, motion and feed calculations.
       const major = pipeMajor(id, tpi, target, stock);
       return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target, major,
-        diameter:round(major,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
+        diameter:round(major,3), tapered:id !== "npsf"});
     }));
   }
 
@@ -323,10 +323,12 @@
   }
 
   function pipeSetup(raw, input, tool, size) {
-    const tooth = optionalNumber(raw.referenceTooth);
-    const gauge = raw.gaugeDepth === undefined ? size.gauge : optionalNumber(raw.gaugeDepth);
-    // On a taper, estimates use the gauge plane until the tooth is located.
-    const pipe = {size, estimate:true, error:"pipe.measure", programDiameter:size.major};
+    // Excel CNC!C14 is the thread diameter at engagement, not the stock
+    // diameter used to identify a nominal pipe size in old jobs.
+    const programDiameter = size.tapered
+      ? (raw.programDiameter === undefined ? size.diameter : toNumber(raw.programDiameter, 0))
+      : size.major;
+    const pipe = {size, estimate:true, error:"pipe.catalogue", programDiameter};
     if (!tool) return pipe;
     const expectedType = size.tapered ? 4 : 1;
     const variant = (input.processId === "lathe-live-tool" ? "lathe" : "milling") +
@@ -334,19 +336,9 @@
     if (tool.isCustom || raw.customTool || tool.typeCode !== expectedType ||
         (input.programVariant && input.programVariant !== "auto" && !input.programVariant.startsWith(variant)) ||
         (input.selectedToolId && String(tool.id) !== String(input.selectedToolId))) {
-      return {...pipe, error:"pipe.catalogue"};
+      return pipe;
     }
-    if (size.tapered && !(tooth > 0 && tooth <= tool.cuttingEdgeLength &&
-        gauge !== null && gauge >= 0 && gauge < input.threadLength)) return pipe;
-    // Depth is positive into the part. This is the final pass at the first
-    // right-hand cardinal point. The post handles pass offsets and reversal.
-    const depth = size.tapered ? input.threadLength - tooth - round(input.programPitch / 8, 3) : 0;
-    const reduction = size.tapered ? (depth - gauge) / 16 : 0;
-    // Use field 8 once. For a taper the catalogue diameter refers to the
-    // last full tooth near the shank. NPSF uses the marked diameter.
-    return {size, estimate:false, error:null,
-      referenceTooth:size.tapered ? tooth : null, gaugeDepth:size.tapered ? gauge : null,
-      programDiameter:size.major - reduction, workPitch:size.target - reduction};
+    return {...pipe, estimate:false, error:null};
   }
 
   // This article has conflicting catalogue dimensions. The same restriction
@@ -717,21 +709,36 @@
     const left = isLeftHandThread(input);
     const pitch = input.threadProfileId === "m" ? input.pitch : 25.4 / input.pitch;
     const leadZ = round(getProgramPitch(input) / 8, 3) * (left ? -1 : 1);
-    const baseRadius = (diameter - tool.cutterDiameter) / 2 + flankShift / 32;
     const passFeed = Math.round(data.feedAtThreadDiameter * (diameter - tool.cutterDiameter) / diameter);
-    // A 1:16 diameter taper changes the radius by 1:32. Round the midpoint
-    // and half the change separately so both ends and the total change stay
-    // within 0.001 mm. Keep all cardinal radii on that same 0.002 mm grid
-    // so every half-chord I/J is an integral micrometre on both posts.
-    const midpoint = round(baseRadius + pitch / 64, 3);
-    const halfChange = round(pitch / 64, 3);
-    const lower = round(midpoint - halfChange, 3);
+    // For a named pipe thread match Excel's *programmed* radii (AV57, FH16).
+    // Keep the independent 1.6 Z and arc-closure fixes. Forced templates
+    // on other profiles retain their reviewed, continuous 1:16 geometry.
+    const pipeTaper = pipeTables[input.threadProfileId]?.[0]?.tapered;
+    let radii;
+    if (pipeTaper) {
+      // Remove binary subtraction noise before rounding a half micrometre
+      // in the lead (e.g. Excel rounds (16.662 − 8) / 4 to 2.166).
+      const deltaMicrons = round((diameter - tool.cutterDiameter) * 1000, 8);
+      const lower = 2 * Math.round(deltaMicrons / 4) / 1000;
+      const step = round(Math.tan(1.783 * Math.PI / 180) * getProgramPitch(input) / 4, 3);
+      // Each 90° arc needs an integral number of micrometres in both I and J.
+      // Round opposite odd stations in opposite directions, preserving the
+      // start, midpoint and end exactly, with at most 1 µm per intermediate.
+      const first = 2 * round(step / 2, 3);
+      radii = [0, first, 2 * step, 4 * step - first, 4 * step].map(rise => lower + rise);
+    } else {
+      const baseRadius = (diameter - tool.cutterDiameter) / 2 + flankShift / 32;
+      const midpoint = round(baseRadius + pitch / 64, 3);
+      const halfChange = round(pitch / 64, 3);
+      const lower = round(midpoint - halfChange, 3);
+      radii = [lower, ...[1,2,3].map(k => lower + 2 * round((baseRadius + pitch * k / 128 - lower) / 2, 3)),
+        midpoint + halfChange];
+    }
     const points = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 0]].map(([x, y], index) => {
       // Reverse the same axial stations on the downward left-hand orbit.
       const station = left ? 4 - index : index;
       const z = pitch * station / 4;
-      const radius = station === 0 ? lower : station === 4 ? midpoint + halfChange
-        : lower + 2 * round((baseRadius + z / 32 - lower) / 2, 3);
+      const radius = radii[station];
       return { x: x * radius, y: y * radius, z: round(z, 3) };
     });
     // Split any odd micrometre between the straight and circular lead.
@@ -1553,7 +1560,9 @@
       errors.push("Enter a valid feed per tooth.");
     }
 
-    if (!tool) {
+    // Stock OD identifies the catalogue row. A smaller diameter entered in
+    // field 4 must still accommodate the selected cutter at engagement.
+    if (!tool || (size?.tapered && !tool.isCustom && normalizedInput.diameter < tool.minThreadDiameter)) {
       errors.push("No matching tool was found for the selected input.");
     }
 

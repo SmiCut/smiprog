@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Gewindelänge (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Gewindelänge" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Gewindelänge" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Von der Spitze bis zum letzten vollen Zahn am Schaft (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Tiefe der Messebene ab Stirnfläche (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Korrigieren Sie die Eingaben, um ein CNC-Programm zu generieren." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Gewindelänge (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Geschätzte Schnittdaten. Prüfen Sie die Werkzeugmaße vor der Bearbeitung.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Maschinenkosten pro Stunde (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Korrekter Gewindedurchmesser</h2>
-                <p data-i18n="info.correctThreadDiameter.body">Bei SmiCut-Gewindefräsern wird der Flankendurchmesser optisch gemessen und der theoretische Außendurchmesser auf jedem Werkzeug lasermarkiert. Geben Sie dieses Maß als Fräserdurchmesser in SmiProg ein, um möglichst schon beim ersten Schnitt den richtigen Gewindedurchmesser zu erzielen. Weitere Korrekturen können Sie in SmiProg oder über die Werkzeugkorrektur der Steuerung vornehmen.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Ist der Durchmesser auf Ihrem SmiCut-Gewindefräser per Laser markiert, geben Sie ihn in Feld 8 ein. Dieser theoretische Außendurchmesser basiert auf der optischen Messung des Flankendurchmessers des Fräsers. Passen Sie bei Bedarf den Wert in SmiProg oder die Werkzeugkorrektur an der Maschine an.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Konische Gewinde</h2>
-                <p data-i18n="info.taperedThreads.body">Bei kegeligem Gewinde bezieht sich der Fräserdurchmesser auf den letzten vollständigen Gewindegang nahe dem Schaft. Geben Sie den Gewindedurchmesser an dieser Position ein, um ein korrektes CNC-Programm zu erhalten.</p>
+                <p data-i18n="info.taperedThreads.body">Feld 4 zeigt den Gewindedurchmesser in der Messebene. Der Ausgangswert in Feld 8 ist der Katalogdurchmesser des Fräsers am letzten vollen Zahn vor dem Schaft. SmiProg berechnet den Programmierdurchmesser an diesem Zahn.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Warnung" data-i18n-aria-label="aria.warning">

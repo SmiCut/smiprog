@@ -21,9 +21,11 @@
 
   function translatedError(message) {
     if (message.startsWith("pipe.")) return uiText(message);
-    if (message.startsWith("The laser-marked diameter cannot exceed")) {
+    if (message.startsWith("The laser-marked diameter cannot exceed") ||
+        message.startsWith("The cutter diameter cannot exceed")) {
       const limit = message.match(/\(([^)]+)\)/);
-      return uiText("error.marked") + (limit ? ` (${limit[1]})` : "");
+      const key = message.startsWith("The cutter") ? "error.catalogueDiameter" : "error.marked";
+      return uiText(key) + (limit ? ` (${limit[1]})` : "");
     }
     const keys = {
       "A radial pass is too small for this cutter or produces zero feed. Use fewer radial passes, a smaller cutter, or suitable cutting data.": "error.geometry",
@@ -1155,8 +1157,6 @@
   function updatePitchField(controls = getMainThreadControls()) {
     const nextMode = getPitchMode(controls.threadProfile.value);
     const pipe = core.pipeTables[controls.threadProfile.value];
-    document.querySelector('label[for="'+controls.diameter.id+'"] [data-i18n]').textContent =
-      pipe ? uiText("pipe.target") + " (mm)" : uiText("field.threadDiameter");
     if (controls.diameter === elements.compareDiameter) document.getElementById("spg-compare-pipe").hidden = !pipe;
     if (nextMode === "tpi") {
       controls.pitchLabelText.textContent = uiText("field.threadsPerInch", "Threads per inch");
@@ -1202,7 +1202,7 @@
     return Number.isFinite(value) ? value : 0;
   }
 
-  const pipeFields = Object.fromEntries(["setup","cutter","tooth","gauge","status"].map(key =>
+  const pipeFields = Object.fromEntries(["setup","tooth","gauge","status"].map(key =>
     [key, document.getElementById("spg-pipe-" + key)]));
   let pipeContext = null;
   function updatePipeMeasurements() {
@@ -1210,7 +1210,7 @@
     const context = size?.stock && !isCustomToolSelected()
       ? [size.label, elements.tool.value, elements.markedDiameter.value].join("|") : "";
     if (pipeContext !== context) {
-      pipeFields.cutter.value = pipeFields.tooth.value = "";
+      pipeFields.tooth.value = "";
       pipeFields.gauge.value = size?.tapered ? String(Number(size.gauge.toFixed(6))) : "";
       pipeContext = context;
     }
@@ -1218,23 +1218,24 @@
     pipeFields.tooth.parentElement.hidden = pipeFields.gauge.parentElement.hidden = !size?.tapered;
   }
 
+  function isTaperedProfile(profile) {
+    return Boolean(core.pipeTables[profile]?.[0]?.tapered);
+  }
+
   function pipeFacts(compare) {
     if (compare) return core.pipeTables[elements.compareThreadProfile.value] ? [[uiText("pipe.estimate"),""]] : [];
     const pipe = currentResult?.pipe;
     if (!pipe) return [];
     if (pipe.estimate) return [[uiText("pipe.estimate"),""]];
-    const rows = [["pipe.cutter",pipe.cutterPitchDiameter]];
-    if (pipe.size.tapered) rows.push(["pipe.tooth",pipe.referenceTooth],["pipe.gauge",pipe.gaugeDepth]);
+    if (!pipe.size.tapered) return [[uiText("pipe.verify"),""]];
+    const rows = [["pipe.tooth",pipe.referenceTooth],["pipe.gauge",pipe.gaugeDepth]];
     return [...rows.map(([key,n]) => [uiText(key),formatCopyInputNumber(n,6)]),
-      [uiText("pipe.program"),formatCopyInputNumber(pipe.programDiameter,5)+" mm"]];
+      [uiText("pipe.program"),formatCopyInputNumber(pipe.programDiameter,3)+" mm"],
+      [uiText("pipe.taperVerify"),""]];
   }
 
   function pipeCopy(compare) {
     return pipeFacts(compare).map(([label,value]) => value ? label + ": " + value : label);
-  }
-
-  function diameterLabel(profile) {
-    return uiText(core.pipeTables[profile] ? "pipe.target" : "thread.diameter");
   }
 
   function getInput() {
@@ -1249,7 +1250,6 @@
       ...(core.pipeTables[elements.threadProfile.value] ? {
         pipeSize: getSelectedThreadSize()?.label || "",
         customTool: customToolSelected,
-        cutterPitchDiameter: pipeFields.cutter.value,
         referenceTooth: pipeFields.tooth.value,
         gaugeDepth: pipeFields.gauge.value
       } : {}),
@@ -1271,6 +1271,32 @@
     };
   }
 
+  function lengthWarning(input, controls) {
+    const limit = core.threadLengthLimit(data, input);
+    if (!limit || !controls.threadSize.value) return null;
+    const unit = getPitchMode(controls.threadProfile.value) === "tpi" ? "TPI" : "mm";
+    const size = getSelectedThreadSize(controls)?.label ||
+      `${getSelectedText(controls.threadProfile)} · Ø${formatCopyInputNumber(input.diameter, 6)} mm × ${formatCopyInputNumber(input.pitch, 6)} ${unit}`;
+    const max = formatDimension(limit.max);
+    return {
+      tools: limit.tools,
+      option: i18n.format("tool.maxThreadLength", { max }),
+      message: i18n.format("note.threadTooLong", {
+        size, max, count: limit.tools.length, length: formatCopyInputNumber(input.threadLength, 12)
+      })
+    };
+  }
+
+  function describeLengthError(input, note, warning) {
+    if (warning) {
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", note.id);
+    } else {
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+    }
+  }
+
   function updateToolOptions(candidates, selectedToolId, options) {
     const needsThreadLength = options && options.needsThreadLength;
     const requestedId = String(selectedToolId || "");
@@ -1283,7 +1309,7 @@
       return elements.tool.value;
     }
     if (!candidates.length) {
-      elements.tool.appendChild(option("", uiText("tool.noMatchingTool", "No matching tool"), !customSelected));
+      elements.tool.appendChild(option("", options?.warning?.option || uiText("tool.noMatchingTool", "No matching tool"), !customSelected));
       elements.tool.appendChild(option(CUSTOM_TOOL_ID, uiText("tool.customDimensions", "➜ Custom tool dimensions"), customSelected));
       elements.tool.value = customSelected ? CUSTOM_TOOL_ID : "";
       updateCustomToolVisibility();
@@ -1314,12 +1340,11 @@
     }
     const hasTool = Boolean(result.input.threadLength && result.tool);
     const article = normalizeArticleCode(result.tool && result.tool.description).toUpperCase();
-    const unmarkedDiameter = hasTool && (
-      [4, 5, 6].includes(Number(result.tool.threadProfileCode)) || article.startsWith("NS")
-    );
-    document.getElementById("spg-marked-diameter-help").textContent = unmarkedDiameter
-      ? uiText("tool.adjustDiameter")
-      : uiText("tool.markedHelp");
+    const help = document.getElementById("spg-marked-diameter-help");
+    const tapered = isTaperedProfile(elements.threadProfile.value);
+    help.dataset.i18n = tapered ? "tool.taperHelp"
+      : hasTool && article.startsWith("NS") ? "tool.adjustDiameter" : "tool.markedHelp";
+    help.textContent = uiText(help.dataset.i18n);
     const threadMillType = hasTool ? getThreadMillType(result.tool) : "-";
     const summaryLayout = document.createElement("div");
     summaryLayout.className = "spg-tool-summary-layout";
@@ -1467,7 +1492,7 @@
 
     const hasCandidates = candidates.length > 0;
     if (!hasCandidates) {
-      controls.tool.appendChild(option("", uiText("tool.noMatchingTool", "No matching tool"), !customSelected));
+      controls.tool.appendChild(option("", options?.warning?.option || uiText("tool.noMatchingTool", "No matching tool"), !customSelected));
       controls.tool.appendChild(option(CUSTOM_TOOL_ID, uiText("tool.customDimensions", "➜ Custom tool dimensions"), customSelected));
       controls.tool.value = customSelected ? CUSTOM_TOOL_ID : "";
       return controls.tool.value;
@@ -1981,15 +2006,16 @@
     elements.costData.appendChild(wrapper);
   }
 
-  function renderCompareError(resultA, resultB) {
-    const errorsA = resultA && resultA.errors && resultA.errors.length ? resultA.errors.map(translatedError).join(" ") : "";
-    const errorsB = resultB && resultB.errors && resultB.errors.length ? resultB.errors.map(translatedError).join(" ") : "";
-    if (!errorsA && !errorsB) return false;
-    const messages = [];
-    if (errorsA) messages.push(`${uiText("field.toolA")}: ${errorsA}`);
-    if (errorsB) messages.push(`${uiText("field.toolB")}: ${errorsB}`);
+  function renderCompareError(resultA, resultB, warning) {
+    // Both tools share the thread length. Show its warning once and keep
+    // independent errors (prices, custom dimensions, missing articles).
+    const messages = warning ? [warning.message] : [];
+    for (const [name, result] of [["field.toolA", resultA], ["field.toolB", resultB]]) {
+      const errors = result.errors.map(translatedError)
+        .filter(error => !warning || error !== uiText("error.noTool"));
+      if (errors.length) messages.push(`${uiText(name)}: ${errors.join(" ")}`);
+    }
     elements.compareSummary.textContent = messages.join(" ");
-    return false;
   }
 
   function renderCompareSummary(resultA, resultB) {
@@ -2114,9 +2140,13 @@
     const operationInput = getCompareOperationInput();
     const needsThreadLength = !hasCompareThreadLengthInput();
     const candidates = needsThreadLength ? [] : core.filterTools(data, operationInput);
-    updateCompareToolOptions(candidates, { needsThreadLength });
-    const missingA = resolveJobArticle("a", candidates, elements.compareToolA);
-    const missingB = resolveJobArticle("b", candidates, elements.compareToolB);
+    const warning = needsThreadLength || candidates.length ? null : lengthWarning(operationInput, getCompareThreadControls());
+    updateCompareToolOptions(candidates, { needsThreadLength, warning });
+    const missingA = resolveJobArticle("a", candidates, elements.compareToolA, warning);
+    const missingB = resolveJobArticle("b", candidates, elements.compareToolB, warning);
+    const showLimit = warning && ((!missingA && elements.compareToolA.value !== CUSTOM_TOOL_ID) ||
+      (!missingB && elements.compareToolB.value !== CUSTOM_TOOL_ID));
+    describeLengthError(elements.compareThreadLength, elements.compareSummary, showLimit);
 
     if (needsThreadLength) {
       elements.compareSummary.textContent = uiText("compare.enterThreadLength", "Enter thread length to compare tools.");
@@ -2146,7 +2176,7 @@
     updateCompareToolMeta("a", candidates, resultA);
     updateCompareToolMeta("b", candidates, resultB);
 
-    renderCompareError(resultA, resultB);
+    renderCompareError(resultA, resultB, showLimit ? warning : null);
     currentCompareResults = { resultA, resultB };
     if (!elements.compareSummary.textContent) renderCompareSummary(resultA, resultB);
     renderCompareResultTable(resultA, resultB);
@@ -2226,7 +2256,7 @@
       `${uiText("copy.material")}: ${getSelectedText(elements.compareMaterial)}`,
       `${uiText("thread.profile")}: ${getSelectedText(elements.compareThreadProfile)}`,
       `${uiText("thread.size")}: ${getSelectedText(elements.compareThreadSize)}`,
-      `${diameterLabel(elements.compareThreadProfile.value)}: ${formatCopyInputNumber(elements.compareDiameter.value, 3)} mm`,
+      `${uiText("thread.diameter")}: ${formatCopyInputNumber(elements.compareDiameter.value, 3)} mm`,
       ...pipeCopy(true),
       `${pitchCopy.label}: ${pitchCopy.value}`,
       `${uiText("thread.length")}: ${formatCopyInputNumber(elements.compareThreadLength.value, 3)} mm`,
@@ -2250,13 +2280,19 @@
     return lines.join("\n");
   }
 
-  function renderProgram(result) {
+  function renderProgram(result, warning) {
     if (!result.input.threadLength) {
       elements.cncProgram.value = "";
       elements.cncProgram.style.setProperty("height", "198px", "important");
       return;
     }
-    elements.cncProgram.value = result.canGenerateCncProgram ? result.cncProgram.join("\n") : result.cncProgram.map(translatedError).join("\n");
+    if (result.canGenerateCncProgram) {
+      elements.cncProgram.value = result.cncProgram.join("\n");
+    } else if (warning) {
+      elements.cncProgram.value = [uiText("cnc.unavailable"), warning.option].join("\n");
+    } else {
+      elements.cncProgram.value = result.cncProgram.map(translatedError).join("\n");
+    }
     const lineHeightPx = 19;
     const targetHeight = Math.min(560, Math.max(198, 42 + (result.cncProgram.length * lineHeightPx)));
     elements.cncProgram.style.setProperty("height", `${targetHeight}px`, "important");
@@ -2290,10 +2326,13 @@
     const input = getInput();
     const needsThreadLength = !hasThreadLengthInput();
     const preCandidates = needsThreadLength ? [] : core.filterTools(data, input);
+    const warning = needsThreadLength || preCandidates.length ? null : lengthWarning(input, getMainThreadControls());
     if (!options || !options.keepTool) {
-      updateToolOptions(preCandidates, input.selectedToolId, { needsThreadLength });
+      updateToolOptions(preCandidates, input.selectedToolId, { needsThreadLength, warning });
     }
-    const missing = resolveJobArticle("main", preCandidates, elements.tool);
+    const missing = resolveJobArticle("main", preCandidates, elements.tool, warning);
+    const showLimit = warning && !missing && !isCustomToolSelected();
+    describeLengthError(elements.threadLength, elements.note, showLimit);
     if (!isCustomToolSelected()) {
       const selected = preCandidates.find(tool => String(tool.id) === elements.tool.value);
       const nextId = selected ? String(selected.id) : "";
@@ -2318,17 +2357,17 @@
     elements.copyCnc.disabled = !result.canGenerateCncProgram;
     currentResult = result;
     pipeFields.status.textContent = result.pipe && result.cuttingData
-      ? pipeCopy(false).at(-1) : "";
-    pipeFields.cutter.parentElement.hidden = result.pipe?.error === "pipe.catalogue";
-    if (pipeFields.cutter.parentElement.hidden) {
+      ? pipeCopy(false).slice(-2).join(" · ") : "";
+    if (result.pipe?.error === "pipe.catalogue") {
       pipeFields.tooth.parentElement.hidden = pipeFields.gauge.parentElement.hidden = true;
     }
     renderTool(result);
     renderCuttingData(result);
-    renderProgram(result);
+    renderProgram(result, showLimit ? warning : null);
     renderCostData(result);
-    updateNote(result);
-    if (missing || incomplete) setNote(result.errors[0]);
+    if (showLimit) setNote(warning.message);
+    else if (missing || incomplete) setNote(result.errors[0]);
+    else updateNote(result);
   }
 
   function buildCuttingDataCopyText() {
@@ -2350,7 +2389,7 @@
       `${uiText("copy.material")}: ${getSelectedText(elements.material)}`,
       `${uiText("thread.profile")}: ${getSelectedText(elements.threadProfile)}`,
       `${uiText("thread.size")}: ${getSelectedText(elements.threadSize)}`,
-      `${diameterLabel(elements.threadProfile.value)}: ${formatCopyInputNumber(elements.diameter.value, 3)} mm`,
+      `${uiText("thread.diameter")}: ${formatCopyInputNumber(elements.diameter.value, 3)} mm`,
       ...pipeCopy(false),
       `${pitchLabel}: ${threadPitchText}`,
       `${uiText("thread.length")}: ${formatCopyInputNumber(elements.threadLength.value, 3)} mm`,
@@ -2664,7 +2703,7 @@
       recalculate({ keepTool: true });
     });
     elements.copyCuttingData.addEventListener("click", copyCuttingData);
-    for (const field of [pipeFields.cutter,pipeFields.tooth,pipeFields.gauge]) {
+    for (const field of [pipeFields.tooth,pipeFields.gauge]) {
       field.addEventListener("input", () => recalculate({keepTool:true}));
     }
     elements.copyCnc.addEventListener("click", copyCncProgram);
@@ -2731,7 +2770,7 @@
       const [material,profile,size,dia,pitch,length]=fields;
       const pitchText = pitch.value+(getPitchMode(profile.value)==='tpi'?' TPI':' mm');
       const details = facts([[uiText('copy.material'),name(material)],[uiText('thread.profile'),name(profile)]], 'thread-description')
-        + facts([[uiText('thread.size'),name(size)],[diameterLabel(profile.value),dia.value+' mm'],[uiText('thread.pitch'),pitchText],[uiText('thread.length'),length.value+' mm']], 'thread-dimensions');
+        + facts([[uiText('thread.size'),name(size)],[uiText("thread.diameter"),dia.value+' mm'],[uiText('thread.pitch'),pitchText],[uiText('thread.length'),length.value+' mm']], 'thread-dimensions');
       const measurements = pipeFacts(compare);
       return section(uiText('thread.title'),details + (measurements.length ? facts(measurements,'thread-dimensions') : ''));
     }
@@ -2934,7 +2973,6 @@
     updateThreadSizeOptions(undefined, getCompareThreadControls());
     applyThreadSizeSelection();
     applyThreadSizeSelection(getCompareThreadControls());
-    elements.threadLength.value = "12";
     bindEvents();
     initMaterialSelector();
     recalculate();
@@ -3302,7 +3340,7 @@
   // File articles are catalogue descriptions. Never substitute the first candidate for a missing one.
   let jobCurrency = '', jobArticles = {}, jobIsolated = false, jobHand = 'right', jobView = 'milling';
   const jobRoot = document.getElementById('smiprog-app');
-  function resolveJobArticle(side, candidates, select) {
+  function resolveJobArticle(side, candidates, select, warning) {
     const article = jobArticles[side];
     if (!article) return false;
     const found = candidates.find(t=>t.description===article);
@@ -3321,6 +3359,8 @@
       }
       return false;
     }
+    // Keep a saved article pinned when only the length prevents its use.
+    if (warning?.tools.some(tool => tool.description === article)) return false;
     select.prepend(option('',article+' — '+uiText('jobs.missing'),true));
     select.selectedIndex=0;
     return true;
@@ -3348,7 +3388,7 @@
       tool:E.tool,diameter:E.overrideCutterDiameter,length:E.overrideEdgeLength,flutes:E.overrideFlutes,
       speed:E.overrideCuttingSpeed,feed:E.overrideFeed,passes:E.overrideRadialPasses
     } : getCompareControls(side);
-    const blank=()=>({materialID:'material-14',size:'M10',diameter:'10',pitch:'1.5',length:'15',safety:'2',hand:'right',
+    const blank=()=>({materialID:'material-14',size:'M10',diameter:'10',pitch:'1.5',length:E.threadLength.defaultValue,safety:'2',hand:'right',
       customTool:false,markedDiameter:'',customDiameter:'',customLength:'',customFlutes:'',speed:'',feed:'',radialPasses:0});
     const fresh=()=>({version:1,mode:'milling',milling:blank(),operation:blank(),initialized:false,
       a:{milling:blank(),life:''},b:{milling:blank(),life:''}});
@@ -3380,7 +3420,15 @@
         if(d.controlSystem==='heidenhain' && d.manufacturingProcess==='lathe-live-tool') throw Error('invalid');
         if(retiredSize(d)) notes.push(uiText('pipe.legacy'));
         else if(!isManualThreadProfile(profile) && !getThreadSizes(profile).some(s=>s.label===d.size)) throw Error('invalid');
-        else if(core.pipeTables[profile]) notes.push(uiText('pipe.measure'));
+        // Field 8 belongs to Milling. A different profile in Compare must
+        // not add conflicting cutter instructions for the same job.
+        else if(d===obj.milling && core.pipeTables[profile]) {
+          if (isTaperedProfile(profile)) {
+            notes.push(uiText('pipe.taperVerify'), uiText('pipe.measure'));
+          } else {
+            notes.push(uiText('pipe.verify'));
+          }
+        }
         if(d.article===CUSTOM_TOOL_ID || d.article==='__native_manual__') throw Error('invalid');
         if(d.customToolType!=null) notes.push(jobText.keep);
       }
@@ -3399,7 +3447,10 @@
       updateThreadSizeOptions(size?.value,c);
       if(size || retiredSize(d)) {
         const matches=(text,n)=>/^\d+(?:[.,]\d+)?$/.test(text) && roundDimension(text.replace(',','.'))===roundDimension(n);
-        if(size && (matches(d.diameter,size.diameter) || (size.stock && matches(d.diameter,size.stock))) && matches(d.pitch,getThreadSizePitchValue(size,pitch))) {
+        // v1 files normally use stock OD. Also recognise old displayed pitch
+        // targets and the new major reference, only for the named size and TPI.
+        const validDiameters = size?.stock ? [size.stock,size.target,size.diameter] : [size?.diameter];
+        if(size && validDiameters.some(n=>matches(d.diameter,n)) && matches(d.pitch,getThreadSizePitchValue(size,pitch))) {
           applyThreadSizeSelection(c);
         } else {
           // Do not substitute catalogue dimensions for an incomplete or inconsistent draft.

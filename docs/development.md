@@ -117,7 +117,7 @@ regional codes, material-category rules and Compare currency behavior.
 
 See [CNC motion calculations and verification](calculations/cnc-motion-and-validation.md)
 for the v1.6 Fanuc live-tool lathe Z corrections, the shared taper geometry
-and the role of measured pipe cutter dimensions.
+and the relationship between the field 8 cutter diameter and workpiece major diameter.
 
 - `npm run test:cnc-motion` checks normal, axial, micro and tapered motion.
   Tests trace actual pass depths and axial loop spacing as well as the final
@@ -207,7 +207,7 @@ fixtures and release assets. Public branches are not a confidential review area.
 The original Excel workbooks and audit working files remain private; the selected
 public fixtures and image originals support reproducible tests and builds.
 
-The current release baseline is v1.6.0 across all 23 languages. Complete HTML
+The current release baseline is v1.6.2 across all 23 languages. Complete HTML
 files support downloads and direct embedding. Standalone and embedded checks
 run at desktop and mobile widths. Historical version labels in technical
 documents record when a change was introduced.

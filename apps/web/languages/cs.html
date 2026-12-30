@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Délka závitu (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Délka závitu" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Délka závitu" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Od špičky k poslednímu úplnému zubu u stopky (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Hloubka měřicí roviny od čela (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Pro vytvoření CNC programu opravte zadané hodnoty." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Délka závitu (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Orientační řezné podmínky. Před obráběním ověřte rozměry nástroje.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Náklady na stroj za hodinu (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Správný průměr závitu hned napoprvé</h2>
-                <p data-i18n="info.correctThreadDiameter.body">U fréz SmiCut se opticky měří střední průměr a teoretický vnější průměr se značí laserem na nástroj. Zadejte označenou hodnotu jako průměr frézy. Další jemné úpravy proveďte v SmiProg nebo korekcí nástroje v řídicím systému.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Pokud je na závitové fréze SmiCut laserem vyznačen průměr, zadejte jej do pole 8. Tento teoretický vnější průměr vychází z optického měření středního průměru frézy. V případě potřeby upravte hodnotu v programu SmiProg nebo korekci nástroje na stroji.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Kuželové závity</h2>
-                <p data-i18n="info.taperedThreads.body">U kuželové frézy se řezný průměr vztahuje k poslednímu úplnému zubu nejblíže stopce. Zadejte průměr závitu v místě záběru tohoto zubu.</p>
+                <p data-i18n="info.taperedThreads.body">Pole 4 zobrazuje průměr závitu v měřicí rovině. Výchozí hodnotou v poli 8 je katalogový průměr frézy na posledním úplném zubu nejblíže stopce. SmiProg vypočítá programovací průměr v místě tohoto zubu.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Varování" data-i18n-aria-label="aria.warning">

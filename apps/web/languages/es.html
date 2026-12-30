@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Longitud de rosca (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Longitud de rosca" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Longitud de rosca" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">De la punta al último diente completo junto al mango (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Profundidad del plano de medición desde la cara frontal (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Corrige las entradas para generar un programa CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Longitud de rosca (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Datos de corte estimados. Verifique las medidas de la herramienta antes de mecanizar.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Coste de máquina por hora (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Diámetro de rosca correcto</h2>
-                <p data-i18n="info.correctThreadDiameter.body">El diámetro medio de las fresas de roscar de SmiCut se mide ópticamente y el diámetro exterior teórico se marca con láser en cada herramienta. Introduzca esta medida como diámetro de la fresa en SmiProg para obtener el diámetro de rosca correcto desde la primera pasada. Si necesita más ajustes, puede modificar el valor en SmiProg o la compensación de la herramienta en el control numérico.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Si su fresa de roscar SmiCut lleva el diámetro marcado con láser, introdúzcalo en el campo 8. Este diámetro exterior teórico se obtiene a partir de la medición óptica del diámetro medio de la fresa. Si es necesario, ajuste el valor en SmiProg o la compensación de la herramienta en la máquina.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Roscas cónicas</h2>
-                <p data-i18n="info.taperedThreads.body">En las roscas cónicas, el diámetro de la fresa corresponde al último filete completo más próximo al mango. Introduzca el diámetro de rosca en esa posición para obtener un programa CNC correcto.</p>
+                <p data-i18n="info.taperedThreads.body">El campo 4 muestra el diámetro de la rosca en el plano de medición. El valor inicial del campo 8 es el diámetro de catálogo de la fresa en el último diente completo junto al mango. SmiProg calcula el diámetro de programación en ese diente.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Advertencia" data-i18n-aria-label="aria.warning">

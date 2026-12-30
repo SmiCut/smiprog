@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Длина резьбы (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Длина резьбы" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Длина резьбы" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">От торца фрезы до последнего полного зуба у хвостовика (мм)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Глубина основной плоскости от торца (мм)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Исправьте вводы для генерации CNC-программы." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Длина резьбы (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Ориентировочные режимы резания. Перед обработкой проверьте размеры инструмента.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Стоимость машино-часа (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Корректный диаметр резьбы</h2>
-                <p data-i18n="info.correctThreadDiameter.body">Средний диаметр резьбофрез SmiCut измеряется оптически, а теоретический наружный диаметр наносится лазером на каждый инструмент. Введите это значение как диаметр фрезы в SmiProg, чтобы получить правильный диаметр резьбы уже при первой обработке. При необходимости измените значение в SmiProg или коррекцию инструмента в системе ЧПУ.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Если диаметр резьбофрезы SmiCut указан на ней лазерной маркировкой, введите его в поле 8. Этот теоретический наружный диаметр определяют по результатам оптического измерения среднего диаметра фрезы. При необходимости измените значение в SmiProg или коррекцию инструмента на станке.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Коническая резьба</h2>
-                <p data-i18n="info.taperedThreads.body">Для конической резьбы диаметр фрезы относится к последнему полному витку, ближайшему к хвостовику. Для правильного формирования программы ЧПУ укажите диаметр резьбы в этом месте.</p>
+                <p data-i18n="info.taperedThreads.body">В поле 4 указан диаметр резьбы в основной плоскости. Исходное значение в поле 8 — каталожный диаметр фрезы по последнему полному зубу у хвостовика. SmiProg рассчитывает диаметр программирования в сечении этого зуба.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Предупреждение" data-i18n-aria-label="aria.warning">

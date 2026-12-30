@@ -1,6 +1,6 @@
 # Machining time and Compare costs
 
-Updated for SmiProg v1.6.0. See the [reference map](README.md).
+Updated for SmiProg v1.6.2. See the [reference map](README.md).
 
 ## What the time means
 
@@ -12,12 +12,10 @@ selection need not change this estimate. Compare uses the same core time result.
 
 ## Pipe estimates
 
-For measured pipe tools, D is the equivalent [programming diameter](cutting-data.md#internal-pipe-threads).
-In Compare and until measurements are available, use a planning diameter at
-the gauge plane. Add 0.8 pitch to E1 for NPT. For NPSF and NPTF add the
-60° profile height minus the sum of the two limiting root truncations to the
-pitch target. For Rc use the basic major diameter. These estimates never
-authorize a CNC program. Compare, copy and print flag estimated values.
+For pipe tools, D is the theoretical [programming diameter](cutting-data.md#internal-pipe-threads).
+Compare uses the gauge-plane diameter. Tapered tools use the same planning
+estimate until the reference tooth and gauge depth are available. Estimates
+for incomplete tapered setups cannot generate CNC.
 
 ## Calculation order and rounding
 

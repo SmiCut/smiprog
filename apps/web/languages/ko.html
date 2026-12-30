@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">나사 길이 (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="나사 길이" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="나사 길이" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">공구 끝에서 생크에 가장 가까운 마지막 완전 나사산까지의 거리 (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">단면에서 게이지 평면까지의 깊이 (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="CNC 프로그램을 생성하려면 입력값을 수정하십시오." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">나사 길이 (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">예상 절삭 조건입니다. 가공 전에 공구 치수를 확인하세요.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">시간당 기계 비용 (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">정확한 나사 직경</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut 나사 밀링 공구의 유효 직경은 광학적으로 측정되며, 이론적 외경은 각 공구에 레이저로 표시됩니다. 첫 가공부터 올바른 나사 직경을 얻을 수 있도록 이 값을 SmiProg의 공구 직경으로 입력하세요. 추가 조정이 필요하면 SmiProg의 입력값이나 제어 시스템의 공구 보정값을 조정하세요.</p>
+                <p data-i18n="info.correctThreadDiameter.body">SmiCut 나사 밀링 커터에 직경이 레이저로 각인되어 있으면 그 값을 8번 입력란에 입력하세요. 이론 외경은 커터 유효경의 광학 측정값을 기준으로 합니다. 필요하면 SmiProg의 입력값이나 기계의 공구 보정값을 조정하세요.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">테이퍼 나사</h2>
-                <p data-i18n="info.taperedThreads.body">테이퍼 나사의 공구 직경은 생크에 가장 가까운 마지막 완전 나사산을 기준으로 합니다. 올바른 CNC 프로그램을 위해 해당 위치의 나사 직경을 입력하세요.</p>
+                <p data-i18n="info.taperedThreads.body">4번 입력란에는 게이지 평면에서의 나사 직경이 표시됩니다. 8번 입력란의 초기값은 생크에 가장 가까운 마지막 완전한 날에서 측정한 카탈로그 직경입니다. SmiProg는 이 날의 위치에서 프로그래밍 직경을 계산합니다.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="경고" data-i18n-aria-label="aria.warning">

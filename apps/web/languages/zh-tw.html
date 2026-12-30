@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">螺紋長度 (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="螺紋長度" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="螺紋長度" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">刀尖至最靠近刀柄的最後一個完整刀齒的距離（mm）</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">端面至基準平面的深度（mm）</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="修正輸入值以產生 CNC 程式。" data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">螺紋長度 (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">切削參數為估算值。加工前請確認刀具尺寸。</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">每小時機台成本 (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">正確的螺紋直徑</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut 以光學方式量測銑牙刀的螺紋中徑，並將理論外徑以雷射標記在每支刀具上。請在 SmiProg 中將此數值輸入為刀具直徑，以便首次加工就獲得正確的螺紋直徑。如需進一步修正，可修改 SmiProg 中的數值，或調整控制系統中的刀具補償。</p>
+                <p data-i18n="info.correctThreadDiameter.body">若 SmiCut 銑牙刀上有雷射標示的直徑，請將該值填入第 8 欄。此理論外徑是依據銑牙刀中徑的光學量測結果計算而得。如有需要，可調整 SmiProg 中的數值或機台上的刀具補償值。</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">錐度銑牙</h2>
-                <p data-i18n="info.taperedThreads.body">對於錐螺紋，銑刀直徑以最靠近刀柄的最後一個完整牙型為基準。請輸入該位置的螺紋直徑，以產生正確的 CNC 程式。</p>
+                <p data-i18n="info.taperedThreads.body">第 4 欄顯示基準平面處的螺紋直徑。第 8 欄的初始值為銑牙刀的型錄直徑，量測位置是最靠近刀柄的最後一個完整刀齒。SmiProg 在該刀齒位置計算程式設計用直徑。</p>
               </article>
 
               <article class="spg-info-warning" aria-label="警告" data-i18n-aria-label="aria.warning">

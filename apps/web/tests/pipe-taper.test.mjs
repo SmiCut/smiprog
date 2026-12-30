@@ -69,7 +69,9 @@ test('pipe taper uses matching closed arcs, mirrored axial stations and a full l
       const input = { threadProfileId, diameter, pitch, threadHand, materialId: 'material-6',
         threadLength: 7, safetyDistance: 2, referenceTooth: 4.125, overrides: { radialPasses } };
       const tool = core.filterTools(data, input)[0];
-      input.cutterPitchDiameter = tool.cutterDiameter - 0.6 * 25.4 / pitch;
+      const major = threadProfileId === 'bspt' ? diameter
+        : threadProfileId === 'npt' ? target + 20.32/pitch
+        : target + Math.sqrt(3)*12.7/pitch - 25.4*({18:.0104,11.5:.013}[pitch]);
       const { trace, pathRadius } = run(input, 'fanuc');
       assert.equal(trace.length, 6 * radialPasses);
       assert.deepEqual(run(input, 'fanuc', 'lathe-live-tool').trace, trace);
@@ -88,7 +90,7 @@ test('pipe taper uses matching closed arcs, mirrored axial stations and a full l
         assert.ok(Math.abs(rEnd - r - lead / 32) <= 1.000001);
         const gauge = threadProfileId === 'bspt' ? lead / 2 : 0;
         const referenceZ = deep + um(input.safetyDistance + input.referenceTooth);
-        const idealRadius = (target - input.cutterPitchDiameter) * 500 + (gauge + referenceZ) / 32;
+        const idealRadius = (major - tool.cutterDiameter) * 500 + (gauge + referenceZ) / 32;
         if (pass === radialPasses - 1) assert.ok(Math.abs(idealRadius - pathRadius * 1000) < 1e-7);
         for (let k = 0; k < 5; k++) {
           const [z, radius] = depths[k];
@@ -106,12 +108,11 @@ test('pipe taper uses matching closed arcs, mirrored axial stations and a full l
   }
 });
 
-test('programmed radius follows the selected tooth at depth, independently of clearance and tool OD', () => {
+test('programmed radius follows the selected tooth at depth, responds to field 8 and is independent of clearance', () => {
   for (const [threadProfileId, diameter, pitch] of samples) for (const threadHand of ['right', 'left']) {
     const input = { threadProfileId, diameter, pitch, threadHand, materialId: 'material-6',
       threadLength: 7, safetyDistance: 2, referenceTooth: 4.125, overrides: { radialPasses: 1 } };
     const tool = core.filterTools(data, input)[0];
-    input.cutterPitchDiameter = tool.cutterDiameter - 0.6 * 25.4 / pitch;
     input.selectedToolId = String(tool.id);
     const ref = run(input, 'fanuc');
     const deeper = run({ ...input, threadLength: 9 }, 'fanuc');
@@ -131,7 +132,8 @@ test('programmed radius follows the selected tooth at depth, independently of cl
       assert.equal(z2, z - 2000);
       assert.deepEqual(raised.trace[k], [x, y, z - 3000]);
       assert.deepEqual(movedTooth.trace[k], [x, y, z - 2000]);
-      assert.deepEqual(relabel.trace[k], [x, y, z]);
+      assert.equal(relabel.trace[k][2],z);
+      assert.ok(Math.abs(Math.hypot(...relabel.trace[k].slice(0,2)) - Math.hypot(x,y) - 6) < 1e-7);
     }
   }
 });

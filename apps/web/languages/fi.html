@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Kierteen pituus (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Kierteen pituus" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Kierteen pituus" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Kärjestä vartta lähimpään täyteen hampaaseen (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Mittatason syvyys päätypinnasta (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Anna kierteen pituus, niin SmiProg luo CNC-ohjelman." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Kierteen pituus (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Arvioidut lastuamisarvot. Tarkista työkalun mitat ennen koneistusta.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Koneen tuntikustannus (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Oikea kierteen halkaisija heti</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut mittaa jyrsimen kylkihalkaisijan optisesti ja merkitsee teoreettisen ulkohalkaisijan laserilla työkaluun. Anna merkitty arvo jyrsimen halkaisijaksi. Hienosäädä tarvittaessa SmiProgissa tai ohjauksen työkalukompensoinnilla.</p>
+                <p data-i18n="info.correctThreadDiameter.body">Jos SmiCut-kierrejyrsimeen on merkitty halkaisija laserilla, syötä se kenttään 8. Tämä teoreettinen ulkohalkaisija perustuu jyrsimen kylkihalkaisijan optiseen mittaukseen. Säädä tarvittaessa arvoa SmiProgissa tai koneen työkalukompensaatiota.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Kartiokierteet</h2>
-                <p data-i18n="info.taperedThreads.body">Kartiojyrsimen leikkuuhalkaisija mitataan viimeisen täyden hampaan kohdalta lähimpänä vartta. Anna kierteen halkaisija kohdassa, jossa tämä hammas lastuaa.</p>
+                <p data-i18n="info.taperedThreads.body">Kenttä 4 näyttää kierteen halkaisijan mittatasossa. Kentän 8 lähtöarvo on jyrsimen luettelohalkaisija vartta lähimmän täyden hampaan kohdalla. SmiProg laskee ohjelmointihalkaisijan tämän hampaan kohdalla.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Varoitus" data-i18n-aria-label="aria.warning">

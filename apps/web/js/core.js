@@ -283,6 +283,22 @@
     ["1",11,33.249,31.770], ["1 1/4",11,41.91,40.431],
     ["1 1/2",11,47.803,46.324], ["2",11,59.614,58.135]
   ];
+  // The workpiece and the cutter are both expressed as major diameters.
+  // ASME B1.20.3 Fig. 2 gives radial root truncation limits in inches.
+  // Select their midpoint as the theoretical target for an internal Dryseal
+  // thread. This is a workpiece reference, not a cutter calibration.
+  const drysealRoot = {
+    27: [.0035, .0052], 18: [.0043, .0061], 14: [.0043, .0061],
+    11.5: [.0052, .0078], 8: [.0069, .0095]
+  };
+  function pipeMajor(id, tpi, target, basicMajor) {
+    const pitch = 25.4 / tpi;
+    if (id === "bspt") return basicMajor;
+    if (id === "npt") return target + .8 * pitch;
+    const [min, max] = drysealRoot[tpi];
+    return target + Math.sqrt(3) * pitch / 2 - 25.4 * (min + max);
+  }
+
   const pipeTables = Object.create(null);
   for (const id of ["npsf", "npt", "nptf", "bspt"]) {
     const rows = id === "bspt" ? rcSeries : pipeSeries;
@@ -290,8 +306,11 @@
       id === "npsf" ? low != null : id !== "nptf" || size !== "4"
     ).map(([size,tpi,stock,base,low,high]) => {
       const target = id === "bspt" ? base : id === "npsf" ? (low+high)*12.7 : base*25.4;
-      return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target,
-        diameter:round(target,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
+      // Field 4 shows the workpiece major diameter at the gauge plane.
+      // Keep full precision for depth, motion and feed calculations.
+      const major = pipeMajor(id, tpi, target, stock);
+      return Object.freeze({label:id.toUpperCase()+" "+size, tpi, stock, target, major,
+        diameter:round(major,3), tapered:id !== "npsf", gauge:id === "bspt" ? 12.7/tpi : 0});
     }));
   }
 
@@ -304,15 +323,10 @@
   }
 
   function pipeSetup(raw, input, tool, size) {
-    const pitch = 25.4 / size.tpi;
-    const pd = optionalNumber(raw.cutterPitchDiameter);
     const tooth = optionalNumber(raw.referenceTooth);
     const gauge = raw.gaugeDepth === undefined ? size.gauge : optionalNumber(raw.gaugeDepth);
-    // An estimate at the gauge plane may be shown for planning. It cannot generate motion.
-    const rootFlats = {27:.0087,18:.0104,14:.0104,11.5:.013,8:.0164};
-    const model = input.threadProfileId === "bspt" ? size.stock - size.target
-      : input.threadProfileId === "npt" ? .8 * pitch : Math.sqrt(3)*pitch/2 - 25.4*rootFlats[size.tpi];
-    const pipe = {size, estimate:true, error:"pipe.measure", programDiameter:size.target+model};
+    // On a taper, estimates use the gauge plane until the tooth is located.
+    const pipe = {size, estimate:true, error:"pipe.measure", programDiameter:size.major};
     if (!tool) return pipe;
     const expectedType = size.tapered ? 4 : 1;
     const variant = (input.processId === "lathe-live-tool" ? "lathe" : "milling") +
@@ -322,18 +336,26 @@
         (input.selectedToolId && String(tool.id) !== String(input.selectedToolId))) {
       return {...pipe, error:"pipe.catalogue"};
     }
-    // Values must refer to the same full tooth. Reject a laser OD entered as pitch Ø.
-    const k = tool.cutterDiameter - pd;
-    if (!(pd > 0 && k > 0 && k < pitch && pd < size.target)) return pipe;
     if (size.tapered && !(tooth > 0 && tooth <= tool.cuttingEdgeLength &&
         gauge !== null && gauge >= 0 && gauge < input.threadLength)) return pipe;
     // Depth is positive into the part. This is the final pass at the first
     // right-hand cardinal point. The post handles pass offsets and reversal.
     const depth = size.tapered ? input.threadLength - tooth - round(input.programPitch / 8, 3) : 0;
-    const workPitch = size.target - (size.tapered ? (depth - gauge) / 16 : 0);
-    return {size, estimate:false, error:null, cutterPitchDiameter:pd,
+    const reduction = size.tapered ? (depth - gauge) / 16 : 0;
+    // Use field 8 once. For a taper the catalogue diameter refers to the
+    // last full tooth near the shank. NPSF uses the marked diameter.
+    return {size, estimate:false, error:null,
       referenceTooth:size.tapered ? tooth : null, gaugeDepth:size.tapered ? gauge : null,
-      programDiameter:workPitch+k, workPitch};
+      programDiameter:size.major - reduction, workPitch:size.target - reduction};
+  }
+
+  // This article has conflicting catalogue dimensions. The same restriction
+  // applies to the suggestion shown when a thread is too long.
+  function permittedLength(tool, size) {
+    if (size && tool.description === "XB1616E22_14NPT_AC") {
+      return size.label === "NPT 3/4" ? Math.min(22.68, tool.cuttingEdgeLength) : null;
+    }
+    return tool.cuttingEdgeLength;
   }
 
   function filterTools(data, input) {
@@ -344,15 +366,25 @@
       if (!tool.description || !tool.minThreadDiameter || !tool.cuttingEdgeLength) {
         return false;
       }
-      if (size && tool.description === "XB1616E22_14NPT_AC" &&
-          (size.label !== "NPT 3/4" || input.threadLength > 22.68)) return false;
+      const reach = permittedLength(tool, size);
+      if (reach === null) return false;
       return tool.minThreadDiameter <= (size ? size.stock : input.diameter) &&
         isSameNumber(tool.pitch, input.pitch) &&
-        tool.cuttingEdgeLength >= input.threadLength &&
+        reach >= input.threadLength &&
         Number(tool.threadProfileCode) === Number(profile.excelId);
     });
 
     return candidates.sort((a, b) => b.id - a.id);
+  }
+
+  function threadLengthLimit(data, input) {
+    if (![input.threadLength, input.diameter, input.pitch].every(value => isPositiveFiniteNumber(Number(value)))) return null;
+    // Reuse all catalogue checks, relaxing only the requested length.
+    const tools = filterTools(data, { ...input, threadLength: 0 });
+    if (!tools.length) return null;
+    const size = pipeSizeFor(input);
+    const max = Math.max(...tools.map(tool => permittedLength(tool, size)));
+    return input.threadLength > max ? { max, tools } : null;
   }
 
   function getSelectedTool(candidates, selectedToolId) {
@@ -1454,7 +1486,9 @@
     if (catalogueTool && !hasCustomTool(normalizedInput.overrides) &&
         normalizedInput.overrides.cutterDiameter > catalogueTool.cutterDiameter) {
       const maximum = String(catalogueTool.cutterDiameter).replace(".", ",");
-      errors.push(`The laser-marked diameter cannot exceed the catalogue cutter diameter (${maximum} mm). Enter the marked value or reset to the catalogue diameter.`);
+      errors.push(size?.tapered
+        ? `The cutter diameter cannot exceed the catalogue cutter diameter (${maximum} mm). Adjust or reset the value.`
+        : `The laser-marked diameter cannot exceed the catalogue cutter diameter (${maximum} mm). Enter the marked value or reset to the catalogue diameter.`);
     }
 
     if (
@@ -1638,6 +1672,7 @@
     discountedToolPrice,
     calculate,
     filterTools,
+    threadLengthLimit,
     findControlSystem,
     getReleasedControlSystems,
     getVisibleControlSystems,

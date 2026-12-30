@@ -102,8 +102,14 @@ try {
         "The program doesn't accept your choice.": "Correct the inputs to generate a CNC program.",
         "Please, test with other values.": "Check your inputs."
       })[line] || line).join("\n");
-      const errorDisplay = observed.renderedProgram === translated
-        || (observed.result.input.threadLength === 0 && observed.renderedProgram === "");
+      // The 999 mm case now shows the catalogue limit for Ø42 × 1.5 mm.
+      // Keep the same core rejection and disabled-copy checks for every case.
+      const errorDisplay = test.id === "invalid-threadlength-999"
+        ? observed.renderedProgram === "Correct the inputs to generate a CNC program.\nMax. thread length 35.25 mm"
+          && observed.result.errors.includes("No matching tool was found for the selected input.")
+          && observed.result.candidates.length === 0 && observed.emptyCutter
+        : observed.renderedProgram === translated
+          || (observed.result.input.threadLength === 0 && observed.renderedProgram === "");
       // Injecting old raw Excel dimensions must not silently run the menu's
       // default size, reuse a previous CNC program or expose a copyable result.
       if (!rejectsInputSafely(observed.result) || !errorDisplay || !observed.copyDisabled) {

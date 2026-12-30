@@ -119,7 +119,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Thread length (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Enter length" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Enter length" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -299,10 +299,6 @@
               </div>
               <div id="spg-pipe-setup" hidden>
                 <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-cutter" data-i18n="pipe.cutter">Measured cutter pitch diameter (mm)</label>
-                  <input class="spg-control" id="spg-pipe-cutter" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
                   <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Tip to last full tooth near shank (mm)</label>
                   <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
                 </div>
@@ -350,7 +346,7 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Thread length (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
                 <div id="spg-compare-pipe" hidden data-i18n="pipe.estimate">Estimated cutting data. Verify the tool measurements before machining.</div>
@@ -509,7 +505,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Correct Thread Diameter</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut optically measures the pitch diameter of its thread mills and laser-marks the theoretical external diameter on each tool. Enter this marked value as the cutter diameter in SmiProg to help achieve the correct thread diameter from the first cut. If further adjustment is needed, adjust the value in SmiProg or the tool compensation in the control system.</p>
+                <p data-i18n="info.correctThreadDiameter.body">If your SmiCut thread mill has a laser-marked diameter, enter it in field 8. This theoretical outside diameter is based on an optical measurement of the cutter pitch diameter. If needed, adjust the value in SmiProg or the tool compensation on the machine.</p>
               </article>
 
               <article class="spg-info-card">
@@ -546,7 +542,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Tapered Threads</h2>
-                <p data-i18n="info.taperedThreads.body">For tapered threads, the cutter diameter is related to the last full thread closest to the shank. Register the thread diameter at that position for correct CNC output.</p>
+                <p data-i18n="info.taperedThreads.body">Field 4 shows the thread diameter at the gauge plane. Field 8 starts with the catalogue diameter of the cutter at the last full tooth nearest the shank. SmiProg calculates the programming diameter at that tooth.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Important warning" data-i18n-aria-label="aria.warning">

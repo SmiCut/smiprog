@@ -117,7 +117,7 @@
                 </div>
                 <div class="spg-field spg-mobile-compact-field spg-thread-length-field">
                   <label for="spg-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Hariaren luzera (mm)</span></label>
-                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" placeholder="Hariaren luzera" data-i18n-placeholder="placeholder.enterLength">
+                  <input id="spg-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10" placeholder="Hariaren luzera" data-i18n-placeholder="placeholder.enterLength">
                 </div>
               </div>
 
@@ -295,6 +295,17 @@
                   </select>
                 </div>
               </div>
+              <div id="spg-pipe-setup" hidden="">
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Puntatik kirtenetik hurbilen dagoen azken hortz osoraino (mm)</label>
+                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div class="spg-field">
+                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Neurketa-planoaren sakonera muturreko aurpegitik (mm)</label>
+                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
+                </div>
+                <div id="spg-pipe-status" aria-live="polite"></div>
+              </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Zuzendu sarrerak CNC programa sortzeko." data-i18n-placeholder="placeholder.cncProgram"></textarea>
             </section>
           </div>
@@ -333,9 +344,10 @@
 
                 <div class="spg-field spg-mobile-compact-field spg-compare-thread-length-field">
                   <label for="spg-compare-thread-length" class="spg-field-label"><span class="spg-step">6</span><span data-i18n="field.threadLength">Hariaren luzera (mm)</span></label>
-                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="12">
+                  <input id="spg-compare-thread-length" class="spg-control" type="number" min="0" step="0.001" value="10">
                 </div>
 
+                <div id="spg-compare-pipe" hidden="" data-i18n="pipe.estimate">Ebaketa-datuak gutxi gorabeherakoak dira. Egiaztatu erremintaren neurriak mekanizatu aurretik.</div>
                 <div class="spg-field spg-compare-machine-cost-field">
                   <label for="spg-machine-cost" class="spg-field-label"><span data-i18n="field.machineCostPerHour">Makinaren orduko kostua (€)</span></label>
                   <input id="spg-machine-cost" class="spg-control" type="number" min="0" step="0.01" value="80">
@@ -491,7 +503,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.correctThreadDiameter.title">Hariaren diametro zuzena lehen pasada eginda</h2>
-                <p data-i18n="info.correctThreadDiameter.body">SmiCut-ek hari-fresaren batez besteko diametroa optikoki neurtzen du eta kanpoko diametro teorikoa laserrez markatzen du tresnan. Sartu markatutako neurria fresaren diametro gisa. Beharrezkoa bada, doitu SmiProg-en edo kontrolaren tresna-konpentsazioan.</p>
+                <p data-i18n="info.correctThreadDiameter.body">SmiCut hari-fresan diametroa laserrez markatuta badago, sartu balio hori 8. eremuan. Kanpo-diametro teoriko hori fresaren batez besteko diametroaren neurketa optikoan oinarritzen da. Behar izanez gero, doitu SmiProg-eko balioa edo makinaren erreminta-konpentsazioa.</p>
               </article>
 
               <article class="spg-info-card">
@@ -528,7 +540,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Hari konikoak</h2>
-                <p data-i18n="info.taperedThreads.body">Fresa konikoetan, ebaketa-diametroa kirtenetik hurbilen dagoen azken hortz osoan neurtzen da. Sartu hortz horrek ebakitzen duen posizioko hari-diametroa.</p>
+                <p data-i18n="info.taperedThreads.body">4. eremuak hariaren diametroa erakusten du neurketa-planoan. 8. eremuko hasierako balioa fresaren katalogo-diametroa da, kirtenetik hurbilen dagoen azken hortz osoan neurtua. SmiProg-ek hortz horretan kalkulatzen du programazio-diametroa.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Abisua" data-i18n-aria-label="aria.warning">

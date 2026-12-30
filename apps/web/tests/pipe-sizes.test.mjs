@@ -17,37 +17,70 @@ function blocked(input) {
 }
 test('all seven internal NPSF sizes use pitch midpoints, independent of nominal stock and laser OD', () => {
   const expected = [7.07517,9.42213,12.39012,15.82674,19.64309,24.98979,31.30423];
+  // Independent reference targets in mm from the root and pitch midpoints.
+  const major = [7.66889538,10.01585538,13.34801807,16.78463807,20.95014752,26.29684752,32.88681654];
   assert.equal(core.pipeTables.npsf.length, expected.length);
   for (const [idx,size] of core.pipeTables.npsf.entries()) {
+    assert.equal(size.diameter, Number(major[idx].toFixed(3)));
     for (const diameter of [size.stock,size.diameter]) {
       const input = {...base, diameter, pipeSize:size.label, pitch:size.tpi};
       const tool = core.filterTools(data,input)[0];
       assert.match(tool.description,/NPSF/);
-      assert.equal(blocked(input).pipe.estimate,true);
-      const pd = tool.cutterDiameter - 0.64*25.4/size.tpi; // synthetic flank measurement
+      assert.ok(Math.abs(size.target - expected[idx]) < 1e-10);
+      const standard = core.calculate(input,data);
+      assert.ok(standard.canGenerateCncProgram);
+      assert.equal(standard.pipe.estimate,false);
       for (const cutterDiameter of [tool.cutterDiameter, tool.cutterDiameter-0.02]) {
-        const result=core.calculate({...input,cutterPitchDiameter:pd,overrides:{cutterDiameter}},data);
+        const result=core.calculate({...input,overrides:{cutterDiameter}},data);
         assert.ok(result.canGenerateCncProgram);
-        assert.ok(Math.abs(result.cuttingData.pathRadius - (expected[idx]-pd)/2) < 1e-10);
-        assert.ok(Math.abs(result.pipe.programDiameter - (expected[idx]+cutterDiameter-pd)) < 1e-10);
+        assert.ok(Math.abs(result.cuttingData.pathRadius - (major[idx]-cutterDiameter)/2) < 1e-8);
+        assert.ok(Math.abs(result.pipe.programDiameter - major[idx]) < 1e-8);
+        if (cutterDiameter < tool.cutterDiameter) {
+          assert.ok(Math.abs(result.cuttingData.pathRadius - standard.cuttingData.pathRadius - 0.010) < 1e-10);
+          assert.notDeepEqual(result.cncProgram,standard.cncProgram);
+        }
       }
     }
   }
 });
-test('unverified combinations, stale job keys, raw diameters and manual templates cannot bypass measurement', () => {
-  for (const cutterPitchDiameter of ['',null,0,5,6,7,'x']) blocked({...base,cutterPitchDiameter});
-  for (const diameter of [9.93,9.929,10.016,14,42.164]) blocked({...base,diameter,pipeSize:undefined,cutterPitchDiameter:5.45});
+test('unverified combinations, stale job keys, raw diameters and manual templates cannot bypass size and tool checks', () => {
+  for (const cutterDiameter of [0,-1,6.01]) blocked({...base,overrides:{cutterDiameter}});
+  for (const diameter of [9.93,9.929,9.422,14,42.164]) blocked({...base,diameter,pipeSize:undefined});
   for (const change of [{threadLength:16},{pitch:24},{pipeSize:'NPSF 1/16'},{selectedToolId:'missing'},
     {customTool:true},{overrides:{cutterDiameter:6,cuttingEdgeLength:12,flutes:4}},
     {programVariant:'lathe-tapered-1-pass'},{programVariant:'milling-normal-1-pass'}]) {
-    blocked({...base,cutterPitchDiameter:5.45,...change});
+    blocked({...base,...change});
   }
-  const taper = {...base,threadProfileId:'npt',pipeSize:'NPT 1/8',cutterPitchDiameter:5.45,referenceTooth:8};
+  const taper = {...base,threadProfileId:'npt',pipeSize:'NPT 1/8',referenceTooth:8};
   for (const change of [{referenceTooth:''},{referenceTooth:12},{gaugeDepth:-1},{gaugeDepth:''},{gaugeDepth:10}]) blocked({...taper,...change});
   assert.equal(core.pipeTables.bspt.length,10);
   assert.equal(core.pipeTables.nptf.length,12);
   assert.equal(core.pipeTables.npt.length,13);
   assert.equal(core.filterTools(data,{...taper,pipeSize:'NPT 1/2',diameter:21.336,pitch:14,threadLength:22.75}).length,0);
-  assert.ok(core.filterTools(data,{...taper,pipeSize:'NPT 1/4',diameter:12.487,pitch:18})
+  assert.ok(core.filterTools(data,{...taper,pipeSize:'NPT 1/4',diameter:13.616,pitch:18})
     .some(t=>t.description==='XB1010D16_18NPT_AC'));
+});
+
+test('a length warning requires otherwise suitable articles and uses the effective limit', () => {
+  for (const [profile,pipeSize,max,number] of [
+    ['npt','NPT 1/8',10.82,2],['nptf','NPTF 1/16',10.82,1],['npsf','NPSF 1/8',12.70,1],
+    ['npt','NPT 3/4',22.68,3],['npt','NPT 1/2',22.68,2]
+  ]) {
+    const size = core.pipeTables[profile].find(row => row.label === pipeSize);
+    const input = {threadProfileId:profile,pipeSize,diameter:size.diameter,pitch:size.tpi,threadLength:max};
+    assert.equal(core.threadLengthLimit(data,input),null);
+    assert.ok(core.filterTools(data,input).length > 0);
+    input.threadLength += 0.001;
+    assert.equal(core.filterTools(data,input).length,0);
+    const limit=core.threadLengthLimit(data,input);
+    assert.equal(limit.max,max);
+    assert.equal(limit.tools.length,number);
+  }
+  const metric={threadProfileId:'m',diameter:10,pitch:1.5,threadLength:20};
+  assert.equal(core.threadLengthLimit(data,metric),null);
+  assert.equal(core.threadLengthLimit(data,{...metric,pitch:7,threadLength:999}),null);
+  for (const threadLength of ['',0,-1,NaN,Infinity]) {
+    assert.equal(core.threadLengthLimit(data,{...metric,threadLength}),null);
+  }
+  assert.equal(core.threadLengthLimit(data,{...base,pipeSize:'NPSF 1 1/4',threadLength:99}),null);
 });

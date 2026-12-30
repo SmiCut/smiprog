@@ -73,7 +73,12 @@ try {
       expectedProgram ??= program;
       assert.equal(program, expectedProgram, `${locale}: CNC changed with locale`);
       await page.locator('#spg-copy-cutting-data').click();
-      assert.ok((await page.evaluate(()=>window.copiedText)).includes(dictionary['thread.length']));
+      const toolPrefix = locale === 'sv' ? 'https://store.smicut.com/SWE/shop/productinfo/' : 'https://id.smicut.com/';
+      const toolUrl = await page.locator('#spg-tool-link').getAttribute('href');
+      assert.ok(toolUrl?.startsWith(toolPrefix), locale);
+      const cuttingCopy = await page.evaluate(()=>window.copiedText);
+      assert.ok(cuttingCopy.includes(dictionary['thread.length']));
+      assert.ok(cuttingCopy.includes(toolUrl), locale);
       await page.selectOption('#spg-control-system', 'heidenhain');
       await page.selectOption('#spg-thread-hand', 'left');
       assert.match(await page.locator('#spg-cnc-program').inputValue(), /CP IPA/);
@@ -102,7 +107,9 @@ try {
       const copy = await page.evaluate(()=>window.copiedText);
       assert.ok(copy.includes(dictionary['compare.totalCost']));
       assert.ok(copy.includes(summary));
-      assert.ok(copy.includes(locale === 'sv' ? 'SWE/shop/productinfo/' : 'id.smicut.com/'));
+      const toolUrls = await page.locator('.spg-compare-tool-link[href]').evaluateAll(links => links.map(link => link.href));
+      assert.equal(toolUrls.length, 2, locale);
+      assert.ok(toolUrls.every(url => url.startsWith(toolPrefix) && copy.includes(url)), locale);
       assert.equal(await page.locator('.spg-compare-discount-input:visible').count(), 2);
       assert.equal(await page.getByText(dictionary['compare.netPrice'], { exact: true }).first().isVisible(), true);
       await page.locator('.spg-compare-discount-input:visible').first().fill('20');

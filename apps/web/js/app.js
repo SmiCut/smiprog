@@ -1048,7 +1048,7 @@
     const linkTarget = entry && (entry.url || entry.href || entry.ean);
     if (!linkTarget) return "";
     if (i18n.getLocaleKey() === "sv" && entry.shopProductID) {
-      return `https://webshop.smicut.hansahosting.se/SWE/shop/productinfo/${encodeURIComponent(entry.shopProductID)}`;
+      return `https://store.smicut.com/SWE/shop/productinfo/${encodeURIComponent(entry.shopProductID)}`;
     }
     if (/^https?:\/\//i.test(linkTarget)) return linkTarget;
     return `https://id.smicut.com/${linkTarget}`;
@@ -1160,8 +1160,6 @@
 
   function updatePitchField(controls = getMainThreadControls()) {
     const nextMode = getPitchMode(controls.threadProfile.value);
-    const pipe = core.pipeTables[controls.threadProfile.value];
-    if (controls.diameter === elements.compareDiameter) document.getElementById("spg-compare-pipe").hidden = !pipe;
     if (nextMode === "tpi") {
       controls.pitchLabelText.textContent = uiText("field.threadsPerInch", "Threads per inch");
       controls.pitch.placeholder = "11 / 14 / 19";

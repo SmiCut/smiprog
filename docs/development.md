@@ -207,7 +207,7 @@ fixtures and release assets. Public branches are not a confidential review area.
 The original Excel workbooks and audit working files remain private; the selected
 public fixtures and image originals support reproducible tests and builds.
 
-The current release baseline is v1.6.5 across all 23 languages. Complete HTML
+The current release baseline is v1.6.6 across all 23 languages. Complete HTML
 files support downloads and direct embedding. Standalone and embedded checks
 run at desktop and mobile widths. Historical version labels in technical
 documents record when a change was introduced.

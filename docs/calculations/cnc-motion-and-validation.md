@@ -1,6 +1,6 @@
 # CNC motion calculations and verification
 
-SmiProg Online v1.6.3 uses the same CNC calculations in all 23 languages.
+SmiProg Online v1.6.5 uses the same CNC calculations in all 23 languages.
 See the [reference map](README.md).
 
 ## Released scope and historical corrections
@@ -27,23 +27,19 @@ can identify a size in an older job. It never sets the programmed path.
 The app can show estimated cutting data while CNC remains unavailable.
 For NPSF, use the laser-marked diameter in field 8 when available. For
 tapered cutters, start with the catalogue diameter at the last full tooth
-nearest the shank. Re-enter taper references after opening a job.
+nearest the shank. Check the workpiece diameter in field 4 at that tooth.
 Gauge the first article for every profile.
 
 Let D be the [theoretical workpiece major diameter](cutting-data.md#internal-pipe-threads)
-at the gauge plane. Let Dc be the cutter outside diameter from field 8.
+suggested at the gauge plane. Let Dc be the cutter outside diameter from field 8.
 
 - For straight NPSF, use D as the programming diameter. SmiProg selects the
   midpoints of the pitch and root truncation limits. For NPSF 1/8–27 this
   gives 10.01585538 mm. The nominal finishing radius is (D − Dc) / 2.
-- For NPT, NPTF and BSPT, the reference tooth is the last full tooth near
-  the shank. Let b be its distance from the tip and g the gauge plane depth
-  from the face, positive into the part. At the deeper end of the finishing
-  orbit use `z = threadLength - b - leadRise`. The programming diameter is
-  `D - (z - g) / 16`. Safety distance only affects the rapid moves.
-  Require a positive tooth distance within the cutting length and a gauge
-  depth from zero up to, but excluding, the thread length. The default gauge
-  depth is zero for NPT and NPTF and half a pitch for BSPT.
+- For NPT, NPTF and BSPT, field 4 specifies the workpiece diameter where
+  the tooth nearest the shank engages. Use the displayed or edited value
+  directly as in SmiProg Excel. The diameter is independent of thread length
+  and safety distance. Verify it for the intended setup before machining.
 
 ## Axial loops and flank infeed
 
@@ -114,30 +110,38 @@ pass starts at the same depth.
 
 ## Tapered milling
 
-Fanuc XY, Fanuc XC in polar interpolation and Heidenhain Klartext now share
-one path. A 1:16 diameter taper changes radius by 1:32. Let `p = 25.4 / TPI`
-before rounding. For a pass diameter `d` with remaining flank shift `F`,
-the deep reference radius is `R = (d - Dc) / 2 + F / 32`. The finishing
-pass has `F = 0`.
+Fanuc XY, Fanuc XC in polar interpolation and Heidenhain Klartext share
+the following geometry for NPT, NPTF and Rc (BSPT). For each pass, let d
+be its workpiece diameter, Dc the cutter diameter and p = 25.4 / TPI.
+All rounding below is to 0.001 mm.
 
-1. For stations `k = 0…4`, the ideal rise is `z[k] = k × p / 4` and the
-   ideal radius is `R + z[k] / 32`. Round cumulative Z positions to 0.001 mm
-   before subtracting successive positions. The four increments sum to one
-   rounded pitch. Left-hand cutting visits the same depths in reverse order.
-2. Round the midpoint `R + p / 64` and half-change `p / 64` separately
-   to 0.001 mm. Their difference and sum give the deep and shallow radii.
-   Round intermediate radii to the nearest 0.002 mm step from the deep radius.
-   The common spacing keeps the arc centers on the 0.001 mm output grid.
-3. Traverse the cardinal directions +X, +Y, −X, −Y, +X. For each chord
-   `(dx, dy)` use `I = (dx - dy) / 2` and `J = (dx + dy) / 2` to obtain a
-   counterclockwise 90° arc. Fanuc XC uses C for the second coordinate.
-   Klartext emits the same incremental centers with `CC` and `CP IPA+90`.
-4. Use separate entry and exit quarter arcs sized to the corresponding
-   endpoint radii. The straight lead absorbs any odd micrometre so that
-   X and Y or C return to bore center before a rapid Z move.
+1. Reproduce the reference radii in SmiProg_230915.xlsx (CNC!AV57 and
+   CNC!FH16). The deep radius R is 2 × round((d − Dc) / 4). The radial step
+   s is round(tan(1.783°) × round(p) / 4). Flank infeed changes the pass
+   position in Z without another diameter correction.
+2. For the five stations from deep to shallow use R plus
+   [0, a, 2s, 4s − a, 4s], where a = 2 × round(s / 2). This keeps both
+   endpoints and the midpoint as programmed by Excel. At the two intermediate
+   quarter turns the adjustment is at most 0.001 mm. Even micrometre spacing
+   permits exact quarter-arc centers on the controller's 0.001 mm grid.
+3. Right-hand cutting moves up through these stations. Left-hand cutting
+   moves down through the same stations in reverse. Subtract successive
+   rounded cumulative heights round(k × p / 4), k = 0…4, to preserve a full
+   rounded pitch per turn, including pitches with uneven quarter increments.
+4. Traverse +X, +Y, −X, −Y, +X. For a chord (dx, dy), the incremental
+   center of the 90° counterclockwise arc is I = (dx − dy) / 2 and
+   J = (dx + dy) / 2. Fanuc XC uses C for the second coordinate. Klartext
+   uses CC and CP IPA+90. Entry and exit arcs use their own endpoint radii
+   to return to bore center. The corrected lathe Z return remains in force.
 
-The four cutting arcs approximate a conical helix between the five stations.
-The station tolerance below applies at those programmed points.
+For NPT 1/8–27 with field 4 = 10.242 mm, field 8 = 6 mm and one pass,
+R = 2.122 mm and s = 0.007 mm. The right-hand turn runs from 2.122 to
+2.150 mm. The left-hand turn runs from 2.150 to 2.122 mm. Nominal radius
+before lead rounding is 2.121 mm. Individual blocks can differ from Excel
+due to the center and cumulative Z corrections.
+
+Explicit tapered templates on other profiles retain their existing 1:16
+geometry with a deep radius of (d − Dc) / 2 + remaining flank shift / 32.
 
 ## Rejected pass combinations
 
@@ -167,10 +171,9 @@ compensation, collisions and thread fit require separate verification.
   must remain blocked. Synthetic measurements exercise the formulas.
 - Nine NPT, NPTF and BSPT samples exercise both hands, all three pass counts
   and all three supported machine/post combinations. The tests compare arc
-  endpoints, return to bore center and the 1:32 radial change. At the five
-  finishing stations, the radius must match the geometric target within
-  0.001 mm. Separate tests vary thread depth, tooth position, clearance and
-  cutter outside diameter.
+  endpoints, return to bore center, the Excel reference radii and the
+  cumulative lead. Separate tests vary thread length, clearance, field 4,
+  cutter diameter and obsolete inputs.
 - The historical Klartext matrix exercises 21,926 inputs per hand across
   519 catalogue tools, custom tools, 30 materials and eight profiles.
   Of 43,852 postprocessor cases, 43,700 close Z within 0.001 mm and 152

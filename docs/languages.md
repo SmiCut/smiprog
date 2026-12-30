@@ -65,7 +65,7 @@ retained, including the intentional English fallbacks.
 | One or two axial teeth | Automatic spiral for NM tools; pitch entered as cutting edge length for another suitable tool. The web engine supports this cycle. |
 | Reduced neck | Multiple axial passes, subject to tool suitability. |
 | Indexable inserts | Cutter-body cutting diameter, insert cutting edge length and number of inserts; axial passes where needed. |
-| Tapered threads | Catalogue cutter diameter at the last full tooth nearest the shank, workpiece diameter at the gauge plane and programming diameter at the tooth. |
+| Tapered threads | Field 4 is the workpiece diameter where the tooth nearest the shank engages. Field 8 is the cutter diameter at that tooth. No automatic depth correction. |
 | Warning | Recommended starting values, machining-dependent adjustments and responsibility for CNC/cutting-data use. |
 
 Web-only preparation guidance, ThreadBurr, flank infeed and diagram text were

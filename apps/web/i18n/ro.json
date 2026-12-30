@@ -185,7 +185,7 @@
   "info.inserts.title": "Freze de filetat cu plăcuțe amovibile",
   "info.inserts.body": "La dimensiunile proprii introduceți diametrul de așchiere al corpului frezei, lungimea muchiei plăcuței și numărul de plăcuțe. Dacă este necesar, se execută mai multe treceri axiale. Verificați programul CNC.",
   "info.taperedThreads.title": "Filete conice",
-  "info.taperedThreads.body": "Câmpul 4 indică diametrul filetului în planul de măsurare. Valoarea inițială din câmpul 8 este diametrul de catalog al frezei la ultimul dinte complet dinspre coadă. SmiProg calculează diametrul de programare în dreptul acestui dinte.",
+  "info.taperedThreads.body": "Pentru filetele NPT, NPTF și Rc (BSPT), SmiProg folosește direct valoarea din câmpul 4, fără corecție de adâncime. Introduceți diametrul filetului în punctul în care așchiază dintele frezei cel mai apropiat de coadă. Câmpul 8 indică diametrul frezei în dreptul acelui dinte.",
   "info.warning.title": "Avertisment",
   "info.warning.body": "Parametrii de așchiere sunt valori inițiale recomandate. Materialul, rigiditatea mașinii, fixarea, reglarea sculei, răcirea și evacuarea așchiilor pot impune ajustări. SmiCut nu răspunde pentru daunele rezultate din utilizarea programului CNC sau a parametrilor recomandați.",
   "materialSelector.welcomeTitle": "Ce material veți prelucra?",
@@ -397,12 +397,9 @@
   "jobs.new": "Lucrare nouă",
   "jobs.prices": "Include informațiile despre prețuri",
   "pipe.verify": "Comparați valoarea din câmpul 8 cu marcajul laser. Înainte de începerea producției, verificați primul filet cu un calibru filetat.",
-  "pipe.taperVerify": "Folosiți ca valoare inițială diametrul de catalog din câmpul 8. Înainte de începerea producției, verificați primul filet cu un calibru filetat.",
-  "pipe.tooth": "De la vârf la ultimul dinte complet dinspre coadă (mm)",
-  "pipe.gauge": "Adâncimea planului de măsurare față de suprafața frontală (mm)",
-  "pipe.measure": "Verificați poziția dintelui de referință și adâncimea planului de măsurare. Introduceți din nou aceste valori la deschiderea unei lucrări.",
+  "pipe.taperDiameter": "Asigurați-vă că diametrul din câmpul 4 corespunde adâncimii de așchiere a dintelui.",
+  "pipe.gauge": "Înainte de începerea producției, verificați primul filet cu un calibru filetat.",
   "pipe.estimate": "Date de așchiere estimate. Verificați dimensiunile sculei înainte de prelucrare.",
   "pipe.catalogue": "Pentru a genera programul CNC, selectați din catalog o freză cu profil complet adecvată.",
-  "pipe.legacy": "Această dimensiune nu mai este acceptată. Selectați o dimensiune standard de filet.",
-  "pipe.program": "Diametru de programare la dintele de referință"
+  "pipe.legacy": "Această dimensiune nu mai este acceptată. Selectați o dimensiune standard de filet."
 }

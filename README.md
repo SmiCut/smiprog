@@ -114,17 +114,18 @@ the workpiece. Field 8 starts with the selected cutter's catalogue diameter.
 - For straight **NPSF**, use the laser-marked cutter diameter when available.
   SmiProg uses the midpoints of the pitch diameter and root truncation limits
   as a starting target for the workpiece.
-- For **NPT, NPTF and Rc (BSPT)**, field 4 refers to the gauge plane. Field 8
-  refers to the last full tooth nearest the shank. Start with its catalogue
-  diameter. The CNC section shows the programming diameter at that tooth.
-  Verify the tooth position and gauge plane depth against the tool inspection
-  record and part drawing. Re-enter the references when opening a job.
+- For **NPT, NPTF and Rc (BSPT)**, select a size and check the diameter in
+  field 4 where the cutter tooth nearest the shank engages. Edit that value
+  directly in Milling or Compare. As in SmiProg Excel, there is no automatic
+  depth correction. Use the cutter diameter at the same tooth in field 8.
+  Both hands follow the same taper in opposite axial directions.
 
 Check the first article with the specified gauges before production.
 Compare shows planning estimates. Custom pipe tools cannot produce CNC.
 
-Review older pipe programs before use. Older applications may use the saved
-nominal pipe size as a programming diameter. See
+Review older pipe programs before use. Check field 4 when exchanging jobs
+with older apps. They can ignore the edited diameter or use the saved
+nominal pipe size as the programming diameter. See
 [pipe calculations](docs/calculations/cutting-data.md#internal-pipe-threads).
 
 **Verify the CNC program for your controller, machine and setup before machining.**

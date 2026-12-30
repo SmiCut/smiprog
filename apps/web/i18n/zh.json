@@ -185,7 +185,7 @@
   "info.inserts.title": "可转位螺纹铣刀",
   "info.inserts.body": "选择自定义刀具尺寸，输入刀体的切削直径、刀片的切削刃长度和刀片数量。需要时，SmiProg 会通过多次轴向走刀加工全部螺纹长度。加工前请检查生成的程序。",
   "info.taperedThreads.title": "锥形螺纹",
-  "info.taperedThreads.body": "第 4 栏显示基准平面处的螺纹直径。第 8 栏的初始值为铣刀的目录直径，测量位置是最靠近刀柄的最后一个完整刀齿。SmiProg 在该刀齿位置计算编程直径。",
+  "info.taperedThreads.body": "对于 NPT、NPTF 和 Rc (BSPT) 螺纹，SmiProg 直接使用第 4 栏的数值，不做深度补偿。请输入最靠近刀柄的刀齿切削处的螺纹直径。第 8 栏为该刀齿处的铣刀直径。",
   "info.warning.title": "警告",
   "info.warning.body": "SmiProg 中的切削数据为推荐的初始数据。许多因素可能需要调整，包括工件材质、机床稳定性、夹具、刀具安装、冷却液及排屑情况。SmiCut 不对使用该软件推荐的 CNC 程序或切削数据造成的损坏承担责任。",
   "materialSelector.welcomeTitle": "您要加工什么材料？",
@@ -397,12 +397,9 @@
   "jobs.new": "新建作业",
   "jobs.prices": "包含价格信息",
   "pipe.verify": "请核对第 8 栏的数值与激光标记是否一致。投产前请用螺纹量规检验首件螺纹。",
-  "pipe.taperVerify": "请将第 8 栏中的目录直径作为初始值。投产前请用螺纹量规检验首件螺纹。",
-  "pipe.tooth": "从刀尖到最靠近刀柄的最后一个完整刀齿的距离（mm）",
-  "pipe.gauge": "从端面到基准平面的深度（mm）",
-  "pipe.measure": "请检查基准齿的位置和基准平面的深度。打开作业时请重新输入这些数值。",
+  "pipe.taperDiameter": "请确认第 4 栏的直径与刀齿切削处的螺纹直径一致。",
+  "pipe.gauge": "投产前请用螺纹量规检验首件螺纹。",
   "pipe.estimate": "切削参数为估算值。加工前请核对刀具尺寸。",
   "pipe.catalogue": "请从目录中选择匹配的全牙型铣刀以生成 CNC 程序。",
-  "pipe.legacy": "此规格已不再受支持。请选择标准螺纹规格。",
-  "pipe.program": "基准齿处的编程直径"
+  "pipe.legacy": "此规格已不再受支持。请选择标准螺纹规格。"
 }

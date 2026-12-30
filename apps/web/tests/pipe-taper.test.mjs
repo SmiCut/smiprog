@@ -52,26 +52,28 @@ function run(input, controlSystemId, processId = 'machining-center') {
   return { trace, pathRadius: result.cuttingData.pathRadius };
 }
 
-// Nominal size keys, TPI and independent pitch-Ø targets at the gauge plane.
-// Tool measurements below are synthetic, not recommended machine settings.
+// Frozen examples keyed by stock diameter. The last number is the diameter
+// shown in field 4, at the same precision that can be typed in Excel.
 const samples = [
-  ['npt', 10.287, 27, 0.37360 * 25.4], ['nptf', 13.716, 18, 0.49163 * 25.4],
-  ['npt', 21.336, 14, 0.77843 * 25.4], ['nptf', 33.401, 11.5, 1.23863 * 25.4],
-  ['npt', 73.025, 8, 2.76216 * 25.4], ['bspt', 9.728, 28, 9.147],
-  ['bspt', 13.157, 19, 12.301], ['bspt', 20.955, 14, 19.793], ['bspt', 33.249, 11, 31.770]
+  ['npt', 10.287, 27, 10.242], ['nptf', 13.716, 18, 13.445],
+  ['npt', 21.336, 14, 21.224], ['nptf', 33.401, 11.5, 33.044],
+  ['npt', 73.025, 8, 72.699], ['bspt', 9.728, 28, 9.728],
+  ['bspt', 13.157, 19, 13.157], ['bspt', 20.955, 14, 20.955], ['bspt', 33.249, 11, 33.249]
 ];
 
+// Excel CNC!FH16 rounded quarter-turn increments, in micrometres.
+const step = { 8:25, 11:18, 11.5:17, 14:14, 18:11, 19:10, 27:7, 28:7 };
+
 test('pipe taper uses matching closed arcs, mirrored axial stations and a full lead on all posts', () => {
-  for (const [threadProfileId, diameter, pitch, target] of samples) for (const radialPasses of [1, 2, 3]) {
+  for (const [threadProfileId, diameter, pitch, field4] of samples) for (const radialPasses of [1, 2, 3]) {
     const lead = 25400 / pitch;
     const stations = {};
     for (const threadHand of ['right', 'left']) {
       const input = { threadProfileId, diameter, pitch, threadHand, materialId: 'material-6',
-        threadLength: 7, safetyDistance: 2, referenceTooth: 4.125, overrides: { radialPasses } };
+        threadLength: 7, safetyDistance: 2, overrides: { radialPasses } };
       const tool = core.filterTools(data, input)[0];
-      const major = threadProfileId === 'bspt' ? diameter
-        : threadProfileId === 'npt' ? target + 20.32/pitch
-        : target + Math.sqrt(3)*12.7/pitch - 25.4*({18:.0104,11.5:.013}[pitch]);
+      const ideal = (field4 - tool.cutterDiameter) / 2;
+      const excelRadius = 2 * Math.round(ideal * 500);
       const { trace, pathRadius } = run(input, 'fanuc');
       assert.equal(trace.length, 6 * radialPasses);
       assert.deepEqual(run(input, 'fanuc', 'lathe-live-tool').trace, trace);
@@ -87,19 +89,16 @@ test('pipe taper uses matching closed arcs, mirrored axial stations and a full l
         const [deep, r] = depths[0];
         const [shallow, rEnd] = depths[4];
         assert.equal(shallow - deep, Math.round(lead));
-        assert.ok(Math.abs(rEnd - r - lead / 32) <= 1.000001);
-        const gauge = threadProfileId === 'bspt' ? lead / 2 : 0;
-        const referenceZ = deep + um(input.safetyDistance + input.referenceTooth);
-        const idealRadius = (major - tool.cutterDiameter) * 500 + (gauge + referenceZ) / 32;
-        if (pass === radialPasses - 1) assert.ok(Math.abs(idealRadius - pathRadius * 1000) < 1e-7);
+        assert.equal(rEnd - r, 4 * step[pitch]);
+        if (pass === radialPasses - 1) {
+          assert.ok(Math.abs(ideal - pathRadius)<1e-9);
+          assert.equal(r, excelRadius);
+        }
         for (let k = 0; k < 5; k++) {
           const [z, radius] = depths[k];
           assert.equal(z - deep, Math.round(lead * k / 4));
           if (k > 0) assert.ok(radius > depths[k - 1][1]);
-          if (pass === radialPasses - 1) {
-            const ideal = idealRadius + lead * k / 128;
-            assert.ok(Math.abs(radius - ideal) <= 1.000001, 'wrong final-pass reference radius');
-          }
+          assert.ok(Math.abs(radius - r - step[pitch] * k) <= 1);
         }
         stations[threadHand].push(depths);
       }
@@ -108,32 +107,45 @@ test('pipe taper uses matching closed arcs, mirrored axial stations and a full l
   }
 });
 
-test('programmed radius follows the selected tooth at depth, responds to field 8 and is independent of clearance', () => {
-  for (const [threadProfileId, diameter, pitch] of samples) for (const threadHand of ['right', 'left']) {
+test('Excel rounds the lead half up across catalogue diameters, including exact half micrometres', () => {
+  for (const threadProfileId of ['npt', 'nptf', 'bspt']) {
+    for (const size of core.pipeTables[threadProfileId]) {
+      const input = { threadProfileId, pipeSize: size.label, diameter: size.diameter, pitch: size.tpi,
+        threadLength: 10, safetyDistance: 2, materialId: 'material-6', overrides: { radialPasses: 1 } };
+      for (const tool of core.filterTools(data, input)) {
+        const delta = um(size.diameter) - um(tool.cutterDiameter);
+        const deep = 2 * Math.floor((delta + 2) / 4);
+        for (const threadHand of ['right', 'left']) {
+          const { trace } = run({ ...input, selectedToolId: String(tool.id), threadHand }, 'fanuc');
+          assert.equal(trace[threadHand === 'left' ? 4 : 0][0], deep, size.label + ' ' + tool.description);
+        }
+      }
+    }
+  }
+});
+
+test('field 4 supplies D directly, with no offset from depth, old measurement inputs or clearance', () => {
+  for (const [threadProfileId, diameter, pitch, field4] of samples) for (const threadHand of ['right', 'left']) {
     const input = { threadProfileId, diameter, pitch, threadHand, materialId: 'material-6',
-      threadLength: 7, safetyDistance: 2, referenceTooth: 4.125, overrides: { radialPasses: 1 } };
+      threadLength: 7, safetyDistance: 2, overrides: { radialPasses: 1 } };
     const tool = core.filterTools(data, input)[0];
     input.selectedToolId = String(tool.id);
     const ref = run(input, 'fanuc');
     const deeper = run({ ...input, threadLength: 9 }, 'fanuc');
     const raised = run({ ...input, safetyDistance: 5 }, 'fanuc');
-    const movedTooth = run({ ...input, threadLength: 9, referenceTooth: 6.125 }, 'fanuc');
+    const outdated = run({ ...input, referenceTooth: 6.125, gaugeDepth: 1 }, 'fanuc');
+    assert.deepEqual(outdated,ref);
+    const edit = run({ ...input, programDiameter: field4 - 0.040 }, 'fanuc');
     const relabel = run({ ...input, overrides: { ...input.overrides,
       cutterDiameter: tool.cutterDiameter - 0.012 } }, 'fanuc');
-    assert.ok(Math.abs(ref.pathRadius - deeper.pathRadius - 0.0625) < 1e-8);
-    assert.ok(Math.abs(ref.pathRadius - movedTooth.pathRadius) < 1e-8);
+    assert.equal(ref.pathRadius,deeper.pathRadius);
+    assert.ok(Math.abs(ref.pathRadius - edit.pathRadius - 0.020) < 1e-9);
     for (let k = 0; k < 5; k++) {
-      const [x, y, z] = ref.trace[k];
-      const [x2, y2, z2] = deeper.trace[k];
-      // Each independently quantized radius is accurate within one micrometre.
-      const rise = (threadHand === 'left' ? 4 - k : k) * 25400 / pitch / 128;
-      assert.ok(Math.abs(Math.hypot(x, y) - ref.pathRadius * 1000 - rise) <= 1.000001);
-      assert.ok(Math.abs(Math.hypot(x2, y2) - ref.pathRadius * 1000 + 62.5 - rise) <= 1.000001);
-      assert.equal(z2, z - 2000);
+      const [x,y,z] = ref.trace[k];
+      assert.deepEqual(deeper.trace[k], [x, y, z - 2000]);
       assert.deepEqual(raised.trace[k], [x, y, z - 3000]);
-      assert.deepEqual(movedTooth.trace[k], [x, y, z - 2000]);
-      assert.equal(relabel.trace[k][2],z);
-      assert.ok(Math.abs(Math.hypot(...relabel.trace[k].slice(0,2)) - Math.hypot(x,y) - 6) < 1e-7);
+      assert.equal(Math.hypot(...edit.trace[k].slice(0,2)), Math.hypot(x,y)-20);
+      assert.equal(Math.hypot(...relabel.trace[k].slice(0,2)), Math.hypot(x,y)+6);
     }
   }
 });

@@ -185,7 +185,7 @@
   "info.inserts.title": "Thread Mills dengan Insert",
   "info.inserts.body": "Pilih dimensi tool kustom dan masukkan diameter potong badan cutter, panjang mata potong insert, serta jumlah insert. Jika diperlukan, SmiProg mengerjakan seluruh panjang ulir dalam beberapa lintasan aksial. Periksa program yang dihasilkan sebelum pemesinan.",
   "info.taperedThreads.title": "Ulir tirus",
-  "info.taperedThreads.body": "Kolom 4 menunjukkan diameter ulir pada bidang ukur. Nilai awal di kolom 8 adalah diameter katalog cutter pada gigi penuh terakhir yang paling dekat dengan tangkai. SmiProg menghitung diameter pemrograman pada gigi tersebut.",
+  "info.taperedThreads.body": "Untuk NPT, NPTF dan Rc (BSPT), SmiProg langsung menggunakan nilai di kolom 4 tanpa koreksi kedalaman. Masukkan diameter ulir pada kedalaman pemotongan gigi cutter yang paling dekat dengan tangkai. Kolom 8 menunjukkan diameter cutter pada gigi tersebut.",
   "info.warning.title": "Peringatan",
   "info.warning.body": "Data pemotongan di SmiProg adalah data awal yang disarankan. Banyak faktor dapat memerlukan penyesuaian, termasuk material benda kerja, stabilitas mesin, penjepitan, setup alat, pendingin, dan pembuangan serpihan. SmiCut tidak bertanggung jawab atas kerusakan yang disebabkan oleh penggunaan program CNC atau data pemotongan yang direkomendasikan oleh perangkat lunak.",
   "materialSelector.welcomeTitle": "Material apa yang akan Anda kerjakan?",
@@ -397,12 +397,9 @@
   "jobs.new": "Pekerjaan baru",
   "jobs.prices": "Sertakan informasi harga",
   "pipe.verify": "Cocokkan nilai di kolom 8 dengan penandaan laser. Periksa ulir pertama dengan kaliber ulir sebelum produksi.",
-  "pipe.taperVerify": "Gunakan diameter katalog di kolom 8 sebagai nilai awal. Periksa ulir pertama dengan kaliber ulir sebelum produksi.",
-  "pipe.tooth": "Dari ujung ke gigi penuh terakhir di dekat tangkai (mm)",
-  "pipe.gauge": "Kedalaman bidang ukur dari permukaan ujung (mm)",
-  "pipe.measure": "Periksa posisi gigi acuan dan kedalaman bidang ukur. Masukkan kembali nilai ini saat membuka pekerjaan.",
+  "pipe.taperDiameter": "Pastikan diameter di kolom 4 sesuai dengan kedalaman pemotongan gigi.",
+  "pipe.gauge": "Periksa ulir pertama dengan kaliber ulir sebelum produksi.",
   "pipe.estimate": "Perkiraan data pemotongan. Periksa ukuran tool sebelum pemesinan.",
   "pipe.catalogue": "Pilih cutter profil penuh yang sesuai dari katalog untuk membuat program CNC.",
-  "pipe.legacy": "Ukuran ini tidak lagi didukung. Pilih ukuran ulir standar.",
-  "pipe.program": "Diameter pemrograman pada gigi acuan"
+  "pipe.legacy": "Ukuran ini tidak lagi didukung. Pilih ukuran ulir standar."
 }

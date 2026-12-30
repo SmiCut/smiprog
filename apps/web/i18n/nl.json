@@ -185,7 +185,7 @@
   "info.inserts.title": "Draadfrezen met wisselplaten",
   "info.inserts.body": "Kies aangepaste gereedschapsafmetingen en voer de snijdiameter van de freesbody, de snijlengte van de wisselplaat en het aantal wisselplaten in. Indien nodig maakt SmiProg de volledige schroefdraadlengte in meerdere axiale gangen. Controleer het gegenereerde programma vóór de bewerking.",
   "info.taperedThreads.title": "Conische schroefdraad",
-  "info.taperedThreads.body": "Veld 4 toont de schroefdraaddiameter in het meetvlak. De beginwaarde in veld 8 is de catalogusdiameter van de frees bij de laatste volledige tand aan de schachtzijde. SmiProg berekent de programmeerdiameter bij die tand.",
+  "info.taperedThreads.body": "Voor NPT, NPTF en Rc (BSPT) gebruikt SmiProg de waarde in veld 4 rechtstreeks, zonder dieptecorrectie. Vul de schroefdraaddiameter in op de diepte waar de freestand het dichtst bij de schacht aangrijpt. Veld 8 geeft de freesdiameter bij die tand aan.",
   "info.warning.title": "Waarschuwing",
   "info.warning.body": "De snijgegevens in SmiProg zijn aanbevolen startwaarden. Veel factoren kunnen aanpassingen vereisen, waaronder werkstukmateriaal, machine-stabiliteit, spanmiddelen, gereedschapsopstelling, koelmiddel en spaanafvoer. SmiCut aanvaardt geen aansprakelijkheid voor schade veroorzaakt door het gebruik van het CNC-programma of de door de software aanbevolen snijgegevens.",
   "materialSelector.welcomeTitle": "Welk materiaal gaat u bewerken?",
@@ -397,12 +397,9 @@
   "jobs.new": "Nieuwe taak",
   "jobs.prices": "Prijsinformatie opnemen",
   "pipe.verify": "Vergelijk de waarde in veld 8 met de lasermarkering. Controleer de eerste schroefdraad vóór productie met een schroefdraadkaliber.",
-  "pipe.taperVerify": "Gebruik de catalogusdiameter in veld 8 als uitgangswaarde. Controleer de eerste schroefdraad vóór productie met een schroefdraadkaliber.",
-  "pipe.tooth": "Van de punt tot de laatste volledige tand bij de schacht (mm)",
-  "pipe.gauge": "Diepte van het meetvlak vanaf het kopvlak (mm)",
-  "pipe.measure": "Controleer de positie van de referentietand en de diepte van het meetvlak. Voer deze waarden opnieuw in bij het openen van een taak.",
+  "pipe.taperDiameter": "Controleer of de diameter in veld 4 geldt op de diepte waar de tand aangrijpt.",
+  "pipe.gauge": "Controleer de eerste schroefdraad vóór productie met een schroefdraadkaliber.",
   "pipe.estimate": "Geschatte snijgegevens. Controleer de gereedschapsmaten vóór de bewerking.",
   "pipe.catalogue": "Kies een geschikte volprofielfrees uit de catalogus om het CNC-programma te genereren.",
-  "pipe.legacy": "Deze maat wordt niet meer ondersteund. Kies een standaard schroefdraadmaat.",
-  "pipe.program": "Programmeerdiameter bij de referentietand"
+  "pipe.legacy": "Deze maat wordt niet meer ondersteund. Kies een standaard schroefdraadmaat."
 }

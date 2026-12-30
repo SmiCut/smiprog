@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Kärjestä vartta lähimpään täyteen hampaaseen (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Mittatason syvyys päätypinnasta (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Anna kierteen pituus, niin SmiProg luo CNC-ohjelman." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Kartiokierteet</h2>
-                <p data-i18n="info.taperedThreads.body">Kenttä 4 näyttää kierteen halkaisijan mittatasossa. Kentän 8 lähtöarvo on jyrsimen luettelohalkaisija vartta lähimmän täyden hampaan kohdalla. SmiProg laskee ohjelmointihalkaisijan tämän hampaan kohdalla.</p>
+                <p data-i18n="info.taperedThreads.body">NPT-, NPTF- ja Rc (BSPT) -kierteissä SmiProg käyttää kentän 4 arvoa suoraan ilman syvyyskorjausta. Syötä kierteen halkaisija siltä syvyydeltä, jolla jyrsimen vartta lähin hammas leikkaa. Kenttä 8 ilmoittaa jyrsimen halkaisijan kyseisen hampaan kohdalla.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Varoitus" data-i18n-aria-label="aria.warning">

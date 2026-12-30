@@ -185,7 +185,7 @@
   "info.inserts.title": "Frézy s vyměnitelnými destičkami",
   "info.inserts.body": "Ve vlastních rozměrech zadejte řezný průměr tělesa frézy, délku ostří destičky a počet destiček. Podle potřeby se závit frézuje ve více axiálních průchodech. Zkontrolujte CNC program.",
   "info.taperedThreads.title": "Kuželové závity",
-  "info.taperedThreads.body": "Pole 4 zobrazuje průměr závitu v měřicí rovině. Výchozí hodnotou v poli 8 je katalogový průměr frézy na posledním úplném zubu nejblíže stopce. SmiProg vypočítá programovací průměr v místě tohoto zubu.",
+  "info.taperedThreads.body": "U závitů NPT, NPTF a Rc (BSPT) používá SmiProg hodnotu z pole 4 přímo, bez korekce hloubky. Zadejte průměr závitu v místě záběru zubu frézy nejblíže stopce. Pole 8 udává průměr frézy u tohoto zubu.",
   "info.warning.title": "Varování",
   "info.warning.body": "Řezné podmínky jsou doporučené počáteční hodnoty. Mohou vyžadovat úpravu podle materiálu, tuhosti stroje, upnutí, seřízení nástroje, chlazení a odvodu třísek. SmiCut neodpovídá za škody způsobené použitím CNC programu nebo doporučených řezných podmínek.",
   "materialSelector.welcomeTitle": "Jaký materiál budete obrábět?",
@@ -397,12 +397,9 @@
   "jobs.new": "Nová úloha",
   "jobs.prices": "Zahrnout cenové údaje",
   "pipe.verify": "Porovnejte hodnotu v poli 8 s laserovým značením. Před zahájením výroby zkontrolujte první závit závitovým kalibrem.",
-  "pipe.taperVerify": "Jako výchozí hodnotu použijte katalogový průměr v poli 8. Před zahájením výroby zkontrolujte první závit závitovým kalibrem.",
-  "pipe.tooth": "Od špičky k poslednímu úplnému zubu u stopky (mm)",
-  "pipe.gauge": "Hloubka měřicí roviny od čela (mm)",
-  "pipe.measure": "Zkontrolujte polohu referenčního zubu a hloubku měřicí roviny. Při otevření úlohy zadejte tyto hodnoty znovu.",
+  "pipe.taperDiameter": "Ověřte, zda průměr v poli 4 odpovídá průměru závitu v místě záběru zubu.",
+  "pipe.gauge": "Před zahájením výroby zkontrolujte první závit závitovým kalibrem.",
   "pipe.estimate": "Orientační řezné podmínky. Před obráběním ověřte rozměry nástroje.",
   "pipe.catalogue": "Pro vytvoření CNC programu vyberte z katalogu vhodnou plnoprofilovou frézu.",
-  "pipe.legacy": "Tento rozměr již není podporován. Vyberte normalizovaný rozměr závitu.",
-  "pipe.program": "Programovací průměr u referenčního zubu"
+  "pipe.legacy": "Tento rozměr již není podporován. Vyberte normalizovaný rozměr závitu."
 }

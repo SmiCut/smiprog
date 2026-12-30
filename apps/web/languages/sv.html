@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Från spetsen till sista hela tanden närmast skaftet (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Mätplanets djup från ändytan (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Korrigera inmatningen för att generera ett CNC-program." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Koniska gängor</h2>
-                <p data-i18n="info.taperedThreads.body">Ruta 4 visar gängdiametern i mätplanet. Utgångsvärdet i ruta 8 är fräsens katalogdiameter vid den sista hela tanden närmast skaftet. SmiProg beräknar programmeringsdiametern vid den tanden.</p>
+                <p data-i18n="info.taperedThreads.body">För NPT, NPTF och Rc (BSPT) använder SmiProg värdet i ruta 4 direkt, utan djupkorrigering. Ange gängdiametern där frästanden närmast skaftet går i ingrepp. Ruta 8 anger fräsens diameter vid den tanden.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Varning" data-i18n-aria-label="aria.warning">

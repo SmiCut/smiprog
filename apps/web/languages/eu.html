@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Puntatik kirtenetik hurbilen dagoen azken hortz osoraino (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Neurketa-planoaren sakonera muturreko aurpegitik (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Zuzendu sarrerak CNC programa sortzeko." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Hari konikoak</h2>
-                <p data-i18n="info.taperedThreads.body">4. eremuak hariaren diametroa erakusten du neurketa-planoan. 8. eremuko hasierako balioa fresaren katalogo-diametroa da, kirtenetik hurbilen dagoen azken hortz osoan neurtua. SmiProg-ek hortz horretan kalkulatzen du programazio-diametroa.</p>
+                <p data-i18n="info.taperedThreads.body">NPT, NPTF eta Rc (BSPT) harietarako, SmiProg-ek zuzenean erabiltzen du 4. eremuko balioa, sakoneraren araberako zuzenketarik gabe. Sartu hariaren diametroa fresaren kirtenetik hurbilen dagoen hortzak ebakitzen duen puntuan. 8. eremuak fresaren diametroa adierazten du hortz horren parean.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Abisua" data-i18n-aria-label="aria.warning">

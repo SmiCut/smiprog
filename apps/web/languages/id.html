@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Dari ujung ke gigi penuh terakhir di dekat tangkai (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Kedalaman bidang ukur dari permukaan ujung (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Perbaiki input untuk menghasilkan program CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Ulir tirus</h2>
-                <p data-i18n="info.taperedThreads.body">Kolom 4 menunjukkan diameter ulir pada bidang ukur. Nilai awal di kolom 8 adalah diameter katalog cutter pada gigi penuh terakhir yang paling dekat dengan tangkai. SmiProg menghitung diameter pemrograman pada gigi tersebut.</p>
+                <p data-i18n="info.taperedThreads.body">Untuk NPT, NPTF dan Rc (BSPT), SmiProg langsung menggunakan nilai di kolom 4 tanpa koreksi kedalaman. Masukkan diameter ulir pada kedalaman pemotongan gigi cutter yang paling dekat dengan tangkai. Kolom 8 menunjukkan diameter cutter pada gigi tersebut.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Peringatan" data-i18n-aria-label="aria.warning">

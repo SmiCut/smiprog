@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Fra spissen til siste hele tann nærmest skaftet (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Måleplanets dybde fra endeflaten (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Korriger inndataene for å generere et CNC-program." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Koniske gjenger</h2>
-                <p data-i18n="info.taperedThreads.body">Felt 4 viser gjengediameteren i måleplanet. Startverdien i felt 8 er fresens katalogdiameter ved den siste hele tannen nærmest skaftet. SmiProg beregner programmeringsdiameteren ved denne tannen.</p>
+                <p data-i18n="info.taperedThreads.body">For NPT, NPTF og Rc (BSPT) bruker SmiProg verdien i felt 4 direkte uten dybdekorreksjon. Angi gjengediameteren der tannen nærmest skaftet går i inngrep. Felt 8 angir fresens diameter ved denne tannen.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Advarsel" data-i18n-aria-label="aria.warning">

@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Von der Spitze bis zum letzten vollen Zahn am Schaft (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Tiefe der Messebene ab Stirnfläche (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Korrigieren Sie die Eingaben, um ein CNC-Programm zu generieren." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Konische Gewinde</h2>
-                <p data-i18n="info.taperedThreads.body">Feld 4 zeigt den Gewindedurchmesser in der Messebene. Der Ausgangswert in Feld 8 ist der Katalogdurchmesser des Fräsers am letzten vollen Zahn vor dem Schaft. SmiProg berechnet den Programmierdurchmesser an diesem Zahn.</p>
+                <p data-i18n="info.taperedThreads.body">Bei NPT, NPTF und Rc (BSPT) verwendet SmiProg den Wert in Feld 4 direkt ohne Tiefenkorrektur. Geben Sie den Gewindedurchmesser dort an, wo der dem Schaft nächstgelegene Fräserzahn eingreift. Feld 8 gibt den Fräserdurchmesser an diesem Zahn an.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Warnung" data-i18n-aria-label="aria.warning">

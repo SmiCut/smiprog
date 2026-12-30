@@ -185,7 +185,7 @@
   "info.inserts.title": "Gjengefreser med vendeskjær",
   "info.inserts.body": "Velg Egne verktøymål og angi fresekroppens skjærdiameter, vendeskjærets skjærlengde og antall skjær. Ved behov deles bearbeidingen opp i flere aksielle kutt. Kontroller CNC-programmet før bearbeiding.",
   "info.taperedThreads.title": "Koniske gjenger",
-  "info.taperedThreads.body": "Felt 4 viser gjengediameteren i måleplanet. Startverdien i felt 8 er fresens katalogdiameter ved den siste hele tannen nærmest skaftet. SmiProg beregner programmeringsdiameteren ved denne tannen.",
+  "info.taperedThreads.body": "For NPT, NPTF og Rc (BSPT) bruker SmiProg verdien i felt 4 direkte uten dybdekorreksjon. Angi gjengediameteren der tannen nærmest skaftet går i inngrep. Felt 8 angir fresens diameter ved denne tannen.",
   "info.warning.title": "Advarsel",
   "info.warning.body": "Skjærdataene i SmiProg er anbefalte startverdier. Arbeidsmateriale, maskinstabilitet, oppspenning, verktøyoppsett, kjøling og sponavgang kan kreve justeringer. SmiCut tar ikke ansvar for skader som oppstår ved bruk av programmets CNC-kode eller anbefalte skjærdata.",
   "materialSelector.welcomeTitle": "Hvilket materiale skal du bearbeide?",
@@ -397,12 +397,9 @@
   "jobs.new": "Ny jobb",
   "jobs.prices": "Ta med prisopplysninger",
   "pipe.verify": "Sammenlign verdien i felt 8 med lasermerkingen. Kontroller den første gjengen med en gjengelære før produksjon.",
-  "pipe.taperVerify": "Bruk katalogdiameteren i felt 8 som utgangspunkt. Kontroller den første gjengen med en gjengelære før produksjon.",
-  "pipe.tooth": "Fra spissen til siste hele tann nærmest skaftet (mm)",
-  "pipe.gauge": "Måleplanets dybde fra endeflaten (mm)",
-  "pipe.measure": "Kontroller referansetannens posisjon og måleplanets dybde. Angi verdiene på nytt når du åpner en jobb.",
+  "pipe.taperDiameter": "Kontroller at diameteren i felt 4 gjelder der tannen går i inngrep.",
+  "pipe.gauge": "Kontroller den første gjengen med en gjengelære før produksjon.",
   "pipe.estimate": "Anslåtte skjæredata. Kontroller verktøyets mål før bearbeiding.",
   "pipe.catalogue": "Velg en passende fullprofilfres fra katalogen for å lage CNC-programmet.",
-  "pipe.legacy": "Denne størrelsen støttes ikke lenger. Velg en standard gjengestørrelse.",
-  "pipe.program": "Programmeringsdiameter ved referansetannen"
+  "pipe.legacy": "Denne størrelsen støttes ikke lenger. Velg en standard gjengestørrelse."
 }

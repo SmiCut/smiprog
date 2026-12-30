@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">从刀尖到最靠近刀柄的最后一个完整刀齿的距离（mm）</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">从端面到基准平面的深度（mm）</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="修正输入以生成数控程序。" data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">锥形螺纹</h2>
-                <p data-i18n="info.taperedThreads.body">第 4 栏显示基准平面处的螺纹直径。第 8 栏的初始值为铣刀的目录直径，测量位置是最靠近刀柄的最后一个完整刀齿。SmiProg 在该刀齿位置计算编程直径。</p>
+                <p data-i18n="info.taperedThreads.body">对于 NPT、NPTF 和 Rc (BSPT) 螺纹，SmiProg 直接使用第 4 栏的数值，不做深度补偿。请输入最靠近刀柄的刀齿切削处的螺纹直径。第 8 栏为该刀齿处的铣刀直径。</p>
               </article>
 
               <article class="spg-info-warning" aria-label="警告" data-i18n-aria-label="aria.warning">

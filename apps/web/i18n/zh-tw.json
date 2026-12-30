@@ -185,7 +185,7 @@
   "info.inserts.title": "可換刀片式銑牙刀",
   "info.inserts.body": "選取自訂刀具尺寸，輸入刀體的切削直徑、刀片的刃長與刀片數量。需要時，SmiProg 會透過多次軸向進刀完成整個螺紋長度。加工前請檢查產生的程式。",
   "info.taperedThreads.title": "錐度銑牙",
-  "info.taperedThreads.body": "第 4 欄顯示基準平面處的螺紋直徑。第 8 欄的初始值為銑牙刀的型錄直徑，量測位置是最靠近刀柄的最後一個完整刀齒。SmiProg 在該刀齒位置計算程式設計用直徑。",
+  "info.taperedThreads.body": "對於 NPT、NPTF 和 Rc (BSPT) 螺紋，SmiProg 直接使用第 4 欄的數值，不做深度補償。請輸入最靠近刀柄的刀齒切削處的螺紋直徑。第 8 欄為該刀齒處的銑牙刀直徑。",
   "info.warning.title": "警告",
   "info.warning.body": "SmiProg 中的切削資料為建議起始值。許多因素可能需要調整，包括工件材質、機床穩定性、夾具、刀具設定、冷卻液及切屑排除。SmiCut 不對使用該軟體建議的 CNC 程式或切削資料所造成的損壞負責。",
   "materialSelector.welcomeTitle": "您要加工什麼材料？",
@@ -397,12 +397,9 @@
   "jobs.new": "新增作業",
   "jobs.prices": "包含價格資訊",
   "pipe.verify": "請核對第 8 欄的數值與雷射標記是否一致。量產前請用螺紋規檢驗首件螺紋。",
-  "pipe.taperVerify": "請以第 8 欄的型錄直徑為初始值。量產前請用螺紋規檢驗首件螺紋。",
-  "pipe.tooth": "刀尖至最靠近刀柄的最後一個完整刀齒的距離（mm）",
-  "pipe.gauge": "端面至基準平面的深度（mm）",
-  "pipe.measure": "請檢查基準齒的位置和基準平面的深度。開啟作業時請重新輸入這些數值。",
+  "pipe.taperDiameter": "請確認第 4 欄的直徑與刀齒切削處的螺紋直徑一致。",
+  "pipe.gauge": "量產前請用螺紋規檢驗首件螺紋。",
   "pipe.estimate": "切削參數為估算值。加工前請確認刀具尺寸。",
   "pipe.catalogue": "請從型錄中選擇相符的全牙型銑牙刀，以產生 CNC 程式。",
-  "pipe.legacy": "已不再支援此尺寸。請選擇標準螺紋尺寸。",
-  "pipe.program": "基準齒處的程式設計用直徑"
+  "pipe.legacy": "已不再支援此尺寸。請選擇標準螺紋尺寸。"
 }

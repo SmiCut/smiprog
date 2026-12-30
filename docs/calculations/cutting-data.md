@@ -1,6 +1,6 @@
 # Cutting data and tool inputs
 
-Updated for SmiProg v1.6.4. See the [reference map](README.md).
+Updated for SmiProg v1.6.5. See the [reference map](README.md).
 
 ## Inputs and effective tool
 
@@ -56,9 +56,10 @@ separate geometry matrix. See `getGeometryFactor`, `getMicroGeometryFactor` and
 ## Internal pipe threads
 
 The authoritative rows are in `SmiProgCore.pipeTables`. Field 4,
-**Thread diameter (mm)**, displays the
-theoretical major diameter at the gauge plane rounded to 0.001 mm. Calculation
-retains source precision. Profile, size and TPI identify the row. The nominal
+**Thread diameter (mm)**, starts at the theoretical major diameter rounded
+to 0.001 mm. NPSF retains source precision. For tapered profiles, Milling
+and Compare use the value in field 4 directly, as in SmiProg Excel.
+Profile, size and TPI identify the row independently of edits. The nominal
 stock OD remains a catalogue filter and v1 job key. Existing G and PG dimensions
 retain their prior meaning.
 
@@ -67,9 +68,7 @@ retain their prior meaning.
   The minimum major diameter 9.929 mm and the nominal stock OD 10.287 mm
   describe different dimensions. Neither supplies the tool path.
 - **NPT and NPTF** use E1 in inches multiplied by 25.4 at the reference plane.
-  Depth defaults to zero at the part face. Check the reference plane on chamfers.
-- **Rc (BSPT)** uses ten ISO 7-1 rows with a default gauge depth of half a pitch
-  inside the face. The user can enter a different verified gauge reference.
+- **Rc (BSPT)** uses ten ISO 7-1 rows.
 
 SmiProg uses the theoretical major diameter of the workpiece paired with
 the effective cutter outside diameter dL in field 8. For NPSF, use the
@@ -87,27 +86,26 @@ Let P = 25.4 / TPI before rounding. At the gauge plane the major diameter D is
 - NPT uses the basic major diameter `D = target + 0.8 × P`.
 - Rc uses the tabulated basic major diameter at the gauge plane.
 
-For straight NPSF use Dprog = D. For tapered threads, let L be thread length,
-t the distance from tip to last full tooth near the shank and q the rounded
-lead-in rise. At the deeper end of the finishing orbit the depth x = L − t − q
-is positive into the part. Use `Dprog = D − (x − gaugeDepth) / 16`.
-The nominal finishing radius is `(Dprog − dL) / 2`. Both hands reference
-the same lower end. See [post validation](cnc-motion-and-validation.md).
+For straight NPSF use Dprog = D. For NPT, NPTF and Rc, D is a starting
+suggestion. Set field 4 to the workpiece diameter where the cutter tooth
+nearest the shank engages (SmiProg_230915.xlsx, INFO!U27:U28 and CNC!C14).
+Dprog is exactly the numeric value in field 4. Thread length, tooth position
+and gauge depth do not modify it. No tooth position is inferred from the
+cutting length or pitch. The nominal finishing radius is (Dprog − dL) / 2.
+For the actual programmed radii and rounding see
+[post validation](cnc-motion-and-validation.md#tapered-milling).
 
-When comparing with SmiProg Excel, field 4 gives D for straight NPSF.
-For a taper use Dprog at the reference tooth. The UI shows three decimals
-while the calculation keeps full precision. Differences at rounding
-boundaries and different postprocessors can affect the generated motion.
-The saved job uses the nominal size key. On import the named size and TPI
-must match before accepting its nominal key, old displayed pitch diameter
-or current displayed major diameter.
+The v1 job keeps the nominal stock OD as its size key. On import the named
+size and TPI must match the nominal key, old displayed pitch diameter or
+current displayed major diameter. An optional programDiameter string on a
+tapered draft preserves manual edits to field 4. Check the entered diameter
+when opening the file in an app that may ignore this extension.
 
 Use a matching full-profile catalogue tool and verify the value in field 8.
-The tapered reference tooth must lie within the cutting length and the gauge
-depth must be in [0,L). The catalogue conflict for XB1616E22_14NPT_AC
-restricts it to NPT 3/4 and L ≤ 22.68 mm pending confirmation. Retired sizes
-and inconsistent jobs require reselection. Taper references are session-only.
-Recheck them after opening a job, changing size, article or marking.
+A tapered diameter below the selected cutter's minimum blocks calculation.
+The catalogue conflict for XB1616E22_14NPT_AC restricts it to NPT 3/4 and
+L ≤ 22.68 mm pending confirmation. Retired sizes and inconsistent jobs
+require reselection.
 
 References include [ASME B1.20.3, tables 3 and 6](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.3.1976.pdf#page=20),
 [ASME B1.20.1, table 2](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.1.2013.pdf#page=12),

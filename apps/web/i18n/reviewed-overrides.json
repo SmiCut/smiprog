@@ -23,7 +23,7 @@
     "info.inserts.title": "Vändskärsgängfräsar",
     "info.inserts.body": "Välj Egna verktygsmått och ange fräskroppens skärdiameter, vändskärets skärkantlängd och antal skär. Vid behov delas bearbetningen upp i flera axiella pass. Verifiera CNC-programmet före bearbetning.",
     "info.toolCompensation.body": "Med SmiProg används verktygskompenseringen endast för mindre justeringar. Det minskar risken för problem vid radiekompensering på korta förflyttningar. Ange därför ett värde nära noll för diameterkompenseringen i styrsystemets verktygsregister.",
-    "info.taperedThreads.body": "Ruta 4 visar gängdiametern i mätplanet. Utgångsvärdet i ruta 8 är fräsens katalogdiameter vid den sista hela tanden närmast skaftet. SmiProg beräknar programmeringsdiametern vid den tanden.",
+    "info.taperedThreads.body": "För NPT, NPTF och Rc (BSPT) använder SmiProg värdet i ruta 4 direkt, utan djupkorrigering. Ange gängdiametern där frästanden närmast skaftet går i ingrepp. Ruta 8 anger fräsens diameter vid den tanden.",
     "info.figureAlt": "Måttskiss för gängfräsning med gängdiameter, stigning, gänglängd, skärlängd, säkerhetsavstånd och fräsdiameter.",
     "info.beforeMachining.title": "Före bearbetning",
     "info.shortCuttingLength.body": "Om verktygets skärkantlängd är kortare än gänglängden gör SmiProg gängan i flera axiella pass när verktygstypen tillåter det.",
@@ -89,7 +89,7 @@
     "info.inserts.title": "Thread Milling Cutters with Indexable Inserts",
     "info.inserts.body": "Choose custom tool dimensions and enter the cutting diameter of the cutter body, the cutting edge length of the insert and the number of inserts. When needed, SmiProg produces the full thread length in several axial passes. Verify the generated program before machining.",
     "info.taperedThreads.title": "Tapered Threads",
-    "info.taperedThreads.body": "Field 4 shows the thread diameter at the gauge plane. Field 8 starts with the catalogue diameter of the cutter at the last full tooth nearest the shank. SmiProg calculates the programming diameter at that tooth.",
+    "info.taperedThreads.body": "For NPT, NPTF and Rc (BSPT), SmiProg uses field 4 directly, without depth correction. Enter the thread diameter where the cutter tooth nearest the shank engages. Field 8 is the cutter diameter at that tooth.",
     "info.warning.title": "Warning",
     "info.warning.body": "The cutting data in SmiProg is recommended starting data. Many factors can require adjustments, including workpiece material, machine stability, fixturing, tool setup, coolant and chip evacuation. SmiCut does not take responsibility for damage caused by using the CNC program or cutting data recommended by the software."
   },
@@ -128,7 +128,7 @@
     "info.inserts.title": "Gevindfræsere med vendeskær",
     "info.inserts.body": "Vælg brugerdefinerede værktøjsdimensioner, og angiv fræserkroppens skærediameter, vendeskærets skærekantslængde og antal skær. Ved behov udfører SmiProg hele gevindlængden i flere aksiale gennemløb. Kontrollér det genererede program før bearbejdning.",
     "info.taperedThreads.title": "Koniske gevind",
-    "info.taperedThreads.body": "Felt 4 viser gevinddiameteren i måleplanet. Startværdien i felt 8 er fræserens katalogdiameter ved den sidste hele tand nærmest skaftet. SmiProg beregner programmeringsdiameteren ved denne tand.",
+    "info.taperedThreads.body": "Ved NPT, NPTF og Rc (BSPT) bruger SmiProg værdien i felt 4 direkte uden dybdekorrektion. Angiv gevinddiameteren dér, hvor fræsertanden nærmest skaftet går i indgreb. Felt 8 angiver fræserens diameter ved denne tand.",
     "info.warning.title": "Advarsel",
     "info.warning.body": "Skæredataene i SmiProg er anbefalede startværdier. Mange faktorer kan kræve justeringer, herunder emnemateriale, maskinstabilitet, opspænding, værktøjsudrustning, køling og spånafgang. SmiCut påtager sig intet ansvar for skader som følge af brug af CNC-programmet eller de skæredata, softwaren anbefaler.",
     "result.feedThreadDiameter": "Tilspænding ved gevinddiameteren",
@@ -189,7 +189,7 @@
     "info.inserts.title": "Gewindefräser mit Wendeschneidplatten",
     "info.inserts.body": "Wählen Sie benutzerdefinierte Werkzeugabmessungen und geben Sie den Schneidendurchmesser des Fräserkörpers, die Schneidenlänge der Wendeschneidplatte und die Anzahl der Wendeschneidplatten ein. Bei Bedarf erzeugt SmiProg die gesamte Gewindelänge in mehreren axialen Durchgängen. Prüfen Sie das erzeugte Programm vor der Bearbeitung.",
     "info.taperedThreads.title": "Konische Gewinde",
-    "info.taperedThreads.body": "Feld 4 zeigt den Gewindedurchmesser in der Messebene. Der Ausgangswert in Feld 8 ist der Katalogdurchmesser des Fräsers am letzten vollen Zahn vor dem Schaft. SmiProg berechnet den Programmierdurchmesser an diesem Zahn.",
+    "info.taperedThreads.body": "Bei NPT, NPTF und Rc (BSPT) verwendet SmiProg den Wert in Feld 4 direkt ohne Tiefenkorrektur. Geben Sie den Gewindedurchmesser dort an, wo der dem Schaft nächstgelegene Fräserzahn eingreift. Feld 8 gibt den Fräserdurchmesser an diesem Zahn an.",
     "info.warning.title": "Warnung",
     "info.warning.body": "Die in SmiProg angegebenen Schnittdaten sind empfohlene Startwerte. Viele Faktoren können Anpassungen erforderlich machen, darunter Werkstoff, Maschinenstabilität, Spannmittel, Werkzeugaufnahme, Kühlschmierstoff und Späneabfuhr. SmiCut übernimmt keine Haftung für Schäden, die durch die Verwendung des von der Software empfohlenen CNC-Programms oder der Schnittdaten entstehen."
   },
@@ -228,7 +228,7 @@
     "info.inserts.title": "Herramientas con plaquitas",
     "info.inserts.body": "Seleccione dimensiones de herramienta personalizadas e introduzca el diámetro de corte del cuerpo de la fresa, la longitud de corte de la plaquita y el número de plaquitas. Si es necesario, SmiProg completa toda la longitud de la rosca en varias pasadas axiales. Compruebe el programa generado antes del mecanizado.",
     "info.taperedThreads.title": "Roscas cónicas",
-    "info.taperedThreads.body": "El campo 4 muestra el diámetro de la rosca en el plano de medición. El valor inicial del campo 8 es el diámetro de catálogo de la fresa en el último diente completo junto al mango. SmiProg calcula el diámetro de programación en ese diente.",
+    "info.taperedThreads.body": "Para NPT, NPTF y Rc (BSPT), SmiProg usa el valor del campo 4 directamente, sin corrección de profundidad. Introduzca el diámetro de la rosca donde corta el diente de la fresa más cercano al mango. El campo 8 indica el diámetro de la fresa en ese diente.",
     "info.warning.title": "Advertencia",
     "info.warning.body": "Los datos de corte en SmiProg son datos iniciales recomendados. Muchos factores pueden requerir ajustes, incluyendo el material de la pieza, la estabilidad de la máquina, la fijación, la configuración de la herramienta, el refrigerante y la evacuación de virutas. SmiCut no se hace responsable de los daños causados por el uso del programa CNC o de los datos de corte recomendados por el software."
   },
@@ -267,7 +267,7 @@
     "info.inserts.title": "Fraises à fileter à plaquettes indexables",
     "info.inserts.body": "Choisissez les dimensions d’outil personnalisées et saisissez le diamètre de coupe du corps de fraise, la longueur de coupe de la plaquette et le nombre de plaquettes. Si nécessaire, SmiProg réalise toute la longueur du filetage en plusieurs passes axiales. Vérifiez le programme généré avant l’usinage.",
     "info.taperedThreads.title": "Filetages coniques",
-    "info.taperedThreads.body": "Le champ 4 indique le diamètre du filetage dans le plan de jauge. La valeur initiale du champ 8 est le diamètre de la fraise indiqué au catalogue pour la dernière dent complète côté queue. SmiProg calcule le diamètre de programmation au niveau de cette dent.",
+    "info.taperedThreads.body": "Pour les filetages NPT, NPTF et Rc (BSPT), SmiProg utilise directement la valeur du champ 4 sans correction de profondeur. Saisissez le diamètre du filetage au point où la dent de la fraise la plus proche de la queue entre en prise. Le champ 8 indique le diamètre de la fraise au niveau de cette dent.",
     "info.warning.title": "Avertissement",
     "info.warning.body": "Les données de coupe dans SmiProg sont des données de départ recommandées. De nombreux facteurs peuvent nécessiter des ajustements, notamment la matière de la pièce, la stabilité de la machine, le serrage, le montage de l'outil, le fluide de refroidissement et l'évacuation des copeaux. SmiCut décline toute responsabilité en cas de dommages causés par l'utilisation du programme CNC ou des données de coupe recommandées par le logiciel."
   },
@@ -306,7 +306,7 @@
     "info.inserts.title": "Frese a filettare ad inserti intercambiabili",
     "info.inserts.body": "Selezionare le dimensioni personalizzate dell’utensile e inserire il diametro di taglio del corpo fresa, la lunghezza tagliente dell’inserto e il numero di inserti. Se necessario, SmiProg esegue l’intera lunghezza del filetto in più passate assiali. Verificare il programma generato prima della lavorazione.",
     "info.taperedThreads.title": "Filettature coniche",
-    "info.taperedThreads.body": "Il campo 4 indica il diametro del filetto sul piano di misura. Il valore iniziale del campo 8 è il diametro di catalogo della fresa in corrispondenza dell’ultimo dente completo vicino al codolo. SmiProg calcola il diametro di programmazione in quel punto.",
+    "info.taperedThreads.body": "Per NPT, NPTF e Rc (BSPT), SmiProg usa direttamente il valore del campo 4 senza correzione di profondità. Inserire il diametro del filetto nel punto in cui lavora il dente della fresa più vicino al codolo. Il campo 8 indica il diametro della fresa in corrispondenza di quel dente.",
     "info.warning.title": "Avviso",
     "info.warning.body": "I dati di taglio in SmiProg sono dati di avvio consigliati. Molti fattori possono richiedere regolazioni, tra cui il materiale del pezzo, la stabilità della macchina, il fissaggio, la configurazione dell'utensile, il refrigerante e l'evacuazione dei trucioli. SmiCut non si assume la responsabilità per danni causati dall'utilizzo del programma CNC o dei dati di taglio consigliati dal software."
   },
@@ -345,7 +345,7 @@
     "info.inserts.title": "Váltólapkás menetmarók",
     "info.inserts.body": "Válassza az egyéni szerszámméreteket, és adja meg a marótest forgácsolóátmérőjét, a lapka élhosszát és a lapkák számát. Szükség esetén a SmiProg több axiális fogásban készíti el a teljes menethosszt. Megmunkálás előtt ellenőrizze a létrehozott programot.",
     "info.taperedThreads.title": "Kúpos menetek",
-    "info.taperedThreads.body": "A 4. mező a mérősíkban érvényes menetátmérőt mutatja. A 8. mező kezdőértéke a maró katalógus szerinti átmérője a szárhoz legközelebbi utolsó teljes fognál. A SmiProg ennél a fognál számítja ki a programozási átmérőt.",
+    "info.taperedThreads.body": "NPT, NPTF és Rc (BSPT) meneteknél a SmiProg közvetlenül, mélységkorrekció nélkül használja a 4. mező értékét. Azon a mélységen adja meg a menetátmérőt, ahol a maró szárához legközelebbi fog dolgozik. A 8. mező a maró átmérőjét adja meg ennél a fognál.",
     "info.warning.title": "Figyelmeztetés",
     "info.warning.body": "A SmiProg-ban szereplő forgácsolási adatok ajánlott kiindulási értékek. Számos tényező befolyásolhatja azokat, például a megmunkálandó anyag, a gép stabilitása, a megfogás, a szerszámbekötés, a hűtés és a forgácselvezetés. A SmiCut nem vállal felelősséget a szoftver által ajánlott CNC-program vagy forgácsolási adatok használatából eredő károkért."
   },
@@ -384,7 +384,7 @@
     "info.inserts.title": "Draadfrezen met wisselplaten",
     "info.inserts.body": "Kies aangepaste gereedschapsafmetingen en voer de snijdiameter van de freesbody, de snijlengte van de wisselplaat en het aantal wisselplaten in. Indien nodig maakt SmiProg de volledige schroefdraadlengte in meerdere axiale gangen. Controleer het gegenereerde programma vóór de bewerking.",
     "info.taperedThreads.title": "Conische schroefdraad",
-    "info.taperedThreads.body": "Veld 4 toont de schroefdraaddiameter in het meetvlak. De beginwaarde in veld 8 is de catalogusdiameter van de frees bij de laatste volledige tand aan de schachtzijde. SmiProg berekent de programmeerdiameter bij die tand.",
+    "info.taperedThreads.body": "Voor NPT, NPTF en Rc (BSPT) gebruikt SmiProg de waarde in veld 4 rechtstreeks, zonder dieptecorrectie. Vul de schroefdraaddiameter in op de diepte waar de freestand het dichtst bij de schacht aangrijpt. Veld 8 geeft de freesdiameter bij die tand aan.",
     "info.warning.title": "Waarschuwing",
     "info.warning.body": "De snijgegevens in SmiProg zijn aanbevolen startwaarden. Veel factoren kunnen aanpassingen vereisen, waaronder werkstukmateriaal, machine-stabiliteit, spanmiddelen, gereedschapsopstelling, koelmiddel en spaanafvoer. SmiCut aanvaardt geen aansprakelijkheid voor schade veroorzaakt door het gebruik van het CNC-programma of de door de software aanbevolen snijgegevens."
   },
@@ -423,7 +423,7 @@
     "info.inserts.title": "Głowice frezujące gwinty z płytką wymienną",
     "info.inserts.body": "Wybierz niestandardowe wymiary narzędzia i wprowadź średnicę skrawania korpusu freza, długość krawędzi skrawającej płytki oraz liczbę płytek. W razie potrzeby SmiProg wykonuje całą długość gwintu w kilku przejściach osiowych. Sprawdź wygenerowany program przed obróbką.",
     "info.taperedThreads.title": "Gwinty stożkowe",
-    "info.taperedThreads.body": "Pole 4 pokazuje średnicę gwintu w płaszczyźnie pomiarowej. Wartość początkowa w polu 8 to średnica katalogowa frezu na ostatnim pełnym zębie najbliżej chwytu. SmiProg oblicza średnicę do programowania w miejscu tego zęba.",
+    "info.taperedThreads.body": "Dla gwintów NPT, NPTF i Rc (BSPT) SmiProg używa wartości z pola 4 bezpośrednio, bez korekty głębokości. Podaj średnicę gwintu w miejscu, w którym skrawa ząb frezu położony najbliżej chwytu. Pole 8 określa średnicę frezu na tym zębie.",
     "info.warning.title": "Ostrzeżenie",
     "info.warning.body": "Dane skrawania w SmiProg są zalecanymi wartościami początkowymi. Wiele czynników może wymagać ich korekty, między innymi materiał przedmiotu, stabilność maszyny, mocowanie, ustawienie narzędzia, chłodzenie i odprowadzanie wiórów. SmiCut nie ponosi odpowiedzialności za szkody wynikające z użycia programu CNC lub danych skrawania zalecanych przez oprogramowanie."
   },
@@ -462,7 +462,7 @@
     "info.inserts.title": "Резьбофрезы со сменными режущими пластинами",
     "info.inserts.body": "Выберите пользовательские размеры инструмента и введите диаметр резания корпуса фрезы, длину режущей кромки пластины и число пластин. При необходимости SmiProg обрабатывает всю длину резьбы за несколько осевых проходов. Проверьте сформированную программу перед обработкой.",
     "info.taperedThreads.title": "Коническая резьба",
-    "info.taperedThreads.body": "В поле 4 указан диаметр резьбы в основной плоскости. Исходное значение в поле 8 — каталожный диаметр фрезы по последнему полному зубу у хвостовика. SmiProg рассчитывает диаметр программирования в сечении этого зуба.",
+    "info.taperedThreads.body": "Для резьб NPT, NPTF и Rc (BSPT) SmiProg использует значение поля 4 напрямую, без поправки на глубину. Введите диаметр резьбы на глубине, где работает ближайший к хвостовику зуб фрезы. В поле 8 указывается диаметр фрезы по этому зубу.",
     "info.warning.title": "Предупреждение",
     "info.warning.body": "Режимы резания в SmiProg являются рекомендуемыми начальными данными. Многие факторы могут потребовать корректировок, включая материал заготовки, стабильность станка, закрепление, настройку инструмента, систему охлаждения и удаление стружки. SmiCut не несет ответственности за повреждения, вызванные использованием программы для ЧПУ или режимов резания, рекомендованных программой."
   },
@@ -501,7 +501,7 @@
     "info.inserts.title": "スローアウェイチップのねじ切りカッタ",
     "info.inserts.body": "カスタム工具寸法を選び、カッタ本体の刃径、チップの刃長、チップの数を入力してください。必要に応じて、SmiProgは軸方向に複数のパスでねじ全長を加工します。加工前に生成されたプログラムを確認してください。",
     "info.taperedThreads.title": "テーパーねじ",
-    "info.taperedThreads.body": "入力欄4はゲージ平面でのねじ径を示します。入力欄8の初期値は、シャンクに最も近い最後の完全刃でのカタログ径です。SmiProgはこの刃の位置でプログラミング径を計算します。",
+    "info.taperedThreads.body": "NPT、NPTF、Rc（BSPT）では、SmiProgは深さ補正を行わず、入力欄4の値をそのまま使用します。シャンクに最も近い刃が切削する位置でのねじ径を入力してください。入力欄8はその刃の位置での工具径です。",
     "info.warning.title": "警告",
     "info.warning.body": "SmiProgの切削条件は推奨される初期値です。被削材、機械の安定性、治具、工具セット、冷却液、切粉排出など、多くの要因により調整が必要になる場合があります。SmiCutは、本ソフトウェアが推奨するCNCプログラムや切削条件の使用により生じた損害について一切責任を負いません。"
   },
@@ -540,7 +540,7 @@
     "info.inserts.title": "可转位螺纹铣刀",
     "info.inserts.body": "选择自定义刀具尺寸，输入刀体的切削直径、刀片的切削刃长度和刀片数量。需要时，SmiProg 会通过多次轴向走刀加工全部螺纹长度。加工前请检查生成的程序。",
     "info.taperedThreads.title": "锥形螺纹",
-    "info.taperedThreads.body": "第 4 栏显示基准平面处的螺纹直径。第 8 栏的初始值为铣刀的目录直径，测量位置是最靠近刀柄的最后一个完整刀齿。SmiProg 在该刀齿位置计算编程直径。",
+    "info.taperedThreads.body": "对于 NPT、NPTF 和 Rc (BSPT) 螺纹，SmiProg 直接使用第 4 栏的数值，不做深度补偿。请输入最靠近刀柄的刀齿切削处的螺纹直径。第 8 栏为该刀齿处的铣刀直径。",
     "info.warning.title": "警告",
     "info.warning.body": "SmiProg 中的切削数据为推荐的初始数据。许多因素可能需要调整，包括工件材质、机床稳定性、夹具、刀具安装、冷却液及排屑情况。SmiCut 不对使用该软件推荐的 CNC 程序或切削数据造成的损坏承担责任。"
   },
@@ -579,7 +579,7 @@
     "info.inserts.title": "可換刀片式銑牙刀",
     "info.inserts.body": "選取自訂刀具尺寸，輸入刀體的切削直徑、刀片的刃長與刀片數量。需要時，SmiProg 會透過多次軸向進刀完成整個螺紋長度。加工前請檢查產生的程式。",
     "info.taperedThreads.title": "錐度銑牙",
-    "info.taperedThreads.body": "第 4 欄顯示基準平面處的螺紋直徑。第 8 欄的初始值為銑牙刀的型錄直徑，量測位置是最靠近刀柄的最後一個完整刀齒。SmiProg 在該刀齒位置計算程式設計用直徑。",
+    "info.taperedThreads.body": "對於 NPT、NPTF 和 Rc (BSPT) 螺紋，SmiProg 直接使用第 4 欄的數值，不做深度補償。請輸入最靠近刀柄的刀齒切削處的螺紋直徑。第 8 欄為該刀齒處的銑牙刀直徑。",
     "info.warning.title": "警告",
     "info.warning.body": "SmiProg 中的切削資料為建議起始值。許多因素可能需要調整，包括工件材質、機床穩定性、夾具、刀具設定、冷卻液及切屑排除。SmiCut 不對使用該軟體建議的 CNC 程式或切削資料所造成的損壞負責。"
   },
@@ -618,7 +618,7 @@
     "info.inserts.title": "교환용 인서트를 사용하는 쓰레드 밀링 커터",
     "info.inserts.body": "사용자 지정 공구 치수를 선택하고 커터 몸체의 절삭 직경, 인서트의 절삭날 길이 및 인서트 수를 입력하십시오. 필요한 경우 SmiProg가 여러 축 방향 패스로 전체 나사 길이를 가공합니다. 가공 전에 생성된 프로그램을 확인하십시오.",
     "info.taperedThreads.title": "테이퍼 나사",
-    "info.taperedThreads.body": "4번 입력란에는 게이지 평면에서의 나사 직경이 표시됩니다. 8번 입력란의 초기값은 생크에 가장 가까운 마지막 완전한 날에서 측정한 카탈로그 직경입니다. SmiProg는 이 날의 위치에서 프로그래밍 직경을 계산합니다.",
+    "info.taperedThreads.body": "NPT, NPTF 및 Rc(BSPT)의 경우 SmiProg는 깊이 보정 없이 4번 입력란의 값을 그대로 사용합니다. 생크에 가장 가까운 날이 절삭하는 위치의 나사 직경을 입력하세요. 8번 입력란은 해당 날의 위치에서 측정한 커터 직경입니다.",
     "info.warning.title": "경고",
     "info.warning.body": "SmiProg의 절삭 데이터는 권장 시작 데이터입니다. 작업물 소재, 기계 안정성, 고정구, 공구 설정, 냉각 및 칩 배출 등 여러 요인으로 인해 조정이 필요할 수 있습니다. SmiCut은 이 소프트웨어가 권장하는 CNC 프로그램 또는 절삭 데이터 사용으로 인한 손상에 대해 책임지지 않습니다."
   },
@@ -657,7 +657,7 @@
     "info.inserts.title": "Thread Mills dengan Insert",
     "info.inserts.body": "Pilih dimensi tool kustom dan masukkan diameter potong badan cutter, panjang mata potong insert, serta jumlah insert. Jika diperlukan, SmiProg mengerjakan seluruh panjang ulir dalam beberapa lintasan aksial. Periksa program yang dihasilkan sebelum pemesinan.",
     "info.taperedThreads.title": "Ulir tirus",
-    "info.taperedThreads.body": "Kolom 4 menunjukkan diameter ulir pada bidang ukur. Nilai awal di kolom 8 adalah diameter katalog cutter pada gigi penuh terakhir yang paling dekat dengan tangkai. SmiProg menghitung diameter pemrograman pada gigi tersebut.",
+    "info.taperedThreads.body": "Untuk NPT, NPTF dan Rc (BSPT), SmiProg langsung menggunakan nilai di kolom 4 tanpa koreksi kedalaman. Masukkan diameter ulir pada kedalaman pemotongan gigi cutter yang paling dekat dengan tangkai. Kolom 8 menunjukkan diameter cutter pada gigi tersebut.",
     "info.warning.title": "Peringatan",
     "info.warning.body": "Data pemotongan di SmiProg adalah data awal yang disarankan. Banyak faktor dapat memerlukan penyesuaian, termasuk material benda kerja, stabilitas mesin, penjepitan, setup alat, pendingin, dan pembuangan serpihan. SmiCut tidak bertanggung jawab atas kerusakan yang disebabkan oleh penggunaan program CNC atau data pemotongan yang direkomendasikan oleh perangkat lunak."
   },

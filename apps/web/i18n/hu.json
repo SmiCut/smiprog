@@ -185,7 +185,7 @@
   "info.inserts.title": "Váltólapkás menetmarók",
   "info.inserts.body": "Válassza az egyéni szerszámméreteket, és adja meg a marótest forgácsolóátmérőjét, a lapka élhosszát és a lapkák számát. Szükség esetén a SmiProg több axiális fogásban készíti el a teljes menethosszt. Megmunkálás előtt ellenőrizze a létrehozott programot.",
   "info.taperedThreads.title": "Kúpos menetek",
-  "info.taperedThreads.body": "A 4. mező a mérősíkban érvényes menetátmérőt mutatja. A 8. mező kezdőértéke a maró katalógus szerinti átmérője a szárhoz legközelebbi utolsó teljes fognál. A SmiProg ennél a fognál számítja ki a programozási átmérőt.",
+  "info.taperedThreads.body": "NPT, NPTF és Rc (BSPT) meneteknél a SmiProg közvetlenül, mélységkorrekció nélkül használja a 4. mező értékét. Azon a mélységen adja meg a menetátmérőt, ahol a maró szárához legközelebbi fog dolgozik. A 8. mező a maró átmérőjét adja meg ennél a fognál.",
   "info.warning.title": "Figyelmeztetés",
   "info.warning.body": "A SmiProg-ban szereplő forgácsolási adatok ajánlott kiindulási értékek. Számos tényező befolyásolhatja azokat, például a megmunkálandó anyag, a gép stabilitása, a megfogás, a szerszámbekötés, a hűtés és a forgácselvezetés. A SmiCut nem vállal felelősséget a szoftver által ajánlott CNC-program vagy forgácsolási adatok használatából eredő károkért.",
   "materialSelector.welcomeTitle": "Milyen anyagot szeretne megmunkálni?",
@@ -397,12 +397,9 @@
   "jobs.new": "Új munka",
   "jobs.prices": "Áradatok mellékelése",
   "pipe.verify": "Vesse össze a 8. mező értékét a lézeres jelöléssel. Gyártás előtt ellenőrizze az első menetet menetidomszerrel.",
-  "pipe.taperVerify": "A 8. mezőben szereplő katalógus szerinti átmérőt használja kiindulási értékként. Gyártás előtt ellenőrizze az első menetet menetidomszerrel.",
-  "pipe.tooth": "A csúcstól a szárhoz legközelebbi utolsó teljes fogig (mm)",
-  "pipe.gauge": "A mérősík mélysége a homlokfelülettől (mm)",
-  "pipe.measure": "Ellenőrizze a referenciafog helyzetét és a mérősík mélységét. A munka megnyitásakor adja meg újra ezeket az értékeket.",
+  "pipe.taperDiameter": "Ellenőrizze, hogy a 4. mezőben megadott menetátmérő a fog kapcsolódási mélységére vonatkozik-e.",
+  "pipe.gauge": "Gyártás előtt ellenőrizze az első menetet menetidomszerrel.",
   "pipe.estimate": "Becsült forgácsolási adatok. Megmunkálás előtt ellenőrizze a szerszám méreteit.",
   "pipe.catalogue": "A CNC-program létrehozásához válasszon a katalógusból megfelelő teljes profilú marót.",
-  "pipe.legacy": "Ez a méret már nem támogatott. Válasszon szabványos menetméretet.",
-  "pipe.program": "Programozási átmérő a referenciafognál"
+  "pipe.legacy": "Ez a méret már nem támogatott. Válasszon szabványos menetméretet."
 }

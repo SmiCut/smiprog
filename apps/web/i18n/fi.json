@@ -185,7 +185,7 @@
   "info.inserts.title": "Vaihtopalakierrejyrsimet",
   "info.inserts.body": "Anna omissa mitoissa jyrsinrungon leikkuuhalkaisija, teräpalan leikkuupituus ja palojen määrä. Tarvittaessa kierre koneistetaan usealla aksiaalisella työstökerralla. Tarkista CNC-ohjelma.",
   "info.taperedThreads.title": "Kartiokierteet",
-  "info.taperedThreads.body": "Kenttä 4 näyttää kierteen halkaisijan mittatasossa. Kentän 8 lähtöarvo on jyrsimen luettelohalkaisija vartta lähimmän täyden hampaan kohdalla. SmiProg laskee ohjelmointihalkaisijan tämän hampaan kohdalla.",
+  "info.taperedThreads.body": "NPT-, NPTF- ja Rc (BSPT) -kierteissä SmiProg käyttää kentän 4 arvoa suoraan ilman syvyyskorjausta. Syötä kierteen halkaisija siltä syvyydeltä, jolla jyrsimen vartta lähin hammas leikkaa. Kenttä 8 ilmoittaa jyrsimen halkaisijan kyseisen hampaan kohdalla.",
   "info.warning.title": "Varoitus",
   "info.warning.body": "Lastuamisarvot ovat suositeltuja lähtöarvoja. Materiaali, koneen tukevuus, kiinnitys, työkaluasetus, jäähdytys ja lastunpoisto voivat vaatia säätöjä. SmiCut ei vastaa CNC-ohjelman tai suositeltujen lastuamisarvojen käytöstä aiheutuvista vahingoista.",
   "materialSelector.welcomeTitle": "Mitä materiaalia koneistat?",
@@ -397,12 +397,9 @@
   "jobs.new": "Uusi työ",
   "jobs.prices": "Sisällytä hintatiedot",
   "pipe.verify": "Vertaa kentän 8 arvoa lasermerkintään. Tarkista ensimmäinen kierre kierretulkilla ennen tuotannon aloittamista.",
-  "pipe.taperVerify": "Käytä kentän 8 luettelohalkaisijaa lähtöarvona. Tarkista ensimmäinen kierre kierretulkilla ennen tuotannon aloittamista.",
-  "pipe.tooth": "Kärjestä vartta lähimpään täyteen hampaaseen (mm)",
-  "pipe.gauge": "Mittatason syvyys päätypinnasta (mm)",
-  "pipe.measure": "Tarkista vertailuhampaan sijainti ja mittatason syvyys. Syötä nämä arvot uudelleen, kun avaat työn.",
+  "pipe.taperDiameter": "Varmista, että kentän 4 halkaisija vastaa kierteen halkaisijaa hampaan lastuamissyvyydellä.",
+  "pipe.gauge": "Tarkista ensimmäinen kierre kierretulkilla ennen tuotannon aloittamista.",
   "pipe.estimate": "Arvioidut lastuamisarvot. Tarkista työkalun mitat ennen koneistusta.",
   "pipe.catalogue": "Luo CNC-ohjelma valitsemalla luettelosta sopiva täysprofiilijyrsin.",
-  "pipe.legacy": "Tätä kokoa ei enää tueta. Valitse vakiokierrekoko.",
-  "pipe.program": "Ohjelmointihalkaisija vertailuhampaan kohdalla"
+  "pipe.legacy": "Tätä kokoa ei enää tueta. Valitse vakiokierrekoko."
 }

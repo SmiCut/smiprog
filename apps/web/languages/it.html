@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Dalla punta all’ultimo dente completo vicino al codolo (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Profondità del piano di misura dalla faccia frontale (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Correggere gli input per generare un programma CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Filettature coniche</h2>
-                <p data-i18n="info.taperedThreads.body">Il campo 4 indica il diametro del filetto sul piano di misura. Il valore iniziale del campo 8 è il diametro di catalogo della fresa in corrispondenza dell’ultimo dente completo vicino al codolo. SmiProg calcola il diametro di programmazione in quel punto.</p>
+                <p data-i18n="info.taperedThreads.body">Per NPT, NPTF e Rc (BSPT), SmiProg usa direttamente il valore del campo 4 senza correzione di profondità. Inserire il diametro del filetto nel punto in cui lavora il dente della fresa più vicino al codolo. Il campo 8 indica il diametro della fresa in corrispondenza di quel dente.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Avviso" data-i18n-aria-label="aria.warning">

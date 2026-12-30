@@ -109,10 +109,6 @@ test('Fanuc lathe pipe matrix: both hands and all three pass counts close at the
       const tool = core.filterTools(data, input)[0];
       const removed = threadProfileId === 'bspt' && ['5/8', '7/8', '1 1/8', '1 3/4'].includes(label)
         || threadProfileId === 'npsf' && diameter > 33.401;
-      // Synthetic measurements only. The historic nominal OD is a selection key.
-      if (tool && !['g', 'pg'].includes(threadProfileId)) {
-        if (threadProfileId !== 'npsf') input.referenceTooth = tool.cuttingEdgeLength - 0.5 * 25.4 / pitch;
-      }
       for (const threadHand of ['right', 'left']) for (const radialPasses of [1, 2, 3]) {
         const id = [pipeSize, threadHand, radialPasses].join(' ');
         const result = core.calculate({ ...input, threadHand, overrides: { radialPasses } }, data);

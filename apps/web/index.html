@@ -298,14 +298,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">Tip to last full tooth near shank (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Gauge plane depth from face (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly spellcheck="false" placeholder="Enter thread length to generate CNC program." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -542,7 +534,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Tapered Threads</h2>
-                <p data-i18n="info.taperedThreads.body">Field 4 shows the thread diameter at the gauge plane. Field 8 starts with the catalogue diameter of the cutter at the last full tooth nearest the shank. SmiProg calculates the programming diameter at that tooth.</p>
+                <p data-i18n="info.taperedThreads.body">For NPT, NPTF and Rc (BSPT), SmiProg uses field 4 directly, without depth correction. Enter the thread diameter where the cutter tooth nearest the shank engages. Field 8 is the cutter diameter at that tooth.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Important warning" data-i18n-aria-label="aria.warning">

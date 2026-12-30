@@ -185,7 +185,7 @@
   "info.inserts.title": "Thread Milling Cutters with Indexable Inserts",
   "info.inserts.body": "Choose custom tool dimensions and enter the cutting diameter of the cutter body, the cutting edge length of the insert and the number of inserts. When needed, SmiProg produces the full thread length in several axial passes. Verify the generated program before machining.",
   "info.taperedThreads.title": "Tapered Threads",
-  "info.taperedThreads.body": "Field 4 shows the thread diameter at the gauge plane. Field 8 starts with the catalogue diameter of the cutter at the last full tooth nearest the shank. SmiProg calculates the programming diameter at that tooth.",
+  "info.taperedThreads.body": "For NPT, NPTF and Rc (BSPT), SmiProg uses field 4 directly, without depth correction. Enter the thread diameter where the cutter tooth nearest the shank engages. Field 8 is the cutter diameter at that tooth.",
   "info.warning.title": "Warning",
   "info.warning.body": "The cutting data in SmiProg is recommended starting data. Many factors can require adjustments, including workpiece material, machine stability, fixturing, tool setup, coolant and chip evacuation. SmiCut does not take responsibility for damage caused by using the CNC program or cutting data recommended by the software.",
   "materialSelector.welcomeTitle": "Which material will you machine?",
@@ -397,12 +397,9 @@
   "jobs.new": "New job",
   "jobs.prices": "Include pricing information",
   "pipe.verify": "Check the laser marking in field 8. Gauge the first thread before production.",
-  "pipe.taperVerify": "Use the catalogue diameter in field 8 as a starting value. Gauge the first thread before production.",
-  "pipe.tooth": "Tip to last full tooth near shank (mm)",
-  "pipe.gauge": "Gauge plane depth from face (mm)",
-  "pipe.measure": "Check the reference tooth position and gauge plane depth. Re-enter these values when opening a job.",
+  "pipe.taperDiameter": "Check the diameter in field 4 at the engagement depth.",
+  "pipe.gauge": "Gauge the first thread before production.",
   "pipe.estimate": "Estimated cutting data. Verify the tool measurements before machining.",
   "pipe.catalogue": "Select a matching full-profile catalogue tool to generate CNC.",
-  "pipe.legacy": "This size is no longer supported. Select a standard thread size.",
-  "pipe.program": "Programming diameter at the reference tooth"
+  "pipe.legacy": "This size is no longer supported. Select a standard thread size."
 }

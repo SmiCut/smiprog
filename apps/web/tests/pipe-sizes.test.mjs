@@ -51,8 +51,10 @@ test('unverified combinations, stale job keys, raw diameters and manual template
     {programVariant:'lathe-tapered-1-pass'},{programVariant:'milling-normal-1-pass'}]) {
     blocked({...base,...change});
   }
-  const taper = {...base,threadProfileId:'npt',pipeSize:'NPT 1/8',referenceTooth:8};
-  for (const change of [{referenceTooth:''},{referenceTooth:12},{gaugeDepth:-1},{gaugeDepth:''},{gaugeDepth:10}]) blocked({...taper,...change});
+  const taper = {...base,threadProfileId:'npt',pipeSize:'NPT 1/8'};
+  for (const programDiameter of ['', -1, 0, 6, 6.5, NaN, Infinity, 'bad']) blocked({...taper,programDiameter});
+  assert.equal(core.calculate({...taper,programDiameter:'10.156'},data).input.diameter,10.156);
+  assert.equal(core.calculate({...base,programDiameter:'10.156'},data).input.diameter,core.pipeTables.npsf[1].major);
   assert.equal(core.pipeTables.bspt.length,10);
   assert.equal(core.pipeTables.nptf.length,12);
   assert.equal(core.pipeTables.npt.length,13);

@@ -185,7 +185,7 @@
   "info.inserts.title": "Plakatxo trukagarriko hari-fresak",
   "info.inserts.body": "Neurri pertsonalizatuetan, sartu fresa-gorputzaren ebaketa-diametroa, plakatxoaren ebaketa-luzera eta plakatxo kopurua. Beharrezkoa bada, hainbat igaroaldi axial egiten dira. Egiaztatu CNC programa.",
   "info.taperedThreads.title": "Hari konikoak",
-  "info.taperedThreads.body": "4. eremuak hariaren diametroa erakusten du neurketa-planoan. 8. eremuko hasierako balioa fresaren katalogo-diametroa da, kirtenetik hurbilen dagoen azken hortz osoan neurtua. SmiProg-ek hortz horretan kalkulatzen du programazio-diametroa.",
+  "info.taperedThreads.body": "NPT, NPTF eta Rc (BSPT) harietarako, SmiProg-ek zuzenean erabiltzen du 4. eremuko balioa, sakoneraren araberako zuzenketarik gabe. Sartu hariaren diametroa fresaren kirtenetik hurbilen dagoen hortzak ebakitzen duen puntuan. 8. eremuak fresaren diametroa adierazten du hortz horren parean.",
   "info.warning.title": "Abisua",
   "info.warning.body": "Ebaketa-datuak gomendatutako hasierako balioak dira. Materialaren, makinaren zurruntasunaren, loturaren, tresnaren doikuntzaren, hozketaren eta txirbil-kanporatzearen arabera aldatu behar izan daitezke. SmiCut-ek ez du CNC programa edo gomendatutako datuak erabiltzeak eragindako kalteen erantzukizunik hartzen.",
   "materialSelector.welcomeTitle": "Zein material mekanizatuko duzu?",
@@ -397,12 +397,9 @@
   "jobs.new": "Lan berria",
   "jobs.prices": "Sartu prezioei buruzko informazioa",
   "pipe.verify": "Alderatu 8. eremuko balioa laser bidezko markarekin. Ekoizpena hasi aurretik, egiaztatu lehen haria hari-kalibre batekin.",
-  "pipe.taperVerify": "Erabili 8. eremuko katalogo-diametroa hasierako balio gisa. Ekoizpena hasi aurretik, egiaztatu lehen haria hari-kalibre batekin.",
-  "pipe.tooth": "Puntatik kirtenetik hurbilen dagoen azken hortz osoraino (mm)",
-  "pipe.gauge": "Neurketa-planoaren sakonera muturreko aurpegitik (mm)",
-  "pipe.measure": "Egiaztatu erreferentzia-hortzaren kokapena eta neurketa-planoaren sakonera. Lana irekitzean, sartu berriro balio horiek.",
+  "pipe.taperDiameter": "Egiaztatu 4. eremuko diametroa hortzaren ebaketa-sakonerari dagokiola.",
+  "pipe.gauge": "Ekoizpena hasi aurretik, egiaztatu lehen haria hari-kalibre batekin.",
   "pipe.estimate": "Ebaketa-datuak gutxi gorabeherakoak dira. Egiaztatu erremintaren neurriak mekanizatu aurretik.",
   "pipe.catalogue": "CNC programa sortzeko, hautatu katalogoan profil osoko fresa egokia.",
-  "pipe.legacy": "Neurri hau ez da jada onartzen. Hautatu hari-neurri estandar bat.",
-  "pipe.program": "Programazio-diametroa erreferentzia-hortzean"
+  "pipe.legacy": "Neurri hau ez da jada onartzen. Hautatu hari-neurri estandar bat."
 }

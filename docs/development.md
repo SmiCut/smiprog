@@ -13,7 +13,7 @@
 
 Use `npm test` for the preserved golden fixtures, native Excel parity cases,
 comparison-policy tests, native Excel cost scenarios, language packaging and
-CNC motion checks. Use `npm run test:browser` for the UI, pipe measurements,
+CNC motion checks. Use `npm run test:browser` for the UI, pipe dimensions,
 job compatibility, material selector mocks, Excel parity in the browser and
 comparison cost UI. No live AI calls are needed for these checks.
 `npm run verify:compare-layout` checks all 23 languages at desktop, tablet and
@@ -48,10 +48,10 @@ block, verify both Internal Thread Milling and Compare.
   verification; help must work with pointer, keyboard and touch.
 - Safety distance belongs inside CNC Program. Tool selection is step 7, marked
   diameter is step 8, and custom dimensions are steps 8-10.
-- For NPSF, NPT, NPTF and BSPT, keep the cutter pitch measurement separate
-  from the marked outside diameter. Retain the additional tooth and gauge
-  fields for tapered threads. Check that opening a job clears measurements,
-  unsupported sizes block CNC, and Compare identifies estimates.
+- Keep field 4 fixed for NPSF and editable for NPT, NPTF and BSPT. For a
+  taper, use the entered diameter directly with the cutter diameter in
+  field 8. Verify both thread hands, size changes, blocked invalid inputs
+  and independent Milling and Compare job round trips.
 - Preserve compact tool metrics, full-width thread length where appropriate,
   localized help, Metric fine naming, and the latest inline Compare discounts.
 - Run `npm test`, `npm run verify:compare-discount`,
@@ -136,7 +136,7 @@ and the relationship between the field 8 cutter diameter and workpiece major dia
   that must be rejected. The [fixture policy](../apps/web/tests/golden/README.md)
   explains the additional isolated replay in the direct tests.
 - `node apps/web/verify-pipe-threads.mjs` checks CNC and Copy availability,
-  measurement resets, print preview, v1 job handling and Compare in Chromium
+  diameter edits, print preview, v1 job handling and Compare in Chromium
   and WebKit. Both browser commands run as part of `npm run test:browser`.
 
 ## Tool images
@@ -207,7 +207,7 @@ fixtures and release assets. Public branches are not a confidential review area.
 The original Excel workbooks and audit working files remain private; the selected
 public fixtures and image originals support reproducible tests and builds.
 
-The current release baseline is v1.6.2 across all 23 languages. Complete HTML
+The current release baseline is v1.6.5 across all 23 languages. Complete HTML
 files support downloads and direct embedding. Standalone and embedded checks
 run at desktop and mobile widths. Historical version labels in technical
 documents record when a change was introduced.

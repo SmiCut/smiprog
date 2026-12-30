@@ -185,7 +185,7 @@
   "info.inserts.title": "Vahetatavate plaatidega keermefreesid",
   "info.inserts.body": "Sisesta oma tööriista mõõtudena freesikorpuse lõikeläbimõõt, plaadi lõikeserva pikkus ja plaatide arv. Vajadusel jagatakse töö mitmeks aksiaalseks läbimiks. Kontrolli CNC-programmi.",
   "info.taperedThreads.title": "Koonilised keermed",
-  "info.taperedThreads.body": "Väljal 4 kuvatakse keerme läbimõõt mõõtetasandil. Välja 8 algväärtus on freesi kataloogiläbimõõt viimasel täishambal varre juures. SmiProg arvutab programmeerimisläbimõõdu selle hamba kohal.",
+  "info.taperedThreads.body": "NPT, NPTF ja Rc (BSPT) keermete puhul kasutab SmiProg välja 4 väärtust otse, ilma sügavuskorrektsioonita. Sisesta keerme läbimõõt sügavusel, kus lõikab freesi varrele lähim hammas. Väli 8 näitab freesi läbimõõtu selle hamba kohal.",
   "info.warning.title": "Hoiatus",
   "info.warning.body": "Lõikeandmed on soovituslikud algväärtused. Materjal, masina jäikus, kinnitus, tööriista seadistus, jahutus ja laastude eemaldamine võivad nõuda muudatusi. SmiCut ei vastuta CNC-programmi või soovitatud lõikeandmete kasutamisel tekkinud kahju eest.",
   "materialSelector.welcomeTitle": "Millist materjali töötled?",
@@ -397,12 +397,9 @@
   "jobs.new": "Uus töö",
   "jobs.prices": "Lisa hinnaandmed",
   "pipe.verify": "Võrdle välja 8 väärtust lasermärgistusega. Enne tootmist kontrolli esimest keeret keermekaliibriga.",
-  "pipe.taperVerify": "Kasuta algväärtusena väljal 8 olevat kataloogiläbimõõtu. Enne tootmist kontrolli esimest keeret keermekaliibriga.",
-  "pipe.tooth": "Otsast varrele lähima viimase täishambani (mm)",
-  "pipe.gauge": "Mõõtetasandi sügavus otsapinnast (mm)",
-  "pipe.measure": "Kontrolli võrdlushamba asukohta ja mõõtetasandi sügavust. Töö avamisel sisesta need väärtused uuesti.",
+  "pipe.taperDiameter": "Veendu, et välja 4 läbimõõt vastab keerme läbimõõdule hamba lõikesügavusel.",
+  "pipe.gauge": "Enne tootmist kontrolli esimest keeret keermekaliibriga.",
   "pipe.estimate": "Hinnangulised lõikeandmed. Enne töötlemist kontrolli tööriista mõõtmeid.",
   "pipe.catalogue": "CNC-programmi loomiseks vali kataloogist sobiv täisprofiilfrees.",
-  "pipe.legacy": "Seda mõõtu enam ei toetata. Vali standardne keermemõõt.",
-  "pipe.program": "Programmeerimisläbimõõt võrdlushamba juures"
+  "pipe.legacy": "Seda mõõtu enam ei toetata. Vali standardne keermemõõt."
 }

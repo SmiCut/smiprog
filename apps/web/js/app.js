@@ -694,6 +694,8 @@
       controls.threadSize.value = THREAD_SIZE_CUSTOM;
       return;
     }
+    // Field 4 can change independently of the nominal pipe size and TPI.
+    if (isTaperedProfile(controls.threadProfile.value)) return;
     const matchingSize = findThreadSizeByDimensions(controls.threadProfile.value, controls.diameter.value, controls.pitch.value);
     if (matchingSize) {
       controls.threadSize.value = matchingSize.value;
@@ -713,8 +715,10 @@
   }
 
   function updateThreadDimensionLock(controls = getMainThreadControls()) {
-    const locked = !isManualThreadProfile(controls.threadProfile.value);
+    const profile = controls.threadProfile.value;
     [controls.diameter, controls.pitch].forEach((element) => {
+      const locked = !isManualThreadProfile(profile) &&
+        !(element === controls.diameter && isTaperedProfile(profile));
       element.readOnly = locked;
       element.classList.toggle("spg-control-readonly", locked);
       element.setAttribute("aria-readonly", locked ? "true" : "false");
@@ -1202,24 +1206,29 @@
     return Number.isFinite(value) ? value : 0;
   }
 
-  const pipeFields = Object.fromEntries(["setup","tooth","gauge","status"].map(key =>
-    [key, document.getElementById("spg-pipe-" + key)]));
-  let pipeContext = null;
-  function updatePipeMeasurements() {
-    const size = getSelectedThreadSize();
-    const context = size?.stock && !isCustomToolSelected()
-      ? [size.label, elements.tool.value, elements.markedDiameter.value].join("|") : "";
-    if (pipeContext !== context) {
-      pipeFields.tooth.value = "";
-      pipeFields.gauge.value = size?.tapered ? String(Number(size.gauge.toFixed(6))) : "";
-      pipeContext = context;
+  const pipeSetup = document.getElementById("spg-pipe-setup");
+  const pipeStatus = document.getElementById("spg-pipe-status");
+  const cncDisclaimer = document.getElementById("spg-cnc-disclaimer");
+
+  // Keep the catalogue key independent of Excel's editable diameter D.
+  function threadDimensions(controls) {
+    const size = getSelectedThreadSize(controls);
+    const values = { diameter: controls.diameter.value, pitch: controls.pitch.value };
+    if (core.pipeTables[controls.threadProfile.value]) values.pipeSize = size?.label || "";
+    if (size?.tapered && Number(values.pitch) === size.tpi) {
+      values.programDiameter = values.diameter;
+      values.diameter = size.diameter;
     }
-    pipeFields.setup.hidden = !size?.stock;
-    pipeFields.tooth.parentElement.hidden = pipeFields.gauge.parentElement.hidden = !size?.tapered;
+    return values;
   }
 
   function isTaperedProfile(profile) {
     return Boolean(core.pipeTables[profile]?.[0]?.tapered);
+  }
+
+  function withGaugeNote(key) {
+    const text = uiText(key);
+    return text + (text.endsWith("。") ? "" : " ") + uiText("pipe.gauge");
   }
 
   function pipeFacts(compare) {
@@ -1227,11 +1236,7 @@
     const pipe = currentResult?.pipe;
     if (!pipe) return [];
     if (pipe.estimate) return [[uiText("pipe.estimate"),""]];
-    if (!pipe.size.tapered) return [[uiText("pipe.verify"),""]];
-    const rows = [["pipe.tooth",pipe.referenceTooth],["pipe.gauge",pipe.gaugeDepth]];
-    return [...rows.map(([key,n]) => [uiText(key),formatCopyInputNumber(n,6)]),
-      [uiText("pipe.program"),formatCopyInputNumber(pipe.programDiameter,3)+" mm"],
-      [uiText("pipe.taperVerify"),""]];
+    return [[pipe.size.tapered ? withGaugeNote("pipe.taperDiameter") : uiText("pipe.verify"),""]];
   }
 
   function pipeCopy(compare) {
@@ -1247,14 +1252,8 @@
       materialId: elements.material.value,
       programVariant: elements.programTemplate.value,
       threadHand: elements.threadHand.value,
-      ...(core.pipeTables[elements.threadProfile.value] ? {
-        pipeSize: getSelectedThreadSize()?.label || "",
-        customTool: customToolSelected,
-        referenceTooth: pipeFields.tooth.value,
-        gaugeDepth: pipeFields.gauge.value
-      } : {}),
-      diameter: elements.diameter.value,
-      pitch: elements.pitch.value,
+      ...threadDimensions(getMainThreadControls()),
+      customTool: isCustomToolSelected(),
       threadLength: elements.threadLength.value,
       safetyDistance: elements.safetyDistance.value,
       selectedToolId: customToolSelected ? customBaseToolId : (requestedToolId || elements.tool.value),
@@ -1432,10 +1431,7 @@
       threadProfileId: getCoreThreadProfileId(elements.compareThreadProfile.value),
       materialId: elements.compareMaterial.value,
       programVariant: "",
-      ...(core.pipeTables[elements.compareThreadProfile.value]
-        ? {pipeSize:getSelectedThreadSize(getCompareThreadControls())?.label || ""} : {}),
-      diameter: elements.compareDiameter.value,
-      pitch: elements.comparePitch.value,
+      ...threadDimensions(getCompareThreadControls()),
       threadLength: elements.compareThreadLength.value,
       safetyDistance: jobIsolated ? "0" : "2",
       threadHand: jobHand,
@@ -2348,7 +2344,6 @@
       diameterToolId = "";
     }
     if (options?.jobMarked !== undefined) elements.markedDiameter.value = options.jobMarked;
-    updatePipeMeasurements();
     const actual = getInput();
     const result = core.calculate(actual, data);
     const incomplete = jobIsolated && (!elements.threadSize.value || invalidDraft(actual,isCustomToolSelected()) ||
@@ -2356,11 +2351,11 @@
     if (missing || incomplete) blockJobResult(result, uiText(missing ? "jobs.missing" : "error.cutting"));
     elements.copyCnc.disabled = !result.canGenerateCncProgram;
     currentResult = result;
-    pipeFields.status.textContent = result.pipe && result.cuttingData
-      ? pipeCopy(false).slice(-2).join(" · ") : "";
-    if (result.pipe?.error === "pipe.catalogue") {
-      pipeFields.tooth.parentElement.hidden = pipeFields.gauge.parentElement.hidden = true;
-    }
+    const tapered = isTaperedProfile(elements.threadProfile.value);
+    cncDisclaimer.textContent = tapered ? withGaugeNote("cnc.disclaimer") : uiText("cnc.disclaimer");
+    const showStatus = result.pipe && result.cuttingData && (!tapered || result.pipe.estimate);
+    pipeStatus.textContent = showStatus ? pipeCopy(false).join(" · ") : "";
+    pipeSetup.hidden = !pipeStatus.textContent;
     renderTool(result);
     renderCuttingData(result);
     renderProgram(result, showLimit ? warning : null);
@@ -2641,6 +2636,9 @@
         recalculate({ keepTool: true });
       });
       element.addEventListener("change", () => {
+        // A taper diameter was already calculated on input. Replacing the
+        // Compare buttons on blur would cancel the user's first Copy click.
+        if (element === elements.compareDiameter && isTaperedProfile(elements.compareThreadProfile.value)) return;
         syncThreadSizeFromDimensions(getCompareThreadControls());
         recalculate({ keepTool: true });
       });
@@ -2703,9 +2701,6 @@
       recalculate({ keepTool: true });
     });
     elements.copyCuttingData.addEventListener("click", copyCuttingData);
-    for (const field of [pipeFields.tooth,pipeFields.gauge]) {
-      field.addEventListener("input", () => recalculate({keepTool:true}));
-    }
     elements.copyCnc.addEventListener("click", copyCncProgram);
     document.getElementById("spg-use-current-setup").addEventListener("click", () => { jobs.edited(); useCurrentCompareSetup(); });
     [elements.machineCost, elements.compareToolAPrice, elements.compareToolBPrice].forEach(input => input.addEventListener("input", persistComparePrices));
@@ -3005,7 +3000,7 @@
       }, {
         controlSystem: choices('fanuc','heidenhain'), manufacturingProcess: choices('machining-center','lathe-live-tool'),
         threadProfile: choices('m','m-manual','unc','unf','unef','un','g','g-manual','bspt','pg','npt','nptf','npsf'),
-        customToolType: choices(1,2,3,4), article:str, radialPassesText:str
+        customToolType: choices(1,2,3,4), article:str, radialPassesText:str, programDiameter:str
       })
       const side = record({milling:draft,life:str})
       const prices = record({currency:choices('EUR','SEK'), ...fields('a b hourlyRate discount')})
@@ -3374,7 +3369,8 @@
   function invalidDraft(input,custom) {
     const o=input.overrides;
     const bad=v=>v!=='' && !/^\d+(?:[.,]\d+)?$/.test(v);
-    return !input.diameter || !input.pitch || !input.threadLength || [input.diameter,input.pitch,input.threadLength,input.safetyDistance,o.cuttingSpeed,o.feedPerTooth].some(bad)
+    const diameter=input.programDiameter ?? input.diameter;
+    return !diameter || !input.pitch || !input.threadLength || [diameter,input.pitch,input.threadLength,input.safetyDistance,o.cuttingSpeed,o.feedPerTooth].some(bad)
       || input.safetyDistance===''
       || (o.radialPasses!=='' && !/^[123]$/.test(o.radialPasses))
       || (custom && (!o.cutterDiameter || !o.cuttingEdgeLength || !o.flutes ||
@@ -3418,13 +3414,14 @@
       for (const d of [obj.milling,obj.operation,obj.a.milling,obj.b.milling]) {
         const profile=profileFor(d);
         if(d.controlSystem==='heidenhain' && d.manufacturingProcess==='lathe-live-tool') throw Error('invalid');
+        if(d.programDiameter != null && !isTaperedProfile(profile)) throw Error('invalid');
         if(retiredSize(d)) notes.push(uiText('pipe.legacy'));
         else if(!isManualThreadProfile(profile) && !getThreadSizes(profile).some(s=>s.label===d.size)) throw Error('invalid');
         // Field 8 belongs to Milling. A different profile in Compare must
         // not add conflicting cutter instructions for the same job.
         else if(d===obj.milling && core.pipeTables[profile]) {
           if (isTaperedProfile(profile)) {
-            notes.push(uiText('pipe.taperVerify'), uiText('pipe.measure'));
+            notes.push(withGaugeNote('pipe.taperDiameter'));
           } else {
             notes.push(uiText('pipe.verify'));
           }
@@ -3452,6 +3449,7 @@
         const validDiameters = size?.stock ? [size.stock,size.target,size.diameter] : [size?.diameter];
         if(size && validDiameters.some(n=>matches(d.diameter,n)) && matches(d.pitch,getThreadSizePitchValue(size,pitch))) {
           applyThreadSizeSelection(c);
+          if (size.tapered && d.programDiameter != null) numeric(c.diameter,d.programDiameter);
         } else {
           // Do not substitute catalogue dimensions for an incomplete or inconsistent draft.
           const pending=option('',d.size+' — '+uiText(size?'error.dimensions':'pipe.legacy'),true);
@@ -3493,7 +3491,6 @@
       jobHand=j.operation.hand;
       jobView=j.mode;
       compareInitialized=j.initialized;
-      pipeContext=null;
       diameterToolId=catalogueDiameter='';
       E.controlSystem.value=j.milling.controlSystem||'fanuc';
       E.process.value=j.milling.manufacturingProcess||'machining-center';
@@ -3521,10 +3518,12 @@
     }
     function geometry(compare) {
       const c=compare?getCompareThreadControls():getMainThreadControls();
+      const size=getSelectedThreadSize(c);
       return {materialID:(compare?E.compareMaterial:E.material).value,threadProfile:c.threadProfile.value,
-        size:getSelectedThreadSize(c)?.label||(isManualThreadProfile(c.threadProfile.value)?'manual':(compare?source.operation:source.milling).size),
-        // v1 clients identify the size by stock diameter. Never persist a derived tool path.
-        diameter:String(getSelectedThreadSize(c)?.stock ?? c.diameter.value),pitch:c.pitch.value,
+        size:size?.label||(isManualThreadProfile(c.threadProfile.value)?'manual':(compare?source.operation:source.milling).size),
+        // Keep the v1 size key. Only an explicitly edited D needs an extension.
+        diameter:String(size?.stock ?? c.diameter.value),pitch:c.pitch.value,
+        programDiameter:size?.tapered && Number(c.diameter.value)!==size.diameter ? c.diameter.value : undefined,
         length:(compare?E.compareThreadLength:E.threadLength).value,hand:compare?jobHand:E.threadHand.value};
     }
     function toolValues(side) {
@@ -3551,7 +3550,8 @@
       for(const k of Object.keys(now)) {
         if(old && old[k]===now[k]) continue;
         if(k==='radialPassesText') target.radialPasses=0;
-        if(k==='article' && !now[k]) delete target.article;
+        if(k==='programDiameter' && now[k]===undefined) delete target[k];
+        else if(k==='article' && !now[k]) delete target.article;
         else target[k]=now[k];
       }
     }
@@ -3568,6 +3568,7 @@
         patch(j.operation,now.operation,previous?.operation);
         for(const s of sides) {
           if(!previous) j[s]={milling:{...blank(),...now.operation,safety:'0'},life:''};
+          patch(j[s].milling,now.operation,previous?.operation);
           patch(j[s].milling,now[s].milling,previous?.[s].milling);
           if(now[s].life!==previous?.[s].life) j[s].life=now[s].life;
         }

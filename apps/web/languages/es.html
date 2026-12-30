@@ -296,14 +296,6 @@
                 </div>
               </div>
               <div id="spg-pipe-setup" hidden="">
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-tooth" data-i18n="pipe.tooth">De la punta al último diente completo junto al mango (mm)</label>
-                  <input class="spg-control" id="spg-pipe-tooth" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
-                <div class="spg-field">
-                  <label class="spg-field-label" for="spg-pipe-gauge" data-i18n="pipe.gauge">Profundidad del plano de medición desde la cara frontal (mm)</label>
-                  <input class="spg-control" id="spg-pipe-gauge" type="number" step="any" inputmode="decimal" min="0" autocomplete="off">
-                </div>
                 <div id="spg-pipe-status" aria-live="polite"></div>
               </div>
               <textarea id="spg-cnc-program" class="spg-copy-text" readonly="" spellcheck="false" placeholder="Corrige las entradas para generar un programa CNC." data-i18n-placeholder="placeholder.cncProgram"></textarea>
@@ -540,7 +532,7 @@
 
               <article class="spg-info-card">
                 <h2 data-i18n="info.taperedThreads.title">Roscas cónicas</h2>
-                <p data-i18n="info.taperedThreads.body">El campo 4 muestra el diámetro de la rosca en el plano de medición. El valor inicial del campo 8 es el diámetro de catálogo de la fresa en el último diente completo junto al mango. SmiProg calcula el diámetro de programación en ese diente.</p>
+                <p data-i18n="info.taperedThreads.body">Para NPT, NPTF y Rc (BSPT), SmiProg usa el valor del campo 4 directamente, sin corrección de profundidad. Introduzca el diámetro de la rosca donde corta el diente de la fresa más cercano al mango. El campo 8 indica el diámetro de la fresa en ese diente.</p>
               </article>
 
               <article class="spg-info-warning" aria-label="Advertencia" data-i18n-aria-label="aria.warning">
